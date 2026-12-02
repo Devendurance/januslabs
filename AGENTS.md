@@ -110,6 +110,13 @@ These were logged from the planning session on 2 December 2026. Add new ones her
 - Don't use `eth_call` with a state-override argument against the PQ precompiles on Diana. It returns `0x`.
 - Deploy contracts before opening a target-scoped EVM window. Scoped windows refuse contract creation.
 
+## Brand and UI
+
+- DESIGN.md is the source of truth for UI. Art comes from `design/`. Never ship unprocessed photos, and run new imagery through `design/tools/make_assets.py`.
+- Buttons are line-art: 0 radius, 1px stroke, 8px corner drafting ticks. No drop shadows anywhere.
+- Gold `#C9A24A` marks only the post-quantum moment: seam, PQ-SIGN step, verified signature.
+- Never put a sign action in the web UI. Guardian signing happens offline in Janus Lens.
+
 ## Secrets
 
 - Never print, commit or log private keys, mnemonics, guardian key files, recovery codes or `.env*` files. `.env.example` holds variable names only.

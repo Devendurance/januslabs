@@ -40,3 +40,7 @@
 - The read API runs on port 8790 locally because 8787 is occupied by another process. Endpoints: /health, /api/operations, /api/operations/:opId, /api/alerts, /api/reviewed-builds, /api/drill, /api/stats.
 - QCAI has no discoverable public URL in the docs or build site. The user must locate it from the project page or My space.
 - The next hard gate is DESIGN.md. Do not start web/ before the user updates it.
+
+- Figma file for the brand: https://www.figma.com/design/m79A23yc3Buddd8rCE5Kai (Starter plan). Starter allows only 3 pages per file, so desktop and mobile share the Landing page as separate sections. The Figma MCP has a call cap on Starter, so batch work into few calls.
+- Figma variables: collection "Janus / Color" (16 colours) and "Janus / Space". Components: Button / Line-Art (Solid, Line, On Obsidian), Eyebrow, Card / Condition, Logo / Lockup / Ink and Parchment.
+- design/tools/make_assets.py regenerates the engraved and ASCII art. Moodboard references and original photos are deliberately not in the repo.

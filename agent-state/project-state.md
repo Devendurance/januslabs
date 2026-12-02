@@ -20,6 +20,8 @@ Updated 2 Dec 2026, 12:50 UTC.
 - Demo token `0xa9725b050E66F7c153CCbE1039c0EefE3Ac6e270`
 
 ## Decided
+- Brand: blue-ink engraving on parchment (Janus Ink #1E36A8, Parchment #F6F1E4, Obsidian #0E101A, gold seam #C9A24A). Type is Newsreader, Geist Light and Geist Mono. Line-art buttons with corner drafting ticks, 0 radius, no shadows. Logo is a Janus double profile drawn as a gate with a gold seam. Full spec in DESIGN.md.
+- Mobile UX: menu sheet, compact sticky nav with read progress, sticky CTA bar after the hero, swipe carousel for the four conditions, intent bottom sheet with no sign action (signing stays offline in Janus Lens).
 - Product: JanusLabs, Post-Quantum dApp. Bytecode-bound ML-DSA-87 guardian approval for upgrades.
 - The gate pins hashes passed at deployment; every use loads the key from `pqcKeyStatus` and checks the pin. This avoids a precompile call in the constructor so Forge can deploy.
 - `addProxy` is permissionless for proxies whose EIP-1967 admin is the gate.
@@ -36,3 +38,4 @@ Updated 2 Dec 2026, 12:50 UTC.
 | Diana drill | yes | n/a | yes, 7 txs | diana.md |
 | QCAI stages | no | n/a | n/a | no |
 | Watch + API | no | no | read-only | architecture |
+| Design system | yes | n/a | n/a | DESIGN.md, design/, Figma |
