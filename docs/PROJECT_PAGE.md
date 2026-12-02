@@ -66,8 +66,8 @@ First contract with a PQC check: the badge was earned with the first deployment'
 
 ## Submission fields later
 
-- Cover image: 16:9, at least 1200 x 675.
-- Video: under 3 minutes, show the attack failing and the legitimate upgrade succeeding with real tx links.
+- Cover image: `docs/submission/cover.png` (1440x810, 16:9).
+- Video: under 3 minutes, show the attack failing and the legitimate upgrade succeeding with real tx links. Shot list and narration: `docs/submission/video-script.md`.
 - QCAI Stage 1 and Stage 2 PDFs: `docs/audit/`.
 - Install the QoreChain Build GitHub App on the repository.
 - Tick the AI-native option. The build used an AI coding agent; the human set the direction, design and audit. See AI_USAGE.md.

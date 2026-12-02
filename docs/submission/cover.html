@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400&family=Newsreader:ital,opsz,wght@1,6..72,300;0,6..72,300&display=swap');
+  :root { --ink:#1E36A8; --parchment:#F6F1E4; --text:#14161F; --muted:#4A4D5C; --gold:#C9A24A; }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1440px; height: 810px; overflow: hidden; background: var(--parchment); font-family: 'Geist', sans-serif; color: var(--text); }
+  .cover { position: relative; width: 1440px; height: 810px; overflow: hidden; isolation: isolate; }
+  .art { position: absolute; inset: 0; background: url('http://localhost:3401/art/hero-colonnade.jpg') center/cover no-repeat; z-index: 0; }
+  .wash { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(246,241,228,.2), rgba(246,241,228,.05) 45%, rgba(246,241,228,.55)); z-index: 1; }
+  .halo { position: absolute; left: 50%; top: 360px; width: 1040px; height: 620px; transform: translate(-50%,-50%); background: radial-gradient(closest-side, rgba(246,241,228,.99), rgba(246,241,228,.9) 55%, transparent); z-index: 2; }
+  .frame { position: absolute; inset: 40px; border: 1px solid rgba(30,54,168,.35); z-index: 3; }
+  .top { position: absolute; top: 64px; left: 80px; right: 80px; display: flex; justify-content: space-between; align-items: center; z-index: 4; }
+  .lockup { display: flex; align-items: center; gap: 12px; }
+  .lockup img { width: 22px; height: 30px; }
+  .wordmark { font-family: 'Newsreader', serif; font-size: 24px; font-weight: 400; letter-spacing: -0.02em; color: var(--ink); }
+  .wordmark em { font-style: italic; }
+  .tag { font-family: 'Geist', sans-serif; font-size: 11px; letter-spacing: .12em; color: var(--ink); text-transform: uppercase; }
+  .copy { position: absolute; left: 50%; top: 330px; width: 880px; transform: translate(-50%,-50%); text-align: center; z-index: 4; }
+  .eyebrow { font-family: 'Geist', sans-serif; font-size: 11px; letter-spacing: .12em; color: var(--ink); text-transform: uppercase; }
+  h1 { margin-top: 22px; font-family: 'Geist', sans-serif; font-size: 82px; font-weight: 300; line-height: .98; letter-spacing: -0.045em; }
+  h1 em { display: block; font-family: 'Newsreader', serif; font-style: italic; font-weight: 300; color: var(--ink); letter-spacing: -0.02em; }
+  .sub { margin: 28px auto 0; width: 620px; font-size: 17px; line-height: 1.55; font-weight: 300; color: var(--muted); }
+  .bottom { position: absolute; left: 80px; right: 80px; bottom: 64px; display: flex; justify-content: space-between; align-items: flex-end; z-index: 4; font-family: 'Geist', sans-serif; font-size: 11px; letter-spacing: .1em; color: var(--ink); text-transform: uppercase; }
+  .bottom .gold { color: #8a6a20; }
+  .bottom span { background: rgba(246,241,228,.88); border: 1px solid rgba(30,54,168,.18); padding: 7px 10px; }
+  .seam { position: absolute; left: 50%; bottom: 0; width: 1px; height: 90px; background: var(--gold); z-index: 4; }
+</style>
+</head>
+<body>
+  <div class="cover">
+    <div class="art"></div>
+    <div class="wash"></div>
+    <div class="halo"></div>
+    <div class="frame"></div>
+    <div class="top">
+      <div class="lockup">
+        <img src="http://localhost:3401/brand/janus-mark-ink.svg" alt="" />
+        <span class="wordmark">Janus<em>Labs</em></span>
+      </div>
+      <span class="tag">Build Before Q-Day · Post-Quantum dApp</span>
+    </div>
+    <div class="copy">
+      <p class="eyebrow">( The upgrade gate · QoreChain Diana )</p>
+      <h1>Every upgrade faces <em>both ways.</em></h1>
+      <p class="sub">An independent ML-DSA-87 guardian signs the exact bytecode before a proxy can change. Propose, review, approve, delay, execute.</p>
+    </div>
+    <div class="bottom">
+      <span>Live on QoreChain Diana · januslabs.vercel.app</span>
+      <span class="gold">ML-DSA-87 · pqcVerify · bytecode-bound</span>
+    </div>
+    <div class="seam"></div>
+  </div>
+</body>
+</html>

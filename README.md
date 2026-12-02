@@ -134,6 +134,8 @@ Set `DATABASE_URL` for the read API. `DIANA_EVM_RPC` defaults to the public test
 
 ## Security model and honest limits
 
+See [docs/threat-model.md](docs/threat-model.md) for the full threat model.
+
 - If the guardian's ML-DSA-87 key is stolen or the guardian is coerced, JanusLabs stops adding protection for that guardian.
 - If the guardian reviews malicious code and signs it, the gate executes it. JanusLabs makes the guardian's decision exact and binding. It cannot make the decision correct.
 - A compromised classical authority can still propose upgrades. That is noisy but harmless. It can also cancel, which is a denial of service. The recovery guardian exists for that case.
