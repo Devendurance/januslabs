@@ -10,7 +10,7 @@ Figma source: https://www.figma.com/design/m79A23yc3Buddd8rCE5Kai (pages: Landin
 | `02-janus/` | Janus bust engraved and duotone, gold-seam Janus engraved, and gold-seam Janus as ASCII on obsidian for the Q-Day section. |
 | `03-scenes/` | Engraved sea arches, used as the footer art. |
 | `04-brand/` | Gate mark SVGs: ink on parchment, parchment on ink, parchment on obsidian. |
-| `05-figma-previews/` | Desktop landing page and logo system exported from Figma. |
+| `05-figma-previews/` | Figma exports. Desktop: `landing-desktop-1440.png`, `logo-system.png`. Mobile at 2x (390 design width): `mobile-landing-390.png` (full scroll), `mobile-state-a-menu.png`, `mobile-state-b-scrolled.png`, `mobile-state-c-intent-sheet.png`. |
 | `tools/make_assets.py` | Rebuilds the engraved and ASCII treatments from source photos: `python make_assets.py <src_dir> <out_dir>`. Sources are named `1.jpg` to `8.jpg` in moodboard order. |
 
 The moodboard references and unprocessed source photos aren't committed because they belong to other people. Only the processed brand art ships here.
