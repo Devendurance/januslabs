@@ -1218,6 +1218,7 @@ p {
   border-bottom: 1px solid var(--hairline);
   color: var(--text-2);
   line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 .ledger td.name {

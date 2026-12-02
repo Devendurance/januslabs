@@ -12,7 +12,7 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
       { label: 'Janus Gate', href: '/#protocol' },
       { label: 'Janus Lens', href: '/lens' },
       { label: 'Attack Drill', href: '/drill' },
-      { label: 'Watcher', href: '/api/operations' },
+      { label: 'Watcher', href: '/watch' },
     ],
   },
   {

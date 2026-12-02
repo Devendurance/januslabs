@@ -1,7 +1,7 @@
 import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { eq } from 'drizzle-orm';
+import { and, eq } from 'drizzle-orm';
 import { PROJECT_ROOT } from '../lib/env.js';
 import { codeHash, evmClient } from '../lib/chain.js';
 import { db } from '../db/client.js';
@@ -102,9 +102,60 @@ async function seedDrill() {
   console.log(`drill run ${run.id} imported with ${evidence.results.length} attacks, passed=${passed}`);
 }
 
+async function seedLifecycle() {
+  const lifecyclePath = resolve(PROJECT_ROOT, 'docs/evidence/diana-lifecycle.json');
+  const lifecycle = JSON.parse(readFileSync(lifecyclePath, 'utf8')) as {
+    opId: string;
+    guardian: { address: string; pinnedKeyHash: string };
+    steps: Array<{ name: string; tx: string | null; status: string; observed?: string }>;
+  };
+  const existing = await db
+    .select({ id: verificationTraces.id })
+    .from(verificationTraces)
+    .where(and(eq(verificationTraces.opId, lifecycle.opId), eq(verificationTraces.source, 'lifecycle-import')))
+    .limit(1);
+  if (existing.length > 0) {
+    console.log('lifecycle traces already imported');
+    return;
+  }
+  await db.insert(verificationTraces).values([
+    {
+      opId: lifecycle.opId,
+      attempt: 'guardian registry check',
+      guardian: lifecycle.guardian.address,
+      registryKeyHash: lifecycle.guardian.pinnedKeyHash,
+      pinnedKeyHash: lifecycle.guardian.pinnedKeyHash,
+      keyRegistered: true,
+      algorithmId: 1,
+      possessionProven: true,
+      pinMatch: true,
+      verifyResult: 'verified',
+      source: 'lifecycle-import',
+    },
+    {
+      opId: lifecycle.opId,
+      attempt: 'pqcVerify approval',
+      guardian: lifecycle.guardian.address,
+      pinnedKeyHash: lifecycle.guardian.pinnedKeyHash,
+      verifyResult: 'verified',
+      source: 'lifecycle-import',
+    },
+    ...lifecycle.steps.map((step) => ({
+      opId: lifecycle.opId,
+      attempt: step.name,
+      verifyResult: step.status,
+      revertReason: step.observed ?? null,
+      txHash: step.tx,
+      source: 'lifecycle-import',
+    })),
+  ]);
+  console.log(`lifecycle traces imported for ${lifecycle.opId}`);
+}
+
 async function main() {
   await seedBuilds();
   await seedDrill();
+  await seedLifecycle();
 }
 
 main().catch((e) => {

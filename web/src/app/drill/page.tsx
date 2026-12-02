@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { SiteNav } from '@/components/SiteNav';
 import { Footer } from '@/components/Footer';
 import { LineButton } from '@/components/LineButton';
@@ -105,7 +106,7 @@ export default function DrillPage() {
               <a className="tx" href={repoUrl('docs/evidence/diana-attacks.json')} target="_blank" rel="noreferrer">
                 diana-attacks.json
               </a>
-              .
+              . The same operation is indexed in <Link className="tx" href="/watch">Janus Watch</Link>.
             </p>
           </div>
         </section>

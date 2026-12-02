@@ -67,7 +67,7 @@ The legitimate lifecycle runs on the same gate. opId `0xe713a63f1b72b7b05e26c689
 
 The execution event carries `toCodehash 0xc80ed90429f69c48e407f94566166b0ba301a2b7165af4f185ddaa12ba12601b` and `reviewHash 0xa8bc87b4f7ab5136b40ec84a15e75572fd0b9ac4aa8ab65bc39c02f3bc7a26ba`. That review hash binds commit `ec0aec3eb64fb9a8a17c1f85418eb931f1b28b8c` and the QCAI Stage 2 report `docs/audit/qcai-stage2-janusgate.pdf` (SHA-256 `c104fcffec47238837e870e661630d9eb536b41d6af23bc4dc677aed895db273`).
 
-Full hashes, qor1 addresses, registration transactions and window records are in [docs/evidence/diana.md](docs/evidence/diana.md).
+Full hashes, qor1 addresses, registration transactions and window records are in [docs/evidence/diana.md](docs/evidence/diana.md). The live watch page at https://januslabs.vercel.app/watch shows the index, the unreviewed-bytecode alert and the operation trace straight from Neon.
 
 ## QoreChain features used
 
