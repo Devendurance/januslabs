@@ -26,3 +26,9 @@ After the Stage 1 findings are triaged and any code or test changes are committe
 - The flattened files are generated with `forge flatten`, run from `contracts/`. Regenerate them after any contract change.
 - Do not paste secrets. The source is public in the repository.
 - Keep the report private or make it public after the deadline. Public reports never show the owner name.
+
+## Stage 3 (optional)
+
+The JanusGate source has not changed since Stage 2. Use the same `docs/audit/JanusGate.sol` and the same Ethereum (EVM/Solidity) setting. A third run is likely to repeat 85/100 because the findings are design decisions and false positives, not unaddressed bugs.
+
+The on-chain review receipt `0xa8bc87b4...7a26ba` binds the Stage 2 PDF, SHA-256 `c104fcff...db273`. A Stage 3 PDF does not replace it unless the gate is redeployed and the legitimate upgrade is rerun with a new review hash. Run Stage 3 only as a sanity check, not to chase the score.
