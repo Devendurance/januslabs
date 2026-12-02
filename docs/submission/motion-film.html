@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>JanusLabs · motion film</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1E36A8; --parchment:#F6F1E4; --vellum:#EFE7D4; --obsidian:#0E101A;
+    --gold:#C9A24A; --terracotta:#A8321E; --text:#14161F; --text-2:#4A4D5C;
+    --muted:#8A8C96; --hairline:rgba(30,54,168,.18); --ob-text:#E9E4D4;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#222}
+  #stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--parchment);color:var(--text);font-family:'Geist',sans-serif}
+  #border{position:absolute;inset:24px;border:1px solid rgba(30,54,168,.16);pointer-events:none;z-index:80}
+  #border.dark{border-color:rgba(233,228,212,.14)}
+  #bg-light,#bg-dark{position:absolute;right:-60px;top:-40px;width:1040px;height:1160px;object-fit:cover;pointer-events:none}
+  #bg-light{opacity:.13;filter:saturate(.85);animation:bgDrift 165s linear both}
+  #bg-dark{opacity:.14;filter:saturate(.8);animation:bgDrift 165s linear both}
+  @keyframes bgDrift{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.07) translate3d(-18px,-10px,0)}}
+  .lockup{position:absolute;left:112px;top:50px;display:flex;align-items:center;gap:13px;z-index:90}
+  .lockup img{width:23px;height:31px}
+  .wordmark{font-family:'Newsreader',serif;font-size:26px;letter-spacing:-.02em;color:var(--ink)}
+  .wordmark em{font-style:italic}
+  .lockup.dark .wordmark{color:var(--parchment)}
+  .corner{position:absolute;top:54px;right:112px;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.12em;color:var(--ink);z-index:90}
+  .corner.dark{color:var(--gold)}
+  .scene{position:absolute;inset:0;z-index:10;visibility:hidden;opacity:0}
+  .scene.on{visibility:visible;opacity:1}
+  .eyebrow{font-family:'Geist Mono',monospace;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+  .dark .eyebrow{color:var(--gold)}
+  .mask{display:block;overflow:hidden}
+  .mask>span{display:block}
+  @keyframes maskUp{from{transform:translateY(112%)}to{transform:translateY(0)}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes riseIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes amountIn{from{opacity:0;transform:translateY(26px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+  @keyframes slideLeftIn{from{opacity:0;transform:translateX(-90px)}to{opacity:1;transform:translateX(0)}}
+  @keyframes slideRightIn{from{opacity:0;transform:translateX(90px)}to{opacity:1;transform:translateX(0)}}
+  @keyframes slideUpIn{from{opacity:0;transform:translateY(50px)}to{opacity:1;transform:translateY(0)}}
+
+  /* 01 bybit */
+  #bybit .copy{position:absolute;left:112px;top:118px;width:1180px}
+  #bybit h1{font-family:'Newsreader',serif;font-size:150px;font-weight:300;line-height:.86;letter-spacing:-.045em;margin-top:30px}
+  #bybit .amount{font-family:'Newsreader',serif;font-size:240px;font-weight:300;line-height:.82;letter-spacing:-.05em;color:var(--terracotta);margin-top:18px;animation:amountIn .75s cubic-bezier(.2,.75,.2,1) 2.15s both}
+  #bybit .tail{margin-top:28px;font-size:38px;line-height:1.2;letter-spacing:-.01em;color:var(--text-2);animation:riseIn .7s cubic-bezier(.2,.7,.2,1) 2.85s both}
+  #bybit .meta{margin-top:28px;display:flex;gap:26px;animation:fadeIn .6s ease 3.3s both}
+  #bybit .meta span{font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  #bybit .eyebrow{animation:fadeIn .5s ease .15s both}
+  #bybit h1 .mask>span{animation:maskUp .85s cubic-bezier(.2,.75,.2,1) .45s both}
+
+  /* 02 split */
+  #split .head{position:absolute;left:112px;top:92px;width:1450px;animation:riseIn .6s cubic-bezier(.2,.7,.2,1) 5.05s both}
+  #split .head h2{font-family:'Newsreader',serif;font-size:62px;font-weight:300;line-height:1.0;letter-spacing:-.035em;margin-top:12px}
+  .split-card{position:absolute;top:300px;width:690px;height:430px;border:1px solid rgba(30,54,168,.55);background:var(--parchment);padding:34px 38px}
+  .split-card.left{left:150px;animation:slideLeftIn .8s cubic-bezier(.2,.75,.2,1) 5.15s both}
+  .split-card.right{left:1080px;border-color:rgba(168,50,30,.55);animation:slideRightIn .8s cubic-bezier(.2,.75,.2,1) 5.25s both}
+  .card-label{font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .split-card.right .card-label{color:var(--terracotta)}
+  .split-card h3{font-family:'Newsreader',serif;font-size:44px;font-weight:300;line-height:1.05;letter-spacing:-.025em;margin-top:24px}
+  .split-card.right h3{color:var(--terracotta)}
+  .split-card p{margin-top:12px;font-size:16px;line-height:1.5;color:var(--text-2)}
+  .split-card .item{margin-top:24px;border-top:1px solid rgba(30,54,168,.18);padding-top:20px}
+  .split-card .item:first-of-type{border-top:0;padding-top:0}
+  .seam{position:absolute;left:950px;top:300px;width:1px;height:430px;background:var(--gold);transform-origin:top;animation:seamDraw .9s cubic-bezier(.2,.75,.2,1) 5.45s both}
+  @keyframes seamDraw{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+  .stamp{position:absolute;padding:8px 13px;border:1px solid var(--ink);color:var(--ink);font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;background:var(--parchment);z-index:20}
+  .stamp.valid{left:590px;top:650px;animation:stampIn .2s ease 7.5s both}
+  .stamp.malicious{left:1515px;top:650px;border-color:var(--terracotta);color:var(--terracotta);animation:stampRed .2s ease 11.5s both}
+  @keyframes stampIn{from{opacity:0;transform:scale(1.45) rotate(-6deg)}to{opacity:1;transform:scale(1) rotate(-3deg)}}
+  @keyframes stampRed{from{opacity:0;transform:scale(1.45) rotate(6deg)}to{opacity:1;transform:scale(1) rotate(2deg)}}
+
+  /* 03 radiant */
+  #radiant{background:var(--parchment)}
+  #radiant .copy{position:absolute;left:112px;top:118px;width:1300px}
+  #radiant h1{font-family:'Newsreader',serif;font-size:118px;font-weight:300;line-height:.9;letter-spacing:-.045em;margin-top:24px;animation:amountIn .55s cubic-bezier(.2,.75,.2,1) 15.0s both}
+  #radiant .amount{font-family:'Newsreader',serif;font-size:230px;font-weight:300;line-height:.82;letter-spacing:-.05em;color:var(--terracotta);margin-top:16px;animation:amountIn .55s cubic-bezier(.2,.75,.2,1) 18.0s both}
+  #radiant .tail{margin-top:24px;width:980px;font-size:31px;line-height:1.25;letter-spacing:-.01em;color:var(--text-2);animation:riseIn .6s cubic-bezier(.2,.7,.2,1) 20.0s both}
+  #radiant .src{position:absolute;left:112px;bottom:112px;font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);animation:fadeIn .4s ease 15.3s both}
+
+  /* 04 thesis */
+  #thesis .copy{position:absolute;left:112px;top:150px;width:1180px}
+  #thesis h1{font-family:'Newsreader',serif;font-size:96px;font-weight:300;line-height:.98;letter-spacing:-.04em;margin-top:24px}
+  #thesis h1 .italic{display:block;font-style:italic;color:var(--ink);margin-top:8px}
+  #thesis .thesis{margin-top:42px;width:980px;font-family:'Newsreader',serif;font-size:40px;font-weight:300;line-height:1.22;letter-spacing:-.015em;color:var(--text-2);animation:riseIn .7s cubic-bezier(.2,.7,.2,1) 27.3s both}
+  #thesis .thesis b{font-weight:400;color:var(--text)}
+  #thesis .bust{position:absolute;right:96px;top:130px;width:500px;height:770px;object-fit:cover;border:1px solid rgba(30,54,168,.5);animation:slideRightIn .9s cubic-bezier(.2,.75,.2,1) 25.3s both}
+  #thesis .fig{position:absolute;right:96px;top:925px;font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);animation:fadeIn .5s ease 26.2s both}
+
+  /* 05 turn */
+  #turn{background:var(--vellum)}
+  #turn .copy{position:absolute;left:112px;top:150px;width:1080px}
+  #turn h1{font-family:'Newsreader',serif;font-size:112px;font-weight:300;line-height:.92;letter-spacing:-.045em;margin-top:22px}
+  #turn .sub{margin-top:30px;width:900px;font-size:34px;line-height:1.32;letter-spacing:-.01em;color:var(--text-2);animation:riseIn .7s cubic-bezier(.2,.7,.2,1) 36.4s both}
+  #turn .src{position:absolute;left:112px;top:560px;width:980px;font-size:15px;line-height:1.55;color:var(--text-2);animation:fadeIn .6s ease 37.4s both}
+  #turn .src b{font-weight:400;color:var(--text)}
+  #turn .card{position:absolute;right:112px;top:190px;width:420px;height:475px;border:1px solid rgba(30,54,168,.45);overflow:hidden;background:var(--parchment);animation:slideUpIn .8s cubic-bezier(.2,.75,.2,1) 37.1s both}
+  #turn .card img{width:100%;height:100%;object-fit:cover;display:block}
+  #turn .seam{position:absolute;right:560px;top:190px;height:475px;animation:seamDraw .8s cubic-bezier(.2,.75,.2,1) 37.3s both}
+
+  /* product cards */
+  .product-card{position:absolute;overflow:hidden;border:1px solid rgba(201,162,74,.5);background:var(--obsidian)}
+  .product-card video{position:absolute;max-width:none}
+  .product-card.light{border-color:rgba(30,54,168,.45);background:var(--parchment)}
+  #card06{left:900px;top:300px;width:960px;height:440px;animation:slideRightIn .7s cubic-bezier(.2,.75,.2,1) 47.2s both}
+  #card06 video{width:1920px;height:1080px;left:-870px;top:-230px}
+  #card07{left:324px;top:390px;width:1272px;height:507px;animation:slideUpIn .7s cubic-bezier(.2,.75,.2,1) 66.2s both}
+  #card07 video{width:1440px;height:810px;left:-84px;top:-214px}
+  #card08{left:740px;top:340px;width:1080px;height:475px;animation:slideRightIn .7s cubic-bezier(.2,.75,.2,1) 86.5s both}
+  #card08 video{width:1728px;height:972px;left:-585px;top:-198px}
+  #card09{left:365px;top:290px;width:1190px;height:651px;animation:slideUpIn .7s cubic-bezier(.2,.75,.2,1) 102.2s both}
+  #card09 video{width:1632px;height:918px;left:-221px;top:-170px}
+  #card10{left:448px;top:330px;width:1024px;height:570px;animation:slideUpIn .7s cubic-bezier(.2,.75,.2,1) 119.2s both}
+  #card10 video{width:1536px;height:864px;left:-256px;top:-216px}
+
+  /* 06 intent */
+  #intent{background:var(--obsidian);color:var(--ob-text)}
+  #intent .copy{position:absolute;left:112px;top:100px;width:720px}
+  #intent h1{font-family:'Newsreader',serif;font-size:56px;font-weight:300;line-height:1.0;letter-spacing:-.035em;margin-top:16px}
+  #intent .checks{margin-top:28px}
+  #intent .check{display:flex;gap:16px;padding:12px 0;border-top:1px solid #2A2E44}
+  #intent .check:last-child{border-bottom:1px solid #2A2E44}
+  #intent .n{font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.08em;color:var(--gold);padding-top:3px;white-space:nowrap}
+  #intent .check p{font-size:14px;line-height:1.45;color:rgba(233,228,212,.66)}
+  #intent .check b{font-weight:400;color:var(--ob-text)}
+  #intent .src{position:absolute;left:112px;bottom:110px;font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:rgba(233,228,212,.4)}
+
+  /* 07 live */
+  #live{background:var(--obsidian);color:var(--ob-text)}
+  #live .copy{position:absolute;left:112px;top:120px;width:1600px}
+  #live h1{font-family:'Newsreader',serif;font-size:78px;font-weight:300;line-height:.98;letter-spacing:-.04em;margin-top:12px}
+  #live .sub{margin-top:14px;font-size:17px;line-height:1.45;color:rgba(233,228,212,.65)}
+  #live .stamp{position:absolute;right:112px;top:92px;padding:7px 12px;border:1px solid var(--terracotta);color:var(--terracotta);font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.12em;background:var(--obsidian);z-index:20;animation:stampRed .2s ease 66.4s both}
+
+  /* 08 replay */
+  #replay{background:var(--obsidian);color:var(--ob-text)}
+  #replay .copy{position:absolute;left:112px;top:150px;width:600px}
+  #replay h1{font-family:'Newsreader',serif;font-size:70px;font-weight:300;line-height:1.0;letter-spacing:-.035em;margin-top:20px}
+  #replay .sub{margin-top:24px;width:520px;font-size:16px;line-height:1.55;color:rgba(233,228,212,.66)}
+  #replay .hash{position:absolute;left:740px;top:850px;font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.03em;color:rgba(233,228,212,.5)}
+  #replay .hash .loss{color:var(--terracotta)}
+
+  /* 09 upgrade */
+  #upgrade{background:var(--parchment)}
+  #upgrade .copy{position:absolute;left:112px;top:100px;width:1696px}
+  #upgrade h1{font-family:'Newsreader',serif;font-size:50px;font-weight:300;line-height:1.0;letter-spacing:-.03em;margin-top:10px}
+  #upgrade .stamp{position:absolute;right:250px;top:46px;padding:6px 11px;border:1px solid rgba(201,162,74,.7);color:#7d5f18;font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.1em;background:rgba(246,241,228,.92);z-index:20;animation:fadeIn .4s ease 102.0s both}
+
+  /* 10 watch */
+  #watch{background:var(--parchment)}
+  #watch .copy{position:absolute;left:112px;top:100px;width:1600px}
+  #watch h1{font-family:'Newsreader',serif;font-size:44px;font-weight:300;line-height:1.04;letter-spacing:-.025em;margin-top:10px}
+  #watch .sub{margin-top:12px;font-size:15px;line-height:1.45;color:var(--text-2)}
+  #watch .alert{position:absolute;right:112px;top:74px;padding:6px 11px;border:1px solid rgba(168,50,30,.55);color:var(--terracotta);font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.1em;background:var(--parchment);z-index:20;animation:fadeIn .4s ease 119.0s both}
+
+  /* 11 limits */
+  #limits{background:var(--obsidian);color:var(--ob-text)}
+  #limits .copy{position:absolute;left:112px;top:128px;width:1060px}
+  #limits h1{font-family:'Newsreader',serif;font-size:78px;font-weight:300;line-height:.98;letter-spacing:-.04em;margin-top:24px}
+  #limits .limits{margin-top:40px}
+  #limits .limit{display:flex;gap:18px;padding:16px 0;border-top:1px solid #2A2E44;font-size:17px;line-height:1.45;color:rgba(233,228,212,.66)}
+  #limits .limit span:first-child{color:var(--gold);font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.08em;padding-top:5px;white-space:nowrap}
+  #limits .final{margin-top:30px;font-family:'Newsreader',serif;font-style:italic;font-size:32px;color:var(--parchment);animation:fadeIn .6s ease 142.0s both}
+  #limits .art{position:absolute;right:0;top:0;width:660px;height:1080px;object-fit:cover;opacity:.55}
+
+  /* 12 close */
+  #close{background:var(--parchment);text-align:center}
+  #close .art{position:absolute;left:870px;top:54px;width:180px;height:300px;object-fit:cover;border:1px solid rgba(30,54,168,.55);animation:amountIn .6s ease 155.7s both}
+  #close .copy{position:absolute;left:50%;top:400px;width:1400px;transform:translateX(-50%)}
+  #close h1{font-family:'Newsreader',serif;font-size:74px;font-weight:300;line-height:1.0;letter-spacing:-.035em}
+  #close h1 .italic{display:block;font-style:italic}
+  #close .sub{margin-top:22px;font-size:18px;color:var(--text-2);animation:fadeIn .5s ease 157.0s both}
+  #close .url{display:inline-block;margin-top:28px;padding:14px 24px;background:var(--ink);color:var(--parchment);font-size:15px;letter-spacing:.02em;animation:riseIn .5s ease 158.0s both}
+  #close .url span{margin-left:24px}
+  #close .badge-text{display:inline-flex;align-items:center;gap:10px;margin-top:0;margin-left:12px;vertical-align:middle;padding:8px 12px;border:1px solid var(--ink);font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);animation:fadeIn .5s ease 158.4s both}
+  #close .mono{margin-top:18px;font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);animation:fadeIn .5s ease 158.8s both}
+
+  /* caption rail */
+  .rail-img{position:absolute;left:0;bottom:0;width:1920px;height:86px;z-index:70;pointer-events:none;opacity:0}
+</style>
+</head>
+<body>
+<div id="stage">
+  <img id="bg-light" src="file:///home/endy/projects/janus/web/public/art/janus-seam-engraved.jpg" alt="" />
+  <img id="bg-dark" src="file:///home/endy/projects/janus/web/public/art/janus-seam-ascii-dark.jpg" alt="" />
+  <div id="border"></div>
+  <div class="lockup" id="lock-light"><img src="file:///home/endy/projects/janus/web/public/brand/janus-mark-ink.svg" alt="" /><span class="wordmark">Janus<em>Labs</em></span></div>
+  <div class="lockup dark" id="lock-dark" style="display:none"><img src="file:///home/endy/projects/janus/web/public/brand/janus-mark-on-obsidian.svg" alt="" /><span class="wordmark">Janus<em>Labs</em></span></div>
+  <p class="corner" id="corner-light">MMXXVI</p>
+  <p class="corner dark" id="corner-dark" style="display:none">MMXXVI</p>
+
+  <section class="scene" id="bybit">
+    <div class="copy">
+      <p class="eyebrow">( 21 February 2025 · 14:13 UTC )</p>
+      <h1><span class="mask"><span>Bybit.</span></span></h1>
+      <p class="amount">$1.5B</p>
+      <p class="tail">leaves a Safe multisig in one transaction.</p>
+      <div class="meta"><span>~400,000 ETH</span><span>One transaction</span><span>Valid signatures</span></div>
+    </div>
+  </section>
+
+  <section class="scene" id="split">
+    <div class="head"><p class="eyebrow">( What the signers saw )</p><h2>The screen showed a transfer. The transaction replaced the code.</h2></div>
+    <div class="split-card left">
+      <p class="card-label">The screen</p>
+      <div class="item"><h3>A routine transfer.</h3><p>Known address. Normal nonce. A payload the signer expected.</p></div>
+      <div class="item"><h3>Green checks.</h3><p>The wallet confirmed the address. The interface looked correct.</p></div>
+    </div>
+    <div class="seam"></div>
+    <div class="split-card right">
+      <p class="card-label">The transaction</p>
+      <div class="item"><h3>Replace the implementation.</h3><p>A delegatecall to attacker-controlled bytecode.</p></div>
+      <div class="item"><h3>Same signature.</h3><p>The threshold signed the hash. The hash approved the swap.</p></div>
+    </div>
+    <span class="stamp valid">Valid</span>
+    <span class="stamp malicious">Malicious</span>
+  </section>
+
+  <section class="scene" id="radiant">
+    <div class="copy">
+      <p class="eyebrow">( 16 October 2024 )</p>
+      <h1>Radiant Capital.</h1>
+      <p class="amount">$53M</p>
+      <p class="tail">Same trick. Malware on a signer's device. A benign transaction on screen. Malicious calldata underneath.</p>
+    </div>
+    <p class="src">Radiant Capital post-mortem · Rekt</p>
+  </section>
+
+  <section class="scene" id="thesis">
+    <div class="copy">
+      <p class="eyebrow">( The failure )</p>
+      <h1><span class="mask"><span>The cryptography worked.</span></span><span class="italic"><span class="mask"><span>The approval didn't.</span></span></span></h1>
+      <p class="thesis"><b>A signature proves who approved.</b> It does not prove what they saw.</p>
+    </div>
+    <img class="bust" src="file:///home/endy/projects/janus/web/public/art/janus-bust-engraved.jpg" alt="" />
+    <p class="fig">FIG. I - IANVS BIFRONS. TWO FACES, ONE GATE.</p>
+  </section>
+
+  <section class="scene" id="turn">
+    <div class="copy">
+      <p class="eyebrow">( The turn )</p>
+      <h1><span class="mask"><span>One more signature.</span></span></h1>
+      <p class="sub">From a guardian that never sees the proposer's screen.</p>
+    </div>
+    <div class="seam"></div>
+    <div class="card"><img src="file:///home/endy/projects/janus/docs/submission/assets/condition-03.jpg" alt="" /></div>
+    <p class="src"><b>Janus adds one signature.</b> It reads the code, the calldata, the nonce, the chain and the gate. It does not trust the screen.</p>
+  </section>
+
+  <section class="scene" id="intent">
+    <div class="copy">
+      <p class="eyebrow">( The intent )</p>
+      <h1>The guardian signs bytecode, not a transaction.</h1>
+      <div class="checks">
+        <div class="check"><span class="n">01 / READ</span><p><b>Both implementations.</b> Both code hashes, pulled from chain.</p></div>
+        <div class="check"><span class="n">02 / BIND</span><p><b>The calldata, nonce, expiry, chain and gate.</b> The full intent.</p></div>
+        <div class="check"><span class="n">03 / REFUSE</span><p><b>Change one byte.</b> The digest changes. The signature dies.</p></div>
+      </div>
+    </div>
+    <div class="product-card" id="card06"><video id="v06" src="file:///home/endy/projects/janus/docs/submission/motion-assets/beat-06.mp4" muted preload="auto" playsinline></video></div>
+    <p class="src">REAL DIANA INTENT · OPID 0xE713…324F · EXECUTED 0x0D7488928…</p>
+  </section>
+
+  <section class="scene" id="live">
+    <div class="copy">
+      <p class="eyebrow">( Live challenge · no wallet )</p>
+      <h1>Try to break it.</h1>
+      <p class="sub">A fresh drain proposal against the current V2 proxy. Three read-only calls. No wallet. No transaction.</p>
+    </div>
+    <span class="stamp">Refused</span>
+    <div class="product-card" id="card07"><video id="v07" src="file:///home/endy/projects/janus/docs/submission/motion-assets/beat-07.mp4" muted preload="auto" playsinline></video></div>
+  </section>
+
+  <section class="scene" id="replay">
+    <div class="copy">
+      <p class="eyebrow">( The evidence )</p>
+      <h1>Every attempt has a hash.</h1>
+      <p class="sub">Seven recorded transactions. A replay you can stop, read and verify. The live challenge runs against the current proxy.</p>
+    </div>
+    <div class="product-card" id="card08"><video id="v08" src="file:///home/endy/projects/janus/docs/submission/motion-assets/beat-08.mp4" muted preload="auto" playsinline></video></div>
+    <p class="hash">0x6337b83806e7d68d6f70830bd99d29b6f52f1abb281f8b6c5b32a674acde5b94 &nbsp;·&nbsp; <span class="loss">NotApproved</span></p>
+  </section>
+
+  <section class="scene" id="upgrade">
+    <div class="copy">
+      <p class="eyebrow">( The legitimate upgrade · real Diana records )</p>
+      <h1>The code that runs is the code that was reviewed.</h1>
+    </div>
+    <span class="stamp">Executed on Diana</span>
+    <div class="product-card light" id="card09"><video id="v09" src="file:///home/endy/projects/janus/docs/submission/motion-assets/beat-09.mp4" muted preload="auto" playsinline></video></div>
+  </section>
+
+  <section class="scene" id="watch">
+    <div class="copy">
+      <p class="eyebrow">( Janus Watch )</p>
+      <h1>The watcher sees the bytecode before the signer does.</h1>
+      <p class="sub">Three operations. Two unreviewed alerts. One reviewed build. The chain is the source of truth.</p>
+    </div>
+    <span class="alert">2 unreviewed</span>
+    <div class="product-card light" id="card10"><video id="v10" src="file:///home/endy/projects/janus/docs/submission/motion-assets/beat-10.mp4" muted preload="auto" playsinline></video></div>
+  </section>
+
+  <section class="scene" id="limits">
+    <img class="art" src="file:///home/endy/projects/janus/web/public/art/janus-seam-ascii-dark.jpg" alt="" />
+    <div class="copy">
+      <p class="eyebrow">( Honest limits )</p>
+      <h1><span class="mask"><span>No hero can save a stolen key.</span></span></h1>
+      <div class="limits">
+        <div class="limit"><span>01</span><span>A stolen or coerced guardian key. This guardian stops adding protection.</span></div>
+        <div class="limit"><span>02</span><span>A guardian that signs malicious code. The gate executes it. Janus makes the decision exact, not correct.</span></div>
+        <div class="limit"><span>03</span><span>Only proxies whose admin is JanusGate are covered.</span></div>
+      </div>
+      <p class="final">The limits are on the page.</p>
+    </div>
+  </section>
+
+  <section class="scene" id="close">
+    <img class="art" src="file:///home/endy/projects/janus/web/public/art/janus-seam-engraved.jpg" alt="" />
+    <div class="copy">
+      <h1><span class="mask"><span>Every upgrade faces</span></span><span class="italic"><span class="mask"><span>both ways.</span></span></span></h1>
+      <p class="sub">Live on QoreChain Diana. The gate is open.</p>
+      <p class="url">januslabs.vercel.app <span>→</span></p>
+      <div class="badge-text"><span style="width:5px;height:5px;background:var(--gold);display:inline-block"></span>Built on QoreChain</div>
+      <p class="mono">ML-DSA-87 · pqcVerify · bytecode-bound</p>
+    </div>
+  </section>
+
+  <img class="rail-img" id="cap01" src="file:///home/endy/projects/janus/docs/submission/captions/c01l.png" alt="" />
+  <img class="rail-img" id="cap02" src="file:///home/endy/projects/janus/docs/submission/captions/cap-02.png" alt="" />
+  <img class="rail-img" id="cap03" src="file:///home/endy/projects/janus/docs/submission/captions/c03l.png" alt="" />
+  <img class="rail-img" id="cap04" src="file:///home/endy/projects/janus/docs/submission/captions/cap-04.png" alt="" />
+  <img class="rail-img" id="cap05" src="file:///home/endy/projects/janus/docs/submission/captions/cap-05.png" alt="" />
+  <img class="rail-img" id="cap06" src="file:///home/endy/projects/janus/docs/submission/captions/cap-06.png" alt="" />
+  <img class="rail-img" id="cap07" src="file:///home/endy/projects/janus/docs/submission/captions/cap-07.png" alt="" />
+  <img class="rail-img" id="cap08" src="file:///home/endy/projects/janus/docs/submission/captions/cap-08.png" alt="" />
+  <img class="rail-img" id="cap09" src="file:///home/endy/projects/janus/docs/submission/captions/cap-09.png" alt="" />
+  <img class="rail-img" id="cap10" src="file:///home/endy/projects/janus/docs/submission/captions/cap-10.png" alt="" />
+  <img class="rail-img" id="cap11" src="file:///home/endy/projects/janus/docs/submission/captions/cap-11.png" alt="" />
+  <img class="rail-img" id="cap12" src="file:///home/endy/projects/janus/docs/submission/captions/cap-12.png" alt="" />
+  <img class="rail-img" id="cap13" src="file:///home/endy/projects/janus/docs/submission/captions/cap-13.png" alt="" />
+  <img class="rail-img" id="cap14" src="file:///home/endy/projects/janus/docs/submission/captions/cap-14.png" alt="" />
+  <img class="rail-img" id="cap15" src="file:///home/endy/projects/janus/docs/submission/captions/cap-15.png" alt="" />
+  <img class="rail-img" id="cap16" src="file:///home/endy/projects/janus/docs/submission/captions/cap-16.png" alt="" />
+  <img class="rail-img" id="cap17" src="file:///home/endy/projects/janus/docs/submission/captions/cap-17.png" alt="" />
+  <img class="rail-img" id="cap18" src="file:///home/endy/projects/janus/docs/submission/captions/cap-18.png" alt="" />
+  <img class="rail-img" id="cap19" src="file:///home/endy/projects/janus/docs/submission/captions/cap-19.png" alt="" />
+  <img class="rail-img" id="cap20" src="file:///home/endy/projects/janus/docs/submission/captions/cap-20.png" alt="" />
+</div>
+
+<script>
+  const scenes=[
+    {id:'bybit',start:0,end:5,dark:false},
+    {id:'split',start:5,end:15,dark:false},
+    {id:'radiant',start:15,end:25,dark:false},
+    {id:'thesis',start:25,end:35,dark:false},
+    {id:'turn',start:35,end:46.5,dark:false},
+    {id:'intent',start:46.5,end:65.5,dark:true},
+    {id:'live',start:65.5,end:86,dark:true},
+    {id:'replay',start:86,end:101.5,dark:true},
+    {id:'upgrade',start:101.5,end:118.5,dark:false},
+    {id:'watch',start:118.5,end:132,dark:false},
+    {id:'limits',start:132,end:155.5,dark:true},
+    {id:'close',start:155.5,end:165,dark:false}
+  ];
+  const products=[
+    {video:'v06',start:46.5,end:65.5,dur:19},
+    {video:'v07',start:65.5,end:86,dur:20.5},
+    {video:'v08',start:86,end:101.5,dur:15.5},
+    {video:'v09',start:101.5,end:118.5,dur:17},
+    {video:'v10',start:118.5,end:132,dur:13.5}
+  ];
+  const caps=[
+    {t:0,id:'cap01'},{t:7,id:'cap02'},{t:15,id:'cap03'},{t:25,id:'cap04'},{t:35,id:'cap05'},
+    {t:46.5,id:'cap06'},{t:52,id:'cap07'},{t:60,id:'cap08'},{t:65.5,id:'cap09'},
+    {t:77,id:'cap10'},{t:79,id:'cap11'},{t:81,id:'cap12'},{t:83,id:'cap13'},
+    {t:88.5,id:'cap14'},{t:101.5,id:'cap15'},{t:118.5,id:'cap16'},
+    {t:132,id:'cap17'},{t:137.5,id:'cap18'},{t:145,id:'cap19'},{t:155.5,id:'cap20'}
+  ];
+  const q=id=>document.getElementById(id);
+  let lastVideo=null;
+  async function renderFrame(t){
+    document.getAnimations().forEach(a=>{a.pause(); a.currentTime=Math.max(0,t)*1000;});
+    const active=scenes.find(s=>t>=s.start&&t<s.end)||scenes[scenes.length-1];
+    for(const s of scenes){const el=q(s.id); const on=(s===active); el.classList.toggle('on',on);}
+    q('lock-light').style.display=active.dark?'none':'flex';
+    q('lock-dark').style.display=active.dark?'flex':'none';
+    q('corner-light').style.display=active.dark?'none':'block';
+    q('corner-dark').style.display=active.dark?'block':'none';
+    q('border').classList.toggle('dark',active.dark);
+    q('bg-light').style.display=active.dark?'none':'block';
+    q('bg-dark').style.display=active.dark?'block':'none';
+    let cap=caps[0]; for(const c of caps){if(t>=c.t) cap=c;}
+    for(const c of caps){q(c.id).style.opacity=(c===cap?1:0);}
+    const prod=products.find(p=>t>=p.start&&t<p.end);
+    if(prod){
+      const v=q(prod.video);
+      const local=Math.min(prod.dur-0.04,Math.max(0,t-prod.start));
+      if(Math.abs(v.currentTime-local)>0.02){
+        v.currentTime=local;
+        await new Promise(r=>{const done=()=>{v.removeEventListener('seeked',done); r();}; v.addEventListener('seeked',done); setTimeout(done,1200);});
+      }
+      lastVideo=v;
+    }
+  }
+  window.renderFrame=renderFrame;
+  Promise.all(Array.from(document.querySelectorAll('video')).map(v=>v.readyState>=2?Promise.resolve():new Promise(r=>v.addEventListener('loadeddata',r,{once:true})))).then(()=>{renderFrame(0);});
+</script>
+</body>
+</html>

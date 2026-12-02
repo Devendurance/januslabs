@@ -2,7 +2,7 @@
 
 ## Doing
 - Frontend is built, verified and deployed at https://januslabs.vercel.app. The live challenge, Watch pages, replay, Lenis, reveals and README are done.
-- The 2:45 film is assembled at docs/submission/final/januslabs-film-01.mp4. It uses the approved 12-beat structure, the Daniel VO, the real screen recordings, the caption rail and the 1px gold/terracotta highlights. Audio is -16.35 LUFS, true peak -1.27 dBTP. The MP4 is local and untracked pending final review.
+- The motion rebuild is rendering. docs/submission/motion-film.html is the full 2:45 in the reference motion grammar: kinetic type, split cards, stamps, product cards with the real screen recordings, and the Daniel VO. The 22s motion test is at docs/submission/motion-test-01.mp4. The earlier editorial cut remains at docs/submission/final/januslabs-film-01.mp4 for comparison.
 
 ## Done
 - Phase 0 passed on Diana. pqcVerify accepts the 41-byte `janus-v1:` format and rejects tampering.
@@ -16,7 +16,7 @@
 - Phase 5: Neon schema migrated, Watch backfilled 3 operations and 7 events, 3 unreviewed-bytecode alerts, drill imported with passed=true. Read API on port 8790 locally.
 
 ## Next
-- Get final cut approval. Watch docs/submission/final/januslabs-film-01.mp4. Then commit and push the MP4, update the project page/video upload, and finish the submission fields.
+- Finish the full motion frame render, encode docs/submission/final/januslabs-film-01-motion.mp4, inspect key beats, and present it for approval. Then commit/push, update the project page/video upload, and finish the submission fields.
 - After approval: commit the final MP4, upload it to the project page, update the final submission fields, run the secret scan.
 - Update the project page: live URL, audited gate/proxy qor1 addresses, cover docs/submission/cover.png, kits and AI-native option. Mention the live no-wallet challenge.
 - Install the QoreChain Build GitHub App on the repo.

@@ -2,12 +2,12 @@
 
 ## Music
 
-"Overriding Concern" by Kevin MacLeod (incompetech.com).
+The motion film uses "Long Time Coming" by Kevin MacLeod (incompetech.com).
 
 Licensed under Creative Commons: By Attribution 4.0.
 https://creativecommons.org/licenses/by/4.0/
 
-The film uses the section from 0:20 to the end of the track, with the opening 20 seconds low-passed as room tone.
+The earlier editorial cut used "Overriding Concern" by Kevin MacLeod, also CC BY 4.0. The motion cut supersedes it.
 
 ## Sound effects
 
