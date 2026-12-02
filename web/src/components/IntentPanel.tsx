@@ -32,6 +32,7 @@ export function IntentPanel({ intent, opShort }: { intent: PanelIntent; opShort:
   const sheetRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const dragStart = useRef<number | null>(null);
+  const dragDelta = useRef(0);
 
   const mobileRows = [
     { key: 'new impl', value: intent.newImplShort },
@@ -94,16 +95,20 @@ export function IntentPanel({ intent, opShort }: { intent: PanelIntent; opShort:
   // Drag the grabber or header down to dismiss.
   const onPointerDown = (e: ReactPointerEvent) => {
     dragStart.current = e.clientY;
+    dragDelta.current = 0;
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
   };
   const onPointerMove = (e: ReactPointerEvent) => {
     if (dragStart.current === null) return;
-    setDrag(Math.max(0, e.clientY - dragStart.current));
+    dragDelta.current = Math.max(0, e.clientY - dragStart.current);
+    setDrag(dragDelta.current);
   };
   const onPointerUp = () => {
     if (dragStart.current === null) return;
+    const shouldClose = dragDelta.current > 110;
     dragStart.current = null;
-    if (drag > 110) closeSheet();
+    dragDelta.current = 0;
+    if (shouldClose) closeSheet();
     setDrag(0);
   };
 

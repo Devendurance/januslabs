@@ -30,6 +30,7 @@ export function SiteNav({ current }: { current?: NavKey }) {
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const touchStart = useRef<number | null>(null);
+  const touchDelta = useRef(0);
 
   // Scroll state: translucent nav, compact mobile nav, section label, read progress.
   useEffect(() => {
@@ -113,16 +114,19 @@ export function SiteNav({ current }: { current?: NavKey }) {
   // Swipe up to dismiss.
   const onTouchStart = (e: ReactTouchEvent) => {
     touchStart.current = e.touches[0].clientY;
+    touchDelta.current = 0;
   };
   const onTouchMove = (e: ReactTouchEvent) => {
     if (touchStart.current === null) return;
-    const dy = e.touches[0].clientY - touchStart.current;
-    setDrag(Math.min(0, dy));
+    touchDelta.current = Math.min(0, e.touches[0].clientY - touchStart.current);
+    setDrag(touchDelta.current);
   };
   const onTouchEnd = () => {
     if (touchStart.current === null) return;
+    const shouldClose = touchDelta.current < -80;
     touchStart.current = null;
-    if (drag < -80) closeMenu();
+    touchDelta.current = 0;
+    if (shouldClose) closeMenu();
     setDrag(0);
   };
 

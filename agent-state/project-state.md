@@ -9,6 +9,7 @@ Updated 2 Dec 2026, 12:50 UTC.
   - `src/drill.ts` runs the on-chain attack matrix and writes evidence JSON.
 - `contracts/`: Foundry project, 67 tests passing, real ML-DSA-87 signatures through FFI. Coverage 97.28% lines on JanusGate, 100% on QorePQC.
 - Diana deployment with all demo contracts, 5 EVM windows, 10,000 jUSD in the vault, and a completed attack drill.
+- `web/`: Next.js 16 app built to DESIGN.md. Landing page, attack drill and Janus Lens pages, read API route handlers, real audited-deployment data, mobile menu, compact sticky nav with read progress, sticky CTA, conditions carousel, intent bottom sheet with no sign action. Lint, typecheck and build pass.
 
 ## Deployed on Diana (audited source, commit ec0aec3)
 - Gate `0x1cEc24a6F662f67dF8c1D762Bb8311343CD447c3` (qor1rnkzffhkvtm8m7xp6a3thqc3xs7dg37rz83ey3)
@@ -42,3 +43,4 @@ Updated 2 Dec 2026, 12:50 UTC.
 | QCAI stages | Gate S1+S2, Proxy S1, all 85 | n/a | n/a | docs/AUDIT.md |
 | Watch + API | yes | typecheck | indexed new gate | diana.md |
 | Design system | yes | n/a | n/a | DESIGN.md, design/, Figma |
+| Frontend | yes | lint, typecheck, build | not deployed | web/README.md |

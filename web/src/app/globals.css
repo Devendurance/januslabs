@@ -110,6 +110,9 @@ p {
   left: 16px;
   top: -60px;
   z-index: 100;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
   background: var(--ink);
   color: var(--parchment);
   padding: 12px 16px;
@@ -443,7 +446,19 @@ p {
 .hero-art {
   position: absolute;
   inset: 0;
-  z-index: -2;
+  z-index: 0;
+}
+
+.hero-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(246, 241, 228, 0.16),
+    rgba(246, 241, 228, 0.06) 45%,
+    rgba(246, 241, 228, 0.26)
+  );
 }
 
 .hero-art img {
@@ -455,20 +470,25 @@ p {
 
 .hero-halo {
   position: absolute;
-  z-index: -1;
+  z-index: 1;
   left: 50%;
-  top: 368px;
-  width: 980px;
-  height: 760px;
+  top: 360px;
+  width: 920px;
+  height: 700px;
   transform: translate(-50%, -50%);
-  background: radial-gradient(closest-side, rgba(246, 241, 228, 0.94), rgba(246, 241, 228, 0.8) 55%, transparent);
+  background: radial-gradient(
+    closest-side,
+    rgba(246, 241, 228, 0.99),
+    rgba(246, 241, 228, 0.88) 55%,
+    transparent
+  );
   pointer-events: none;
 }
 
 .hero-geo {
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: 2;
   pointer-events: none;
 }
 
@@ -573,15 +593,15 @@ p {
 
 .hero-copy {
   position: relative;
-  z-index: 1;
+  z-index: 3;
   width: 720px;
   margin: 0 auto;
-  padding-top: 144px;
+  padding-top: 118px;
   text-align: center;
 }
 
 .hero h1 {
-  margin-top: 26px;
+  margin-top: 22px;
   font-family: var(--sans);
   font-size: 80px;
   font-weight: 300;
@@ -601,19 +621,19 @@ p {
 
 .hero .lead {
   width: 580px;
-  margin: 46px auto 0;
+  margin: 34px auto 0;
   color: var(--text-2);
   line-height: 1.6;
 }
 
 .hero .btn-row {
   justify-content: center;
-  margin-top: 46px;
+  margin-top: 34px;
 }
 
 .ticker {
   position: absolute;
-  z-index: 1;
+  z-index: 3;
   left: 50%;
   bottom: 36px;
   transform: translateX(-50%);
@@ -696,20 +716,22 @@ p {
 }
 
 .problem-copy {
-  padding-top: 28px;
+  padding-top: 0;
 }
 
 .problem-copy .statement {
-  margin-top: 24px;
+  margin-top: 20px;
+  font-size: 48px;
 }
 
 .problem-copy .lead {
-  margin-top: 36px;
+  margin-top: 28px;
   max-width: 620px;
+  font-size: 16px;
 }
 
 .incidents {
-  margin-top: 40px;
+  margin-top: 32px;
   list-style: none;
   padding: 0;
 }
@@ -718,7 +740,7 @@ p {
   display: grid;
   grid-template-columns: 100px 1fr auto;
   column-gap: 0;
-  padding: 24px 0 24px;
+  padding: 18px 0;
   border-top: 1px solid var(--hairline);
 }
 
@@ -741,9 +763,9 @@ p {
 }
 
 .incident p {
-  margin-top: 10px;
+  margin-top: 8px;
   max-width: 400px;
-  font-size: 14px;
+  font-size: 13.5px;
   line-height: 1.5;
   color: var(--text-2);
 }
@@ -894,7 +916,7 @@ p {
 }
 
 .qday-copy {
-  padding: 120px 72px 120px 80px;
+  padding: 96px 72px 96px 80px;
   min-width: 0;
 }
 
@@ -929,7 +951,7 @@ p {
 }
 
 .intent {
-  margin-top: 40px;
+  margin-top: 32px;
   max-width: 727px;
   background: var(--ob-raised);
   border: 1px solid var(--ob-line);
@@ -974,9 +996,9 @@ p {
 .intent-row {
   display: grid;
   grid-template-columns: 150px 1fr;
-  padding: 11px 20px;
+  padding: 9px 20px;
   font-size: 12.5px;
-  line-height: 1.6;
+  line-height: 1.5;
 }
 
 .intent-row dt {
@@ -1017,7 +1039,7 @@ p {
 /* ---------------------------------------------------------------- close */
 
 .closing {
-  padding: 160px var(--margin) 128px;
+  padding: 112px var(--margin) 128px;
   text-align: center;
 }
 
@@ -1133,6 +1155,7 @@ p {
   height: 100%;
   object-fit: cover;
   object-position: center 40%;
+  opacity: 0.9;
 }
 
 .footer-art::before {
@@ -1547,7 +1570,7 @@ p {
 
   /* hero */
   .hero {
-    height: 633px;
+    height: 700px;
   }
 
   .hero-corner {
@@ -1555,10 +1578,10 @@ p {
   }
 
   .hero-halo {
-    top: 210px;
-    width: 520px;
-    height: 520px;
-    background: radial-gradient(closest-side, rgba(246, 241, 228, 0.97), rgba(246, 241, 228, 0.9) 55%, transparent);
+    top: 250px;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(closest-side, rgba(246, 241, 228, 0.99), rgba(246, 241, 228, 0.92) 58%, transparent);
   }
 
   .orbit {
@@ -1936,6 +1959,29 @@ p {
     margin-top: 32px;
   }
 
+  /* touch targets */
+  .incident .sources .mono-link,
+  .intent-source a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .incident .sources .mono-link::after,
+  .intent-source a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 44px;
+  }
+
+  .copy-btn {
+    min-height: 44px;
+  }
+
   /* footer */
   .footer {
     height: auto;
@@ -1977,7 +2023,9 @@ p {
   }
 
   .footer-col a {
-    min-height: 27px;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
     font-size: 15px;
   }
 
@@ -2200,6 +2248,11 @@ p {
 .sheet-root.is-open {
   visibility: visible;
   transition: visibility 0s;
+}
+
+body:has(.sheet-root.is-open) .nav,
+body:has(.sheet-root.is-open) .sticky-cta {
+  visibility: hidden;
 }
 
 .scrim {

@@ -1,8 +1,7 @@
 # Left off
 
 ## Doing
-- QCAI done: Stage 1 and Stage 2 on JanusGate, Stage 1 on JanusProxy, all 85/100, all triaged in docs/AUDIT.md. DESIGN.md and the design/ kit are merged in from `design/brand-system`. The frontend can start.
-- Redeployed the audited source (ec0aec3) on Diana, reran the drill, ran the legit upgrade with a review receipt. Evidence in docs/evidence/diana.md.
+- Frontend is built and verified against the design previews. Next: deploy web/ to Vercel, then finish the root README and submission assets.
 
 ## Done
 - Phase 0 passed on Diana. pqcVerify accepts the 41-byte `janus-v1:` format and rejects tampering.
@@ -16,10 +15,10 @@
 - Phase 5: Neon schema migrated, Watch backfilled 3 operations and 7 events, 3 unreviewed-bytecode alerts, drill imported with passed=true. Read API on port 8790 locally.
 
 ## Next
-- Frontend (Phase 7): build web/ to DESIGN.md, using the previews in design/05-figma-previews/ for desktop 1440 and mobile 390. Use real data from the read API and docs/evidence/diana.md (audited deploy), never the placeholder hashes in the Figma intent cards.
+- Deploy web/ to Vercel with DATABASE_URL, DATABASE_URL_UNPOOLED, DIANA_EVM_RPC and JANUS_GATE_ADDRESS set.
 - README.md is still the 11-byte stub. Write it (submission requirement).
 - User: update project page addresses from docs/PROJECT_PAGE.md (gate and proxy qor1 changed).
-- Phase 6 done: DESIGN.md is filled in.
+- Submission assets: cover image, video, project page fields, GitHub app, final secret scan.
 
 ## Known issues
 - QCAI Stage 1: 85/100, Medium, 4 findings. Nonce finding fixed with explicit NonceExhausted checks. The other three are documented false positives or info. See docs/AUDIT.md.
@@ -27,4 +26,4 @@
 - Project page is live at https://build.qorechain.io/p/januslabs. Ship Weeks PQC check badge earned.
 - Old pre-audit deployment (gate 0x97Cd..., proxy 0xFA5d...) is history only, records in *-v0-preaudit.json.
 - Watch/API local only, not deployed to Vercel yet.
-- Frontend not started. DESIGN.md is ready.
+- Frontend is built. Landing, drill and lens pages use the audited Diana deployment. Desktop 1440 and mobile 390 screenshots match the previews. Interactions pass: menu Escape/back/swipe, sticky CTA direction, carousel keyboard, intent sheet Escape/drag.

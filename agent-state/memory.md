@@ -55,3 +55,11 @@
 - Figma file for the brand: https://www.figma.com/design/m79A23yc3Buddd8rCE5Kai (Starter plan). Starter allows only 3 pages per file, so desktop and mobile share the Landing page as separate sections. The Figma MCP has a call cap on Starter, so don't rely on it. Use the PNGs in design/05-figma-previews/.
 - Figma variables: collection "Janus / Color" (16 colours) and "Janus / Space". Components: Button / Line-Art (Solid, Line, On Obsidian), Eyebrow, Card / Condition, Logo / Lockup / Ink and Parchment.
 - design/tools/make_assets.py regenerates the engraved and ASCII art. Moodboard references and original photos are deliberately not in the repo.
+
+- Frontend is Next.js 16 in web/. Fonts are Newsreader, Geist and Geist Mono via next/font. All copy and data come from src/data/*.json synced from contracts/deployments/diana.json and docs/evidence.
+- Do not add a sign action in the web UI. Signing is offline in Janus Lens.
+- Dev indicator is disabled in next.config.ts. Keep it off for clean screenshots.
+- The hero art uses a light parchment wash plus a 920x700 radial halo. The closing and menu figures use janus-seam-engraved.jpg. The footer art uses opacity 0.9 with a 140px parchment fade.
+- Mobile touch targets: footer links are 44px tall. Source links and the tx link use 44px pseudo-element hit areas to keep the layout compact. Copy buttons are 44px.
+- Intent sheet and menu dismiss use refs for drag/touch delta; state alone is stale on pointerup/touchend.
+- Screenshot states: menu on /lens (Janus Lens italic current), conditions carousel at card 03, intent sheet over Q-Day. Preview PNGs are in design/05-figma-previews.
