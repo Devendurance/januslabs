@@ -40,3 +40,8 @@
 - The read API runs on port 8790 locally because 8787 is occupied by another process. Endpoints: /health, /api/operations, /api/operations/:opId, /api/alerts, /api/reviewed-builds, /api/drill, /api/stats.
 - QCAI has no discoverable public URL in the docs or build site. The user must locate it from the project page or My space.
 - The next hard gate is DESIGN.md. Do not start web/ before the user updates it.
+
+- QCAI is the Contract Auditor at https://dashboard.qorechain.io/audit, not a build.qorechain.io feature. It audits pasted source only, one contract at a time.
+- QCAI Stage 1 JanusGate: 85/100, Medium, 4 findings. High execute access control is a deliberate false positive. Medium nonce overflow is fixed with NonceExhausted checks. Low rotation race is a false positive (staticcall only). Info EIP-1967 is covered by a slot test. See docs/AUDIT.md.
+- Flatten with `forge flatten src/JanusGate.sol -o ../docs/audit/JanusGate.sol` after any contract change.
+- The user's second audit attempt on JanusProxy did not go through despite 300 QOR. The first audit each UTC day is free. Ask for the displayed Audit Cost and error if Stage 2 fails.
