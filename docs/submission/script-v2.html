@@ -98,6 +98,111 @@
   .f05 .lockup{position:absolute;left:112px;top:50px}
 
   .frame .hint{position:absolute;left:112px;bottom:100px;font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+  .rec{position:absolute;top:54px;right:112px;font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .dark .rec{color:rgba(233,228,212,.45)}
+  .rec::before{content:'●';margin-right:8px;font-size:8px;color:var(--terracotta)}
+  .f06 .corner,.f07 .corner,.f08 .corner,.f09 .corner,.f10 .corner{display:none}
+
+  /* 06 intent */
+  .f06 .copy{position:absolute;left:112px;top:96px;width:720px}
+  .f06 h1{margin-top:18px;font-family:'Newsreader',serif;font-size:60px;font-weight:300;line-height:1.0;letter-spacing:-.035em}
+  .f06 .checks{margin-top:30px}
+  .f06 .check{display:flex;gap:16px;padding:13px 0;border-top:1px solid var(--ob-line)}
+  .f06 .check:last-child{border-bottom:1px solid var(--ob-line)}
+  .f06 .n{font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.08em;color:var(--gold);padding-top:3px;white-space:nowrap}
+  .f06 .check p{font-size:14px;line-height:1.45;color:rgba(233,228,212,.65)}
+  .f06 .check b{font-weight:400;color:var(--ob-text)}
+  .f06 .card-wrap{position:absolute;left:870px;top:230px;width:960px;height:440px;border:1px solid rgba(201,162,74,.5);overflow:hidden;background:var(--ob-raised)}
+  .f06 .card-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+  .f06 .hl{position:absolute;border-left:1px solid var(--gold);border-bottom:1px solid var(--gold);pointer-events:none}
+  .f06 .hl::before{content:'';position:absolute;left:-2px;bottom:-2px;width:5px;height:5px;background:var(--gold)}
+  .f06 .hl span{position:absolute;left:9px;bottom:3px;font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.06em;color:var(--gold);text-transform:uppercase;white-space:nowrap}
+  .f06 .hl.a{left:12px;top:112px;width:620px;height:82px}
+  .f06 .hl.b{left:12px;top:212px;width:620px;height:40px}
+  .f06 .hl.c{left:12px;top:360px;width:850px;height:40px}
+  .f06 .src{position:absolute;left:112px;bottom:104px;font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:rgba(233,228,212,.4)}
+  .f06 .lockup{position:absolute;left:112px;top:50px}
+
+  /* 07 live */
+  .f07 .copy{position:absolute;left:112px;top:72px;width:1600px}
+  .f07 h1{margin-top:12px;font-family:'Newsreader',serif;font-size:78px;font-weight:300;line-height:.98;letter-spacing:-.04em}
+  .f07 .sub{margin-top:14px;font-size:17px;line-height:1.45;color:rgba(233,228,212,.65)}
+  .f07 .screen{position:absolute;left:112px;top:286px;width:1696px;height:676px;border:1px solid rgba(201,162,74,.55);overflow:hidden;background:var(--parchment)}
+  .f07 .screen img{width:100%;height:100%;object-fit:cover;display:block}
+  .f07 .hl{position:absolute;border-left:1px solid var(--terracotta);border-bottom:1px solid var(--terracotta);pointer-events:none;z-index:10}
+  .f07 .hl::before{content:'';position:absolute;left:-2px;bottom:-2px;width:5px;height:5px;background:var(--terracotta)}
+  .f07 .hl span{position:absolute;right:0;bottom:3px;font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.06em;color:var(--terracotta);text-transform:uppercase;white-space:nowrap}
+  .f07 .hl.a{left:905px;top:208px;width:740px;height:30px}
+  .f07 .hl.b{left:905px;top:380px;width:740px;height:30px}
+  .f07 .hl.c{left:905px;top:552px;width:740px;height:30px}
+  .f07 .stamp{position:absolute;right:142px;top:240px;padding:7px 12px;border:1px solid var(--terracotta);color:var(--terracotta);font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.12em;background:var(--obsidian);z-index:20}
+  .f07 .lockup{position:absolute;left:112px;top:50px}
+
+  /* 08 replay */
+  .f08 .copy{position:absolute;left:112px;top:120px;width:600px}
+  .f08 h1{margin-top:20px;font-family:'Newsreader',serif;font-size:70px;font-weight:300;line-height:1.0;letter-spacing:-.035em}
+  .f08 .sub{margin-top:24px;width:520px;font-size:16px;line-height:1.55;color:rgba(233,228,212,.66)}
+  .f08 .screen{position:absolute;left:650px;top:220px;width:1200px;height:528px;border:1px solid rgba(201,162,74,.45);overflow:hidden;background:var(--ob-raised)}
+  .f08 .screen img{width:100%;height:100%;object-fit:cover;display:block}
+  .f08 .hash{position:absolute;left:650px;top:766px;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.04em;color:rgba(233,228,212,.5)}
+  .f08 .hash .loss{color:var(--terracotta)}
+  .f08 .hl{position:absolute;border-left:1px solid var(--gold);border-bottom:1px solid var(--gold);pointer-events:none;z-index:10}
+  .f08 .hl.a{left:12px;top:158px;width:360px;height:32px}
+  .f08 .hl.b{left:640px;top:158px;width:520px;height:32px;border-color:var(--terracotta)}
+  .f08 .hl.b::before{background:var(--terracotta)}
+  .f08 .lockup{position:absolute;left:112px;top:50px}
+
+  /* 09 upgrade */
+  .f09 .eyebrow{position:absolute;left:112px;top:100px;font-size:12px}
+  .f09 h1{position:absolute;left:112px;top:132px;width:1696px;font-family:'Newsreader',serif;font-size:50px;font-weight:300;line-height:1.0;letter-spacing:-.03em}
+  .f09 .screen{position:absolute;left:260px;top:200px;width:1400px;height:766px;border:1px solid rgba(30,54,168,.45);overflow:hidden;background:var(--parchment)}
+  .f09 .screen img{width:100%;height:100%;object-fit:cover;display:block}
+  .f09 .stamp{position:absolute;right:250px;top:166px;padding:6px 11px;border:1px solid rgba(201,162,74,.7);color:#7d5f18;font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.1em;background:rgba(246,241,228,.92);z-index:20}
+  .f09 .hl{position:absolute;border-left:1px solid var(--gold);border-bottom:1px solid var(--gold);pointer-events:none;z-index:10}
+  .f09 .hl::before{content:'';position:absolute;right:-2px;bottom:-2px;width:5px;height:5px;background:var(--gold)}
+  .f09 .hl span{position:absolute;right:4px;bottom:4px;font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.06em;color:#7d5f18;text-transform:uppercase;white-space:nowrap}
+  .f09 .hl.a{left:16px;top:645px;width:1330px;height:40px}
+  .f09 .lockup{position:absolute;left:112px;top:50px}
+
+  /* 10 watch */
+  .f10 .copy{position:absolute;left:112px;top:96px;width:1500px}
+  .f10 h1{margin-top:14px;font-family:'Newsreader',serif;font-size:44px;font-weight:300;line-height:1.04;letter-spacing:-.025em}
+  .f10 .sub{margin-top:12px;font-size:15px;line-height:1.45;color:var(--text-2)}
+  .f10 .screen{position:absolute;left:320px;top:270px;width:1280px;height:711px;border:1px solid rgba(30,54,168,.45);overflow:hidden;background:var(--parchment)}
+  .f10 .screen img{width:100%;height:100%;object-fit:cover;display:block}
+  .f10 .alert{position:absolute;right:182px;top:236px;padding:6px 11px;border:1px solid rgba(168,50,30,.55);color:var(--terracotta);font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.1em;background:var(--parchment);z-index:20}
+  .f10 .hl{position:absolute;pointer-events:none;z-index:10}
+  .f10 .hl.gold{border-left:1px solid var(--gold);border-bottom:1px solid var(--gold)}
+  .f10 .hl.red{border-left:1px solid var(--terracotta);border-bottom:1px solid var(--terracotta)}
+  .f10 .hl.a{left:70px;top:207px;width:1140px;height:38px}
+  .f10 .hl.b{left:70px;top:500px;width:1140px;height:40px}
+  .f10 .hl.c{left:70px;top:585px;width:1140px;height:40px}
+  .f10 .lockup{position:absolute;left:112px;top:50px}
+
+  /* 11 limits */
+  .f11 .copy{position:absolute;left:112px;top:128px;width:1030px}
+  .f11 h1{margin-top:24px;font-family:'Newsreader',serif;font-size:78px;font-weight:300;line-height:.98;letter-spacing:-.04em;color:var(--ob-text)}
+  .f11 .limits{margin-top:40px}
+  .f11 .limit{display:flex;gap:18px;padding:16px 0;border-top:1px solid var(--ob-line);font-size:17px;line-height:1.45;color:rgba(233,228,212,.66)}
+  .f11 .limit span:first-child{color:var(--gold);font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.08em;padding-top:5px;white-space:nowrap}
+  .f11 .final{margin-top:30px;font-family:'Newsreader',serif;font-style:italic;font-size:32px;color:var(--parchment)}
+  .f11 .art{position:absolute;right:0;top:0;width:660px;height:1080px;object-fit:cover;opacity:.55}
+  .f11 .lockup{position:absolute;left:112px;top:50px}
+
+  /* 12 close */
+  .f12{text-align:center}
+  .f12 .art{position:absolute;left:870px;top:54px;width:180px;height:300px;object-fit:cover;border:1px solid rgba(30,54,168,.55)}
+  .f12 .copy{position:absolute;left:50%;top:400px;width:1400px;transform:translateX(-50%)}
+  .f12 h1{font-family:'Newsreader',serif;font-size:74px;font-weight:300;line-height:1.0;letter-spacing:-.035em}
+  .f12 h1 .italic{display:block}
+  .f12 .sub{margin-top:22px;font-size:18px;color:var(--text-2)}
+  .f12 .url{display:inline-block;margin-top:28px;padding:14px 24px;background:var(--ink);color:var(--parchment);font-size:15px;letter-spacing:.02em}
+  .f12 .url span{margin-left:24px}
+  .f12 .badge-text{display:inline-flex;align-items:center;gap:10px;margin-top:0;margin-left:12px;vertical-align:middle;padding:8px 12px;border:1px solid var(--ink);font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+  .f12 .mono{margin-top:18px;font-size:10px;color:var(--muted)}
+  .f12 .lockup{position:absolute;left:112px;top:50px}
+  .f12 .corner{position:absolute;top:54px;right:112px}
 </style>
 </head>
 <body>
@@ -154,7 +259,7 @@
     <p class="tail">Same trick. Malware on a signer's device. A benign transaction on screen. Malicious calldata underneath.</p>
   </div>
   <p class="src source">Radiant Capital post-mortem · Rekt</p>
-  <div class="rail"><span class="mark"></span><p>Four months earlier, Radiant Capital. <span class="num">$53M</span>. Same pattern.</p></div>
+  <div class="rail"><span class="mark"></span><p>Four months earlier, Radiant Capital. <span class="num">$53M</span>. Same trick.</p></div>
 </section>
 
 <!-- 04 FAILURE -->
@@ -184,6 +289,137 @@
   <p class="src"><b>Janus adds one signature.</b> It reads the code, the calldata, the nonce, the chain and the gate. It does not trust the screen.</p>
   <img class="cards" src="file:///home/endy/projects/janus/docs/screenshots/conditions-cards-strip.jpg" alt="" />
   <div class="rail"><span class="mark"></span><p>Janus adds one more signature. From a guardian that never sees the proposer's screen.</p></div>
+</section>
+
+<!-- 06 INTENT -->
+<section class="frame dark f06" id="s06">
+  <div class="lockup"><img src="file:///home/endy/projects/janus/web/public/brand/janus-mark-on-obsidian.svg" alt="" /><span class="wordmark">Janus<em>Labs</em></span></div>
+  <p class="corner">FILM 01 / 06</p>
+  <p class="rec">SCREEN RECORDING · /#qday · SCROLL + HOVER</p>
+  <div class="copy">
+    <p class="eyebrow">( The intent )</p>
+    <h1>The guardian signs bytecode, not a transaction.</h1>
+    <div class="checks">
+      <div class="check"><span class="n">01 / READ</span><p><b>Both implementations.</b> Both code hashes, pulled from chain.</p></div>
+      <div class="check"><span class="n">02 / BIND</span><p><b>The calldata, nonce, expiry, chain and gate.</b> The full intent.</p></div>
+      <div class="check"><span class="n">03 / REFUSE</span><p><b>Change one byte.</b> The digest changes. The signature dies.</p></div>
+    </div>
+  </div>
+  <div class="card-wrap">
+    <img src="file:///home/endy/projects/janus/docs/screenshots/intent-card.jpg" alt="" />
+    <span class="hl a"><span>Both code hashes</span></span>
+    <span class="hl b"><span>Init calldata</span></span>
+    <span class="hl c"><span>ML-DSA-87 · pqcVerify</span></span>
+  </div>
+  <p class="src">REAL DIANA INTENT · OPID 0xE713…324F · EXECUTED 0x0D7488928…</p>
+  <div class="rail"><span class="mark"></span><p>It doesn't sign the transaction. It signs the bytecode.</p></div>
+</section>
+
+<!-- 07 LIVE ATTACK -->
+<section class="frame dark f07" id="s07">
+  <div class="lockup"><img src="file:///home/endy/projects/janus/web/public/brand/janus-mark-on-obsidian.svg" alt="" /><span class="wordmark">Janus<em>Labs</em></span></div>
+  <p class="corner">FILM 01 / 07</p>
+  <p class="rec">SCREEN RECORDING · /drill · SCROLL + 3 CLICKS</p>
+  <div class="copy">
+    <p class="eyebrow">( Live challenge · no wallet )</p>
+    <h1>Try to break it.</h1>
+    <p class="sub">A fresh drain proposal against the current V2 proxy. Three read-only calls. No wallet. No transaction.</p>
+  </div>
+  <span class="stamp">Refused</span>
+  <div class="screen">
+    <img src="file:///home/endy/projects/janus/docs/screenshots/live-attack-card.jpg" alt="" />
+    <span class="hl a"></span>
+    <span class="hl b"></span>
+    <span class="hl c"></span>
+  </div>
+  <div class="rail"><span class="mark"></span><p>Not approved. Invalid signature. Not admin. The proxy does not move.</p></div>
+</section>
+
+<!-- 08 REPLAY -->
+<section class="frame dark f08" id="s08">
+  <div class="lockup"><img src="file:///home/endy/projects/janus/web/public/brand/janus-mark-on-obsidian.svg" alt="" /><span class="wordmark">Janus<em>Labs</em></span></div>
+  <p class="corner">FILM 01 / 08</p>
+  <p class="rec">SCREEN RECORDING · /drill#replay · PAUSE + HOVER</p>
+  <div class="copy">
+    <p class="eyebrow">( The evidence )</p>
+    <h1>Every attempt has a hash.</h1>
+    <p class="sub">Seven recorded transactions. A replay you can stop, read and verify. The live challenge runs against the current proxy.</p>
+  </div>
+  <div class="screen">
+    <img src="file:///home/endy/projects/janus/docs/screenshots/drill-replay.jpg" alt="" />
+    <span class="hl a"></span>
+    <span class="hl b"></span>
+  </div>
+  <p class="hash">0x6337b83806e7d68d6f70830bd99d29b6f52f1abb281f8b6c5b32a674acde5b94 &nbsp;·&nbsp; <span class="loss">NotApproved</span></p>
+  <div class="rail"><span class="mark"></span><p>Every attempt leaves a hash. Seven recorded transactions. A replay you can stop, read, and verify.</p></div>
+</section>
+
+<!-- 09 UPGRADE -->
+<section class="frame f09" id="s09">
+  <div class="lockup"><img src="file:///home/endy/projects/janus/web/public/brand/janus-mark-ink.svg" alt="" /><span class="wordmark">Janus<em>Labs</em></span></div>
+  <p class="corner">FILM 01 / 09</p>
+  <p class="rec">SCREEN RECORDING · /drill#trace · SCROLL + HOVER</p>
+  <p class="eyebrow">( The legitimate upgrade · real Diana records )</p>
+  <h1>The code that runs is the code that was reviewed.</h1>
+  <span class="stamp">Executed on Diana</span>
+  <div class="screen">
+    <img src="file:///home/endy/projects/janus/docs/screenshots/trace-card.jpg" alt="" />
+    <span class="hl a"></span>
+  </div>
+  <div class="rail"><span class="mark"></span><p>And when the upgrade is legitimate? The code that runs is the code that was reviewed. Executed on Diana.</p></div>
+</section>
+
+<!-- 10 WATCH -->
+<section class="frame f10" id="s10">
+  <div class="lockup"><img src="file:///home/endy/projects/janus/web/public/brand/janus-mark-ink.svg" alt="" /><span class="wordmark">Janus<em>Labs</em></span></div>
+  <p class="corner">FILM 01 / 10</p>
+  <p class="rec">SCREEN RECORDING · /watch · SCROLL + HOVER</p>
+  <div class="copy">
+    <p class="eyebrow">( Janus Watch )</p>
+    <h1>The watcher sees the bytecode before the signer does.</h1>
+    <p class="sub">Three operations. Two unreviewed alerts. One reviewed build. The chain is the source of truth.</p>
+  </div>
+  <span class="alert">2 unreviewed</span>
+  <div class="screen">
+    <img src="file:///home/endy/projects/janus/docs/screenshots/watch-ops-alerts3.jpg" alt="" />
+    <span class="hl gold a"></span>
+    <span class="hl red b"></span>
+    <span class="hl red c"></span>
+  </div>
+  <div class="rail"><span class="mark"></span><p>Janus Watch sees the bytecode before the signer does. Three operations. Two unreviewed alerts. One reviewed build.</p></div>
+</section>
+
+<!-- 11 LIMITS -->
+<section class="frame dark f11" id="s11">
+  <div class="lockup"><img src="file:///home/endy/projects/janus/web/public/brand/janus-mark-on-obsidian.svg" alt="" /><span class="wordmark">Janus<em>Labs</em></span></div>
+  <p class="corner">FILM 01 / 11</p>
+  <img class="art" src="file:///home/endy/projects/janus/web/public/art/janus-seam-ascii-dark.jpg" alt="" />
+  <div class="copy">
+    <p class="eyebrow">( Honest limits )</p>
+    <h1>No hero can save a stolen key.</h1>
+    <div class="limits">
+      <div class="limit"><span>01</span><span>A stolen or coerced guardian key. This guardian stops adding protection.</span></div>
+      <div class="limit"><span>02</span><span>A guardian that signs malicious code. The gate executes it. Janus makes the decision exact, not correct.</span></div>
+      <div class="limit"><span>03</span><span>Only proxies whose admin is JanusGate are covered.</span></div>
+    </div>
+    <p class="final">The limits are on the page.</p>
+  </div>
+  <div class="rail"><span class="mark"></span><p>Janus is not a hero. A stolen guardian key still wins. A guardian that signs malicious code still wins. The limits are on the page.</p></div>
+</section>
+
+<!-- 12 CLOSE -->
+<section class="frame f12" id="s12">
+  <div class="lockup"><img src="file:///home/endy/projects/janus/web/public/brand/janus-mark-ink.svg" alt="" /><span class="wordmark">Janus<em>Labs</em></span></div>
+  <p class="corner">MMXXVI</p>
+  <img class="art" src="file:///home/endy/projects/janus/web/public/art/janus-seam-engraved.jpg" alt="" />
+  <div class="copy">
+    <h1>Every upgrade faces <span class="italic">both ways.</span></h1>
+    <p class="sub">Live on QoreChain Diana. The gate is open.</p>
+    <p class="url">januslabs.vercel.app <span>→</span></p>
+    <div class="badge-text"><span style="width:5px;height:5px;background:var(--gold);display:inline-block"></span>Built on QoreChain</div>
+    <p class="mono">ML-DSA-87 · pqcVerify · bytecode-bound</p>
+  </div>
+  <div class="rail"><span class="mark"></span><p>Every upgrade faces both ways. JanusLabs. Live on QoreChain Diana.</p></div>
 </section>
 
 </body>

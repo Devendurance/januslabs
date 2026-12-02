@@ -141,11 +141,11 @@ The sample stills show the rail on a dark incident card, a light explanation car
 
 ## Voiceover
 
-The ElevenLabs account is on Starter. It has 25,332 characters left this cycle, out of 40,000. The cycle resets on 19 December 2026 at 20:47 UTC.
+The ElevenLabs account is on Starter. It has 24,762 characters left this cycle, out of 40,000. The cycle resets on 19 December 2026 at 20:47 UTC.
 
-The full script above is 1,471 characters, including spaces, and 235 words. A full generation is about 1,500 credits. That leaves room for roughly sixteen complete takes, or one final take plus a lot of line-level repairs. A 2:45 read at this pace is comfortably inside the balance. The four voice tests used about 1,100 credits total.
+The full script above is 1,471 characters, including spaces, and 235 words. A full generation is about 1,500 credits. That leaves room for roughly sixteen complete takes, or one final take plus a lot of line-level repairs. A 2:45 read at this pace is comfortably inside the balance. The voice tests used about 1,670 credits total.
 
-Four voice tests are in `docs/submission/vo-tests/`:
+Four voices are in `docs/submission/vo-tests/`, plus the exact Daniel opening:
 
 - `daniel-opening.mp3` - British, steady broadcaster. The exact 0:00 to 0:30 opening. 30.0 s. The most controlled and the best fit for evidence.
 - `daniel.mp3` - the same voice on the earlier 62-word test. 23.6 s.
@@ -196,28 +196,71 @@ The mix target is -16 to -14 LUFS integrated, true peak at or below -1 dBTP. The
 
 The film says "Safe multisig," not "Safe was hacked." The Safe contracts were not broken. The signing interface and a developer machine were. The script makes that distinction in the `THE SCREEN` / `THE TRANSACTION` card.
 
-## What changes in the storyboard
+## The 12 frames
 
-The old 11-frame board opened with the paradox. This one opens with the two incidents and the mechanism, then lands the paradox at 0:25. The new beat order is:
+The full board is rendered at 1920×1080. All frames are in `docs/submission/script-v2/`. The old 11-frame board opened with the paradox. This one opens with the two incidents and the mechanism, then lands the paradox at 0:25.
 
-1. Bybit, `$1.5B`
-2. The screen and the transaction
-3. Radiant, `$53M`
-4. The cryptography worked, the approval didn't
-5. One more signature
-6. The guardian signs bytecode
-7. Live attack
-8. Replay
-9. Legitimate upgrade
-10. Watch
-11. Limits
-12. Close
+| # | Time | Beat | Frame |
+|---|---|---|---|
+| 01 | 0:00-0:05 | Bybit, `$1.5B` | `frame-01.png` |
+| 02 | 0:05-0:15 | The screen and the transaction | `frame-02.png` |
+| 03 | 0:15-0:22 | Radiant, `$53M` | `frame-03.png` |
+| 04 | 0:22-0:35 | The cryptography worked, the approval didn't | `frame-04.png` |
+| 05 | 0:35-0:46 | One more signature | `frame-05.png` |
+| 06 | 0:46-1:04 | The guardian signs bytecode | `frame-06.png` |
+| 07 | 1:04-1:26 | Live attack | `frame-07.png` |
+| 08 | 1:26-1:41 | Replay | `frame-08.png` |
+| 09 | 1:41-1:58 | Legitimate upgrade | `frame-09.png` |
+| 10 | 1:58-2:12 | Watch | `frame-10.png` |
+| 11 | 2:12-2:35 | Limits | `frame-11.png` |
+| 12 | 2:35-2:45 | Close | `frame-12.png` |
 
-The five frames in `docs/submission/script-v2/` show the new opening and the caption rail. The remaining seven will be re-rendered after this script is approved, using the same real screenshots and the new timings. No video will be rendered before the stills are approved.
+Contact sheet: `docs/submission/script-v2/contact-sheet.jpg`.
+
+## Screen recording and highlight plan
+
+Beats 06 to 10 are real screen recordings, not stills. The stills show the starting frame and the highlight style. The final uses the recording.
+
+| Beat | Page | Recording action | Highlight chain | Final treatment |
+|---|---|---|---|---|
+| 06 | `/#qday` | Scroll to the intent card. Hover the signature row. Hold 2 s. | Gold: current and new implementation plus both code hashes, then init calldata, then signature. | Crop to the card, 1.3× scale. No fake UI. |
+| 07 | `/drill` | Scroll to the live challenge. Click Try, wait for `NotApproved`. Click Forge, wait for `InvalidSignature`. Click Upgrade, wait for `NotAdmin`. | Terracotta bracket on each result, one at a time. Keep the live block number visible. | Full card at 1.3×. Three stamps. No cut between clicks. |
+| 08 | `/drill#replay` | Scroll to the replay. Click Replay. Pause on `classical-only execute`. Hover the tx hash. | Gold bracket on the result. Terracotta bracket on the log row. | Screen at 1×. Pause control visible. Hash typed below. |
+| 09 | `/drill#trace` | Scroll the nine-row trace. Hover the reverted row. Hover the executed row. End on the `reviewHash`. | Terracotta on the reverted row. Gold on the executed row and the review hash. | Full trace at 1×. No zoom. |
+| 10 | `/watch` | Scroll from Operations to Alerts. Hover the two unreviewed tags. End on the reviewed executed row. | Gold on executed and reviewed. Terracotta on the two high alerts. | Full page crop at 0.9×. Keep the table readable. |
+
+### How the highlights are drawn
+
+- 1 px bracket. No fill, no glow, no rounded corners.
+- Gold marks verified, executed or reviewed. Terracotta marks refused, unreviewed or reverted.
+- The bracket is drawn in the edit over the real recording. It is not added to the site.
+- One bracket at a time. The camera holds, the bracket draws in 120 ms, the row stays readable.
+- No box around a whole card. Highlight the smallest element that carries the claim.
+- The live block number stays visible. Do not crop it out.
+
+## Real screen recording test
+
+I recorded the live site with Playwright at 1920×1080, 30 fps. It scrolls, clicks the three live challenge buttons, waits for the real read-only results, scrolls to the replay and starts it. 22.8 s.
+
+`docs/submission/recording-test/drill-live-test.mp4`
+
+This is the method for the final. The final will use the same browser capture at 1920×1080, then the edit will crop, highlight and cut. The stills are not the final motion.
+
+## Production plan after approval
+
+1. Lock the voice: Daniel, exact script.
+2. Lock the real track and the five hero sounds.
+3. Record each screen beat with Playwright at 1920×1080, 30 fps, on the production site. Use a fresh page for each beat so the live block is current.
+4. Build the animatic from the recordings and the title cards. Use in-place moves and long holds, not a cut every line.
+5. Add the highlight brackets in the edit. Draw them on the real rows, one at a time.
+6. Mix the sound: cause-based foley, no whooshes. Check the five hero hits.
+7. Render 2:45. Check the hook in the first second, the live block, the real hashes, the captions and the safe zones.
+8. Review, then publish only after approval.
 
 ## Approval
 
 1. Does the opening land? Specifically, does the Bybit and Radiant sequence make the problem clear before the product appears?
-2. Which voice: Daniel, Brian, George or Adam?
-3. Do you approve the caption rail, or do you want the captions to sit lower and smaller, like a traditional subtitle?
-4. Any line you want cut or made harder before the remaining stills are re-rendered?
+2. Daniel is locked. Does the exact Daniel opening test, 30.0 s, have the right pace?
+3. Do you approve the caption rail, or do you want the captions lower and smaller, like a traditional subtitle?
+4. Does the screen recording and highlight plan match what you want to see? The test clip is `docs/submission/recording-test/drill-live-test.mp4`.
+5. Any line you want cut or made harder before the final render?
