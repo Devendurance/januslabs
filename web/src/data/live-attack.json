@@ -1,0 +1,25 @@
+{
+  "generatedAt": "2026-12-02T16:41:52.724Z",
+  "opId": "0x703af8e54b672d94d66c197518903da4527c2ed3313abc7014600ea27b13bce2",
+  "intent": {
+    "proxy": "0x4EDd5b27B8E09633bE06AA096C3bFF7a2efc082A",
+    "opType": 1,
+    "fromImpl": "0x76976e32eAbe6F27CdbC9D370E50b9343B6c9621",
+    "fromCodehash": "0xc80ed90429f69c48e407f94566166b0ba301a2b7165af4f185ddaa12ba12601b",
+    "toImpl": "0x879Ae0980Afa9DFECb19B246B6683CAC4a3DC839",
+    "toCodehash": "0x074f839dcf089c9b4824f08756835b0127b57ebf58cf4bcc49699048eace43f1",
+    "initDataHash": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",
+    "reviewHash": "0xb8f686239f704184870345d186987902fd1d85ffc51e9ebd90d01b0b85253d0e",
+    "nonce": "1",
+    "expiry": "1796312506"
+  },
+  "proxy": "0x4EDd5b27B8E09633bE06AA096C3bFF7a2efc082A",
+  "gate": "0x1cEc24a6F662f67dF8c1D762Bb8311343CD447c3",
+  "multisig": "0x1B9D71705eb75e55a4087E4a0Ff93e086300DC59",
+  "txId": "2",
+  "submitTx": "0x238bba73277a0381776312077ac06282367e2e2f7ae8b68c94f9058edeeb9d9e",
+  "approveTx": "0xa4751599537df4da42f202a9fcb36a379a34b5813ee444ec85cb1deb2bf8747d",
+  "executeTx": "0xbf195c52fa51533774c0ecae824bbef9bd200d0782a2814116e281fc7f7a813c",
+  "blockNumber": "11156870",
+  "note": "A fresh drain proposal from the compromised 2-of-3 multisig. It is unapproved and pending. The /drill page can read-only simulate execute, a forged guardian approval and a direct proxy upgrade against it."
+}

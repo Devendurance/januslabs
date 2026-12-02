@@ -5,6 +5,7 @@ import { Footer } from '@/components/Footer';
 import { LineButton } from '@/components/LineButton';
 import { LiveProxy } from '@/components/LiveProxy';
 import { DrillReplay } from '@/components/DrillReplay';
+import { LiveAttack } from '@/components/LiveAttack';
 import { addressUrl, contracts, drill, legitIntent, repoUrl, short, txUrl } from '@/lib/evidence';
 
 export const metadata: Metadata = {
@@ -73,6 +74,8 @@ export default function DrillPage() {
                 <p>Guardian veto, signed offline with ML-DSA-87 and verified by pqcVerify.</p>
               </div>
             </div>
+
+            <LiveAttack />
 
             <DrillReplay />
 
