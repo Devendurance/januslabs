@@ -28,11 +28,17 @@ Solidity 0.8.28 and Foundry for JanusGate, an EIP-1967 JanusProxy, a demo lendin
 
 TypeScript backend with viem, `@qorechain/pqc`, `@qorechain/sdk`, Drizzle and Neon. The `janus` CLI generates an encrypted random ML-DSA-87 guardian key, registers it with proof of possession, opens scoped EVM windows, rebuilds intents in Janus Lens, and signs or vetoes offline. Janus Watch indexes gate events into Neon and alerts when a proposed code hash matches no reviewed build. A read API serves the frontend.
 
+The frontend is Next.js 16 on Vercel. It renders the live gate state from Diana and the Neon index, so the intent card and the drill rows carry the real audited deployment addresses and transaction hashes rather than placeholders. It is deployed at https://januslabs.vercel.app.
+
 67 Foundry tests use real ML-DSA-87 signatures generated through FFI. The deployed JanusGate is the exact source audited in QCAI Stage 2, checked byte for byte apart from constructor immutables. The Diana drill records real reverted transactions for the classical-only path, a foreign key, an altered intent and a direct proxy upgrade, and the legitimate lifecycle records every step from proposal to execution. Every claim is backed by a test or a Diana transaction hash in docs/evidence/diana.md, and every QCAI finding is mapped in docs/AUDIT.md.
 
 ## Repository
 
 https://github.com/Devendurance/januslabs
+
+## Live demo
+
+https://januslabs.vercel.app
 
 ## Testnet addresses
 
@@ -64,4 +70,4 @@ First contract with a PQC check: the badge was earned with the first deployment'
 - Video: under 3 minutes, show the attack failing and the legitimate upgrade succeeding with real tx links.
 - QCAI Stage 1 and Stage 2 PDFs: `docs/audit/`.
 - Install the QoreChain Build GitHub App on the repository.
-- Tick the AI-native option if the form offers it.
+- Tick the AI-native option. The build used an AI coding agent; the human set the direction, design and audit. See AI_USAGE.md.
