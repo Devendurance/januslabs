@@ -41,6 +41,17 @@
 - QCAI has no discoverable public URL in the docs or build site. The user must locate it from the project page or My space.
 - The next hard gate is DESIGN.md. Do not start web/ before the user updates it.
 
-- Figma file for the brand: https://www.figma.com/design/m79A23yc3Buddd8rCE5Kai (Starter plan). Starter allows only 3 pages per file, so desktop and mobile share the Landing page as separate sections. The Figma MCP has a call cap on Starter, so batch work into few calls.
+- QCAI is the Contract Auditor at https://dashboard.qorechain.io/audit, not a build.qorechain.io feature. It audits pasted source only, one contract at a time.
+- QCAI Stage 1 JanusGate: 85/100, Medium, 4 findings. High execute access control is a deliberate false positive. Medium nonce overflow is fixed with NonceExhausted checks. Low rotation race is a false positive (staticcall only). Info EIP-1967 is covered by a slot test. See docs/AUDIT.md.
+- Flatten with `forge flatten src/JanusGate.sol -o ../docs/audit/JanusGate.sol` after any contract change.
+- The user's second audit attempt on JanusProxy did not go through despite 300 QOR. The first audit each UTC day is free. Ask for the displayed Audit Cost and error if Stage 2 fails.
+- QCAI Stage 2 JanusGate also 85/100: it repeats Stage 1 findings regardless of fixes and its line numbers don't match the flattened file. Don't chase the score. Map findings in docs/AUDIT.md.
+- Current Diana deployment is from ec0aec3, the audited source. Old 87da1a3 deployment is history only.
+- Deploy: export env from deployments json, `forge script script/Deploy.s.sol --rpc-url qorechain_testnet --private-key $(cat ~/.janus/keys/deployer.key) --broadcast --slow`. Open the deployer's unscoped window first.
+- Chain time lags wall clock a few seconds. Wait for block timestamp > eta before execute, or it reverts DelayNotElapsed.
+- Neon is a cache. To re-index a new gate: truncate tables, `pnpm seed` with JANUS_REVIEW_COMMIT and JANUS_REVIEW_REPORT_SHA256, then `pnpm watch:once`.
+- Lens: `pnpm janus lens <opId> --artifact ... --review-commit ... --review-audit ... --export file`, then `pnpm janus sign --intent file --out sig`.
+
+- Figma file for the brand: https://www.figma.com/design/m79A23yc3Buddd8rCE5Kai (Starter plan). Starter allows only 3 pages per file, so desktop and mobile share the Landing page as separate sections. The Figma MCP has a call cap on Starter, so don't rely on it. Use the PNGs in design/05-figma-previews/.
 - Figma variables: collection "Janus / Color" (16 colours) and "Janus / Space". Components: Button / Line-Art (Solid, Line, On Obsidian), Eyebrow, Card / Condition, Logo / Lockup / Ink and Parchment.
 - design/tools/make_assets.py regenerates the engraved and ASCII art. Moodboard references and original photos are deliberately not in the repo.

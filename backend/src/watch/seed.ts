@@ -17,7 +17,7 @@ interface Deployment {
 async function seedBuilds() {
   const d = JSON.parse(readFileSync(resolve(PROJECT_ROOT, 'contracts/deployments/diana.json'), 'utf8')) as Deployment;
   const client = evmClient();
-  const commit = execSync('git rev-parse HEAD', { cwd: PROJECT_ROOT }).toString().trim();
+  const commit = process.env.JANUS_REVIEW_COMMIT ?? execSync('git rev-parse HEAD', { cwd: PROJECT_ROOT }).toString().trim();
   const v2Hash = await codeHash(client, d.vaultV2);
   const v1Hash = await codeHash(client, d.vaultV1);
   await db

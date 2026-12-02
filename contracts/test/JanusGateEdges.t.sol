@@ -156,6 +156,43 @@ contract JanusGateEdgesTest is JanusTestBase {
         );
     }
 
+    function test_AnyoneCanExecuteAfterApproval() public {
+        address keeper = makeAddr("keeper");
+        bytes32 opId = _propose(_plainIntent(keccak256("permissionless-execute")));
+        gate.approve(opId, _approveSig(opId));
+        vm.warp(block.timestamp + UPGRADE_DELAY + 1);
+
+        vm.prank(keeper);
+        gate.execute(opId, "");
+        assertEq(proxy.implementation(), address(v2));
+    }
+
+    function test_NonceExhaustedFailsClosed() public {
+        // nonces is the sixth declared storage variable, slot 5.
+        bytes32 slot = keccak256(abi.encode(address(proxy), uint256(5)));
+        vm.store(address(gate), slot, bytes32(uint256(type(uint64).max)));
+
+        bytes32 opId = _propose(_plainIntent(keccak256("nonce-max")));
+        _approveAndWait(opId);
+
+        vm.expectRevert(JanusGate.NonceExhausted.selector);
+        gate.execute(opId, "");
+        assertEq(proxy.implementation(), address(v1));
+    }
+
+    function test_ProxyUsesEIP1967Slots() public {
+        bytes32 implementationSlot = 0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc;
+        bytes32 adminSlot = 0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103;
+
+        assertEq(address(uint160(uint256(vm.load(address(proxy), implementationSlot)))), address(v1));
+        assertEq(address(uint160(uint256(vm.load(address(proxy), adminSlot)))), address(gate));
+
+        bytes32 opId = _propose(_plainIntent(keccak256("eip1967")));
+        _approveAndWait(opId);
+        gate.execute(opId, "");
+        assertEq(address(uint160(uint256(vm.load(address(proxy), implementationSlot)))), address(v2));
+    }
+
     function test_GateOwnsNoFundsAndProxyHoldsTheAsset() public view {
         assertEq(address(gate).balance, 0);
         assertEq(address(proxy).balance, 0);

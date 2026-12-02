@@ -196,6 +196,7 @@ contract JanusGate {
     error RecoveryPending();
     error InitDataMismatch();
     error BadDelay();
+    error NonceExhausted();
 
     // -------------------------------------------------------------- constructor
 
@@ -313,6 +314,9 @@ contract JanusGate {
 
     /// @notice Upgrades the proxy after the delay. Re-checks the proxy state, both
     ///         code hashes and the init data against the approved intent.
+    /// @dev Permissionless on purpose. The authorization is the guardian approval
+    ///      bound to the exact intent plus the delay, not msg.sender. Restricting
+    ///      the caller would add a liveness dependency without adding security.
     function execute(bytes32 opId, bytes calldata initData) external {
         Operation storage op = _operations[opId];
         if (!op.exists) revert UnknownOp();
@@ -325,6 +329,7 @@ contract JanusGate {
         if (op.fromImpl.code.length == 0 || op.fromImpl.codehash != op.fromCodehash) revert FromCodehashMismatch();
         if (op.toImpl.code.length == 0 || op.toImpl.codehash != op.toCodehash) revert ToCodehashMismatch();
         if (keccak256(initData) != op.initDataHash) revert InitDataMismatch();
+        if (op.nonce == type(uint64).max) revert NonceExhausted();
 
         op.executed = true;
         nonces[op.proxy] = op.nonce + 1;
@@ -392,6 +397,8 @@ contract JanusGate {
         emit RotationProposed(intentHash, intent.newGuardian, intent.newKeyHash, intent.expiry, eta);
     }
 
+    /// @dev No call to untrusted code: the registry read is a staticcall and the
+    ///      state changes are atomic, so there is no reentrancy path.
     function executeRotation() external {
         PendingRotation storage p = pendingRotation;
         if (!p.exists || p.executed) revert NoPendingRotation();
@@ -399,6 +406,7 @@ contract JanusGate {
         if (block.timestamp > p.expiry) revert OpExpired();
 
         _pinnedKey(p.newGuardian, p.newKeyHash);
+        if (rotationNonce == type(uint64).max) revert NonceExhausted();
 
         address oldGuardian = guardian;
         uint64 newEpoch = guardianEpoch + 1;
@@ -465,6 +473,7 @@ contract JanusGate {
         if (block.timestamp > p.expiry) revert OpExpired();
 
         _pinnedKey(p.newGuardian, p.newKeyHash);
+        if (recoveryNonce == type(uint64).max) revert NonceExhausted();
 
         address oldGuardian = guardian;
         uint64 newEpoch = guardianEpoch + 1;

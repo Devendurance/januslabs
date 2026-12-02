@@ -1,0 +1,82 @@
+{
+  "generatedAt": "2026-12-02T14:12:00Z",
+  "chainId": 9800,
+  "gate": "0x1cEc24a6F662f67dF8c1D762Bb8311343CD447c3",
+  "proxy": "0x4EDd5b27B8E09633bE06AA096C3bFF7a2efc082A",
+  "opId": "0xe713a63f1b72b7b05e26c689206a8c11936e6f741d795dbd48c534f45845324f",
+  "intent": {
+    "opType": "UPGRADE_AND_CALL",
+    "fromImpl": "0x770D9237C83Cfc19ee8aC3559E51c978721447bb",
+    "fromCodehash": "0xbda2b3ddf9ffbf23da8ccf2632861570d00344cd3978a7eeb23cdfb51a9c176e",
+    "toImpl": "0x76976e32eAbe6F27CdbC9D370E50b9343B6c9621",
+    "toCodehash": "0xc80ed90429f69c48e407f94566166b0ba301a2b7165af4f185ddaa12ba12601b",
+    "initData": "initializeV2(50, 0xA2cBE19a92620A0E5D3974bFdafAA1672A9189b4)",
+    "initDataHash": "0x02101cbcbf63cca0e20bb1c2c20442c7fdf90d30d15807061b62ec862666a202",
+    "nonce": 0,
+    "expiry": 1796224156
+  },
+  "reviewReceipt": {
+    "reviewHash": "0xa8bc87b4f7ab5136b40ec84a15e75572fd0b9ac4aa8ab65bc39c02f3bc7a26ba",
+    "formula": "keccak256(gitCommit20 || sha256(auditReport))",
+    "gitCommit": "ec0aec3eb64fb9a8a17c1f85418eb931f1b28b8c",
+    "auditReport": "docs/audit/qcai-stage2-janusgate.pdf",
+    "auditReportSha256": "c104fcffec47238837e870e661630d9eb536b41d6af23bc4dc677aed895db273"
+  },
+  "guardian": {
+    "address": "0xe7F9D7cF099E4e0DA05A37DF6e18fACf4F44C911",
+    "epoch": 0,
+    "pinnedKeyHash": "0x674dc56b41ecc570a1eb2f429d90b6b5b818b4352c215e4242d5bb9b13fc462f",
+    "digest": "0xeed87a94f8456e27fd79144c0ac52fd3bf6b9f3f25397dd65872edd96305fc44",
+    "messageBytes": 41,
+    "signatureBytes": 4627,
+    "signedOffline": true
+  },
+  "steps": [
+    {
+      "name": "multisig owner A submits propose",
+      "tx": "0xebb6e783be15a0b19da41e91070d429b8b4d16b27f0f110524eecb5abc6e5b83",
+      "status": "success"
+    },
+    {
+      "name": "multisig owner B approves",
+      "tx": "0x81fe8a200ba6566701110ed9ac68db59e8ac3b8538a000be47f3aae9b0c126b0",
+      "status": "success"
+    },
+    {
+      "name": "multisig executes, gate emits UpgradeProposed",
+      "tx": "0xd32823d0fa6ded6614425de9b6a5dab57819082ac6b32eb6dec4b16cec0c76a9",
+      "status": "success"
+    },
+    {
+      "name": "Janus Lens rebuilds intent from chain, checks artifact and review receipt",
+      "tx": null,
+      "status": "no blockers, see lens-legit-upgrade.txt"
+    },
+    {
+      "name": "guardian signs exported intent offline, relayer submits approve",
+      "tx": "0x60f19462c8d54b325ae65bb31681f098361810e3567de0e0384e85aebd409b61",
+      "status": "success"
+    },
+    {
+      "name": "execute before the 120 s delay",
+      "tx": "0x05ab0ed2ddeb46ab5df67bf23542f75055238dbe1349f37282707677cf9428d6",
+      "status": "reverted",
+      "observed": "DelayNotElapsed"
+    },
+    {
+      "name": "execute after the delay, gate emits UpgradeExecuted with reviewHash",
+      "tx": "0xd748892890d26cea2a4d644c67a482123d73a804dc9571f3659039d120cfac28",
+      "status": "success"
+    }
+  ],
+  "state": {
+    "implementationBefore": "0x770D9237C83Cfc19ee8aC3559E51c978721447bb",
+    "implementationAfter": "0x76976e32eAbe6F27CdbC9D370E50b9343B6c9621",
+    "versionBefore": "1.0.0",
+    "versionAfter": "2.0.0",
+    "nonceBefore": 0,
+    "nonceAfter": 1,
+    "vaultBalanceBefore": "10000000000000000000000",
+    "vaultBalanceAfter": "10000000000000000000000"
+  }
+}
