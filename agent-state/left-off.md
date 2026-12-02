@@ -1,7 +1,7 @@
 # Left off
 
 ## Doing
-- Paused at the Phase 6 frontend gate. Waiting on DESIGN.md and QCAI Stage 1.
+- Paused at the Phase 6 frontend gate. User is creating the build.qorechain.io project page to unlock QCAI. Waiting on DESIGN.md and QCAI Stage 1.
 - User action pending: run QCAI Stage 1 in the browser with the Ethereum (EVM/Solidity) setting and drop the PDF in docs/audit/.
 
 ## Done
@@ -16,7 +16,8 @@
 - Phase 5: Neon schema migrated, Watch backfilled 3 operations and 7 events, 3 unreviewed-bytecode alerts, drill imported with passed=true. Read API on port 8790 locally.
 
 ## Next
-- QCAI Stage 1 and 2, docs/AUDIT.md.
+- Once the project exists, find QCAI on the project page. Stage 1 with Ethereum (EVM/Solidity), PDF into docs/audit/.
+- QCAI Stage 2 after fixes, docs/AUDIT.md.
 - Frontend after DESIGN.md update.
 - Legit upgrade with reviewHash binding final commit + audit, then evidence update.
 - Phase 6: stop and ask the user to update DESIGN.md before frontend.
