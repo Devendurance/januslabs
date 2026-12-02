@@ -1,7 +1,7 @@
 # Left off
 
 ## Doing
-- QCAI done: Stage 1 and Stage 2 on JanusGate, Stage 1 on JanusProxy, all 85/100, all triaged in docs/AUDIT.md. Frontend still paused on DESIGN.md.
+- QCAI done: Stage 1 and Stage 2 on JanusGate, Stage 1 on JanusProxy, all 85/100, all triaged in docs/AUDIT.md. DESIGN.md and the design/ kit are merged in from `design/brand-system`. The frontend can start.
 - Redeployed the audited source (ec0aec3) on Diana, reran the drill, ran the legit upgrade with a review receipt. Evidence in docs/evidence/diana.md.
 
 ## Done
@@ -16,10 +16,10 @@
 - Phase 5: Neon schema migrated, Watch backfilled 3 operations and 7 events, 3 unreviewed-bytecode alerts, drill imported with passed=true. Read API on port 8790 locally.
 
 ## Next
-- Frontend after DESIGN.md update.
+- Frontend (Phase 7): build web/ to DESIGN.md, using the previews in design/05-figma-previews/ for desktop 1440 and mobile 390. Use real data from the read API and docs/evidence/diana.md (audited deploy), never the placeholder hashes in the Figma intent cards.
 - README.md is still the 11-byte stub. Write it (submission requirement).
 - User: update project page addresses from docs/PROJECT_PAGE.md (gate and proxy qor1 changed).
-- Phase 6: stop and ask the user to update DESIGN.md before frontend.
+- Phase 6 done: DESIGN.md is filled in.
 
 ## Known issues
 - QCAI Stage 1: 85/100, Medium, 4 findings. Nonce finding fixed with explicit NonceExhausted checks. The other three are documented false positives or info. See docs/AUDIT.md.
@@ -27,4 +27,4 @@
 - Project page is live at https://build.qorechain.io/p/januslabs. Ship Weeks PQC check badge earned.
 - Old pre-audit deployment (gate 0x97Cd..., proxy 0xFA5d...) is history only, records in *-v0-preaudit.json.
 - Watch/API local only, not deployed to Vercel yet.
-- Frontend not started. DESIGN.md is still a stub.
+- Frontend not started. DESIGN.md is ready.

@@ -51,3 +51,7 @@
 - Chain time lags wall clock a few seconds. Wait for block timestamp > eta before execute, or it reverts DelayNotElapsed.
 - Neon is a cache. To re-index a new gate: truncate tables, `pnpm seed` with JANUS_REVIEW_COMMIT and JANUS_REVIEW_REPORT_SHA256, then `pnpm watch:once`.
 - Lens: `pnpm janus lens <opId> --artifact ... --review-commit ... --review-audit ... --export file`, then `pnpm janus sign --intent file --out sig`.
+
+- Figma file for the brand: https://www.figma.com/design/m79A23yc3Buddd8rCE5Kai (Starter plan). Starter allows only 3 pages per file, so desktop and mobile share the Landing page as separate sections. The Figma MCP has a call cap on Starter, so don't rely on it. Use the PNGs in design/05-figma-previews/.
+- Figma variables: collection "Janus / Color" (16 colours) and "Janus / Space". Components: Button / Line-Art (Solid, Line, On Obsidian), Eyebrow, Card / Condition, Logo / Lockup / Ink and Parchment.
+- design/tools/make_assets.py regenerates the engraved and ASCII art. Moodboard references and original photos are deliberately not in the repo.

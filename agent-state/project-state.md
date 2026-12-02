@@ -27,7 +27,9 @@ Updated 2 Dec 2026, 12:50 UTC.
 - `addProxy` is permissionless for proxies whose EIP-1967 admin is the gate.
 - Demo multisig is a 2-of-3 stand-in, labelled as such. Owners: proposer, deployer, ops. Attacker compromises proposer + ops.
 - The attack drill runs before the legit upgrade so the legit reviewHash can bind the final commit and QCAI audit report.
-- Backend first. Pause before frontend for DESIGN.md update.
+- Backend first. Pause before frontend for DESIGN.md update. Done: DESIGN.md is filled in.
+- Brand: blue-ink engraving on parchment (Janus Ink #1E36A8, Parchment #F6F1E4, Obsidian #0E101A, gold seam #C9A24A). Type is Newsreader, Geist Light and Geist Mono. Line-art buttons with corner drafting ticks, 0 radius, no shadows. Logo is a Janus double profile drawn as a gate with a gold seam. Full spec in DESIGN.md, art in design/.
+- Mobile UX: menu sheet, compact sticky nav with read progress, sticky CTA bar after the hero, swipe carousel for the four conditions, intent bottom sheet with no sign action (signing stays offline in Janus Lens).
 
 ## Status table
 | Item | Implemented | Local tests | On Diana | Documented |
@@ -39,3 +41,4 @@ Updated 2 Dec 2026, 12:50 UTC.
 | Legit upgrade + review receipt | yes | yes | yes, executed | diana.md, diana-lifecycle.json |
 | QCAI stages | Gate S1+S2, Proxy S1, all 85 | n/a | n/a | docs/AUDIT.md |
 | Watch + API | yes | typecheck | indexed new gate | diana.md |
+| Design system | yes | n/a | n/a | DESIGN.md, design/, Figma |
