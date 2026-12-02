@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import type { CSSProperties } from 'react';
 import { GateGlyph } from './GateGlyph';
 
 const CARDS = [
@@ -64,7 +65,13 @@ export function Conditions() {
     <>
       <ul className="cards" ref={track} aria-label="The four conditions" tabIndex={0}>
         {CARDS.map((c, i) => (
-          <li key={c.index} className={`card${c.pq ? ' pq' : ''}`} aria-label={`${i + 1} of 4: ${c.title}`}>
+          <li
+            key={c.index}
+            className={`card${c.pq ? ' pq' : ''}`}
+            aria-label={`${i + 1} of 4: ${c.title}`}
+            data-reveal
+            style={{ '--reveal-delay': `${i * 70}ms` } as CSSProperties}
+          >
             <div className="card-top">
               <span className="card-index">{c.index}</span>
               <GateGlyph onInk={c.pq} />

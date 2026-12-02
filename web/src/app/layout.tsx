@@ -1,6 +1,10 @@
 import type { Metadata, Viewport } from 'next';
+import { Suspense } from 'react';
 import { Geist, Geist_Mono, Newsreader } from 'next/font/google';
+import 'lenis/dist/lenis.css';
 import './globals.css';
+import { SmoothScroll } from '@/components/SmoothScroll';
+import { RevealOnScroll } from '@/components/RevealOnScroll';
 
 const newsreader = Newsreader({
   subsets: ['latin'],
@@ -34,6 +38,10 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         <a className="skip" href="#main">
           Skip to content
         </a>
+        <SmoothScroll />
+        <Suspense fallback={null}>
+          <RevealOnScroll />
+        </Suspense>
         {children}
       </body>
     </html>

@@ -82,6 +82,7 @@ export function SiteNav({ current }: { current?: NavKey }) {
   useEffect(() => {
     if (!menuOpen) return;
     document.body.classList.add('is-locked');
+    window.dispatchEvent(new Event('janus:lock-scroll'));
     closeRef.current?.focus();
     const trigger = triggerRef.current;
     const onKey = (e: KeyboardEvent) => {
@@ -106,6 +107,7 @@ export function SiteNav({ current }: { current?: NavKey }) {
     document.addEventListener('keydown', onKey);
     return () => {
       document.body.classList.remove('is-locked');
+      window.dispatchEvent(new Event('janus:unlock-scroll'));
       document.removeEventListener('keydown', onKey);
       trigger?.focus({ preventScroll: true });
     };

@@ -63,6 +63,7 @@ export function IntentPanel({ intent, opShort }: { intent: PanelIntent; opShort:
   useEffect(() => {
     if (!sheetOpen) return;
     document.body.classList.add('is-locked');
+    window.dispatchEvent(new Event('janus:lock-scroll'));
     const trigger = triggerRef.current;
     sheetRef.current?.querySelector<HTMLElement>(FOCUSABLE)?.focus();
     const onKey = (e: KeyboardEvent) => {
@@ -87,6 +88,7 @@ export function IntentPanel({ intent, opShort }: { intent: PanelIntent; opShort:
     document.addEventListener('keydown', onKey);
     return () => {
       document.body.classList.remove('is-locked');
+      window.dispatchEvent(new Event('janus:unlock-scroll'));
       document.removeEventListener('keydown', onKey);
       trigger?.focus({ preventScroll: true });
     };
@@ -177,6 +179,7 @@ export function IntentPanel({ intent, opShort }: { intent: PanelIntent; opShort:
         <div
           ref={sheetRef}
           className={`sheet${drag ? ' is-dragging' : ''}`}
+          data-lenis-prevent
           style={drag ? ({ '--drag': `${drag}px` } as React.CSSProperties) : undefined}
           role="dialog"
           aria-modal="true"

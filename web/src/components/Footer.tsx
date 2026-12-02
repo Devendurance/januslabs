@@ -50,7 +50,7 @@ function FooterAnchor({ link }: { link: FooterLink }) {
 export function Footer() {
   return (
     <footer className="footer">
-      <div className="footer-top">
+      <div className="footer-top" data-reveal>
         <div className="footer-brand">
           <div>
             <Logo />

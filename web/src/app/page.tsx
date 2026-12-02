@@ -103,7 +103,7 @@ export default function Home() {
         {/* --------------------------------------------------------- problem */}
         <section className="section" data-label="§ II · The problem" aria-labelledby="problem-title">
           <div className="container problem">
-            <figure className="figure">
+            <figure className="figure" data-reveal>
               <div className="figure-frame">
                 <Image
                   src="/art/janus-bust-engraved.jpg"
@@ -114,7 +114,7 @@ export default function Home() {
               </div>
               <figcaption className="caption">FIG. II – IANVS BIFRONS. TWO FACES, ONE GATE.</figcaption>
             </figure>
-            <div className="problem-copy">
+            <div className="problem-copy" data-reveal>
               <p className="eyebrow">( The most dangerous transaction )</p>
               <h2 id="problem-title" className="statement">
                 Nobody broke the cryptography. A valid threshold signed the wrong code.
@@ -161,7 +161,7 @@ export default function Home() {
           aria-labelledby="conditions-title"
         >
           <div className="container">
-            <div className="cond-head">
+            <div className="cond-head" data-reveal>
               <div>
                 <p className="eyebrow">( What Janus guards )</p>
                 <h2 id="conditions-title" className="feature-h">
@@ -179,7 +179,7 @@ export default function Home() {
 
         {/* ----------------------------------------------------------- q-day */}
         <section className="qday on-obsidian" data-label="§ IV · Before Q-Day" aria-labelledby="qday-title">
-          <div className="qday-copy">
+          <div className="qday-copy" data-reveal>
             <p className="eyebrow">( Before Q-Day )</p>
             <h2 id="qday-title" className="statement">
               The guardian signs bytecode, not a transaction.
@@ -192,14 +192,14 @@ export default function Home() {
             <IntentPanel intent={panelIntent} opShort={short(legitIntent.opId)} />
           </div>
           <span className="seam" aria-hidden="true" />
-          <div className="qday-art" aria-hidden="true">
+          <div className="qday-art" aria-hidden="true" data-reveal>
             <Image src="/art/janus-seam-ascii-dark.jpg" alt="" fill sizes="(max-width: 1023px) 100vw, 560px" />
           </div>
         </section>
 
         {/* --------------------------------------------------------- closing */}
         <section className="closing" data-label="§ V · Run it" aria-labelledby="closing-title">
-          <div className="closing-art">
+          <div className="closing-art" data-reveal>
             <Image src="/art/janus-seam-engraved.jpg" alt="" width={150} height={268} sizes="150px" />
           </div>
           <h2 id="closing-title" className="statement">
