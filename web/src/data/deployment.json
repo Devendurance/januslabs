@@ -1,0 +1,31 @@
+{
+  "chainId": 9800,
+  "gate": "0x1cEc24a6F662f67dF8c1D762Bb8311343CD447c3",
+  "guardian": "0xe7F9D7cF099E4e0DA05A37DF6e18fACf4F44C911",
+  "guardianKeyHash": "0x674dc56b41ecc570a1eb2f429d90b6b5b818b4352c215e4242d5bb9b13fc462f",
+  "multisig": "0x1B9D71705eb75e55a4087E4a0Ff93e086300DC59",
+  "multisigOwnerA": "0x95a8f66F6e4404b4E718A6DCD87557324EbdF3c7",
+  "multisigOwnerB": "0x09000Dafc24505d39A1B66Fd224B16eF838E2B93",
+  "multisigOwnerC": "0xA2cBE19a92620A0E5D3974bFdafAA1672A9189b4",
+  "proxy": "0x4EDd5b27B8E09633bE06AA096C3bFF7a2efc082A",
+  "recoveryGuardian": "0x0eb164FD0c9B6b4B25695a2a4079E30226D03Af0",
+  "recoveryGuardianKeyHash": "0x45ff983e79323ce354879f00b50f7130ac18ab18cb8b4256aa09e7647d2eabc9",
+  "token": "0x65b3eb0B5C304fd98fDd5bB80B5dbF76E3918A05",
+  "vaultV1": "0x770D9237C83Cfc19ee8aC3559E51c978721447bb",
+  "vaultV2": "0x76976e32eAbe6F27CdbC9D370E50b9343B6c9621",
+  "vaultV2Drain": "0x879Ae0980Afa9DFECb19B246B6683CAC4a3DC839",
+  "deployBlock": 11150530,
+  "deployTx": "0x1efe42f87dc92323a5bd13fe933179700b86fc52bd3bfe9200f5ab8e0883cb89",
+  "txs": {
+    "CREATE:JanusDemoMultisig": "0x00bdd7c630c1ade4d66f02d9a7409c1f148833d6789269daeb09cad261187fd8",
+    "CREATE:JanusGate": "0x1efe42f87dc92323a5bd13fe933179700b86fc52bd3bfe9200f5ab8e0883cb89",
+    "CREATE:MockjUSD": "0x8f8c6146952cdb59bd0a2210c5166977e840db808d1fd446eb26990b1a1114c3",
+    "CREATE:LendingVaultV1": "0xb774c2a1a4146761a55a454381e46ba576b3b11ac57cf33e83621fe98ad65d0f",
+    "CREATE:JanusProxy": "0xbab8590597d20406b98407eb441207753087a0b45887f769d85b67edd9855493",
+    "CALL:JanusGate": "0xe964637cf8437263a97bb9d7c6265823312d238af608843e5888332ae674fcf4",
+    "CREATE:LendingVaultV2": "0xdbb06d005acab888fc790e8b7b2e96bcd430ae005a29f7bf1274e3ca05863acb",
+    "CREATE:LendingVaultV2Drain": "0x9b9e37db823c68548aac28210369aad3127633b94eb5e171c56a7d5da2865ae6"
+  },
+  "sourceCommit": "ec0aec3",
+  "bytecodeCheck": "JanusGate runtime bytecode equals the forge build of the audited source except immutable slots; JanusProxy identical"
+}
