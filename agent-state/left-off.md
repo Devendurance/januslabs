@@ -1,8 +1,8 @@
 # Left off
 
 ## Doing
-- QCAI Stage 1 is done. Stage 2 is pending on the updated source. Frontend is still paused on DESIGN.md.
-- User action pending: run QCAI Stage 1 in the browser with the Ethereum (EVM/Solidity) setting and drop the PDF in docs/audit/.
+- QCAI done: Stage 1 and Stage 2 on JanusGate, Stage 1 on JanusProxy, all 85/100, all triaged in docs/AUDIT.md. Frontend still paused on DESIGN.md.
+- Open decision for user: redeploy the audited JanusGate on Diana (deployed gate predates the NonceExhausted checks) before the legit upgrade.
 
 ## Done
 - Phase 0 passed on Diana. pqcVerify accepts the 41-byte `janus-v1:` format and rejects tampering.
@@ -16,7 +16,6 @@
 - Phase 5: Neon schema migrated, Watch backfilled 3 operations and 7 events, 3 unreviewed-bytecode alerts, drill imported with passed=true. Read API on port 8790 locally.
 
 ## Next
-- Run QCAI Stage 2 on the updated docs/audit/JanusGate.sol with Ethereum (EVM/Solidity). Save as docs/audit/qcai-stage2-janusgate.pdf, then update docs/AUDIT.md.
 - Frontend after DESIGN.md update.
 - Legit upgrade with reviewHash binding final commit + audit, then evidence update.
 - Phase 6: stop and ask the user to update DESIGN.md before frontend.

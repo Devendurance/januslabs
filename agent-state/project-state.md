@@ -7,7 +7,7 @@ Updated 2 Dec 2026, 12:50 UTC.
   - Shared digest module (`src/lib/digest.js`) with TS and Solidity parity proven by FFI test.
   - Encrypted ML-DSA-87 key files, keygen, PoP registration, EVM windows, fund, lens, sign, veto.
   - `src/drill.ts` runs the on-chain attack matrix and writes evidence JSON.
-- `contracts/`: Foundry project, 66 tests passing, real ML-DSA-87 signatures through FFI. Coverage 97.28% lines on JanusGate, 100% on QorePQC.
+- `contracts/`: Foundry project, 67 tests passing, real ML-DSA-87 signatures through FFI. Coverage 97.28% lines on JanusGate, 100% on QorePQC.
 - Diana deployment with all demo contracts, 5 EVM windows, 10,000 jUSD in the vault, and a completed attack drill.
 
 ## Deployed on Diana
@@ -34,5 +34,5 @@ Updated 2 Dec 2026, 12:50 UTC.
 | Contracts | yes | 63 passing | yes | contracts/README |
 | Guardian tooling | yes | digest parity | yes, registrations and windows | diana.md |
 | Diana drill | yes | n/a | yes, 7 txs | diana.md |
-| QCAI stages | Stage 1 done, Stage 2 pending | n/a | n/a | docs/AUDIT.md |
+| QCAI stages | Gate S1+S2, Proxy S1, all 85 | n/a | n/a | docs/AUDIT.md |
 | Watch + API | no | no | read-only | architecture |

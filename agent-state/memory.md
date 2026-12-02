@@ -45,3 +45,5 @@
 - QCAI Stage 1 JanusGate: 85/100, Medium, 4 findings. High execute access control is a deliberate false positive. Medium nonce overflow is fixed with NonceExhausted checks. Low rotation race is a false positive (staticcall only). Info EIP-1967 is covered by a slot test. See docs/AUDIT.md.
 - Flatten with `forge flatten src/JanusGate.sol -o ../docs/audit/JanusGate.sol` after any contract change.
 - The user's second audit attempt on JanusProxy did not go through despite 300 QOR. The first audit each UTC day is free. Ask for the displayed Audit Cost and error if Stage 2 fails.
+- QCAI Stage 2 JanusGate also 85/100: it repeats Stage 1 findings regardless of fixes and its line numbers don't match the flattened file. Don't chase the score. Map findings in docs/AUDIT.md.
+- Deployed Diana gate (commit 87da1a3) lacks the NonceExhausted checks in the audited source. Behaviour is the same (0.8 overflow panic). Documented in docs/AUDIT.md.

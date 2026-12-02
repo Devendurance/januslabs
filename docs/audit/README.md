@@ -12,7 +12,7 @@ The docs: https://docs.qorechain.io/dashboard/contract-auditor
 4. Paste the entire contents of `docs/audit/JanusGate.sol`. This is the Forge-flattened source: JanusGate, QorePQC and both interfaces in one file, with no external imports.
 5. Run Security Audit, confirm the dialog, then Export PDF.
 6. Save the PDF as `docs/audit/qcai-stage1-janusgate.pdf`.
-7. Optional second report, if a free audit or test QOR is available: repeat with `docs/audit/JanusProxy.sol`, name `JanusProxy Stage 1`, save as `docs/audit/qcai-stage1-janusproxy.pdf`.
+7. Optional second report: repeat with `docs/audit/JanusProxy.sol`, name `JanusProxy Stage 1`, save as `docs/audit/qcai-stage1-janusproxy.pdf`. Done.
 
 The first audit each UTC day is free. Extra audits on testnet cost test QOR. Mainnet waits until the next UTC day.
 

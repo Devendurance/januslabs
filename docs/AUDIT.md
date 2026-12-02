@@ -8,7 +8,15 @@ Stage 1 ran on 2 December 2026 with the Ethereum (EVM/Solidity) setting.
 - Risk level: Medium.
 - Quantum readiness: not scored for the EVM setting. This is expected and does not count against the project.
 
-Stage 2 is run after the changes below, on the updated flattened source. Its report will be saved alongside Stage 1.
+Stage 2 ran on the updated flattened source after the Stage 1 changes below. JanusProxy got its own Stage 1 report. Every report is in `docs/audit/`.
+
+| Report | Score | Risk | Findings |
+|---|---|---|---|
+| `qcai-stage1-janusgate.pdf` | 85/100 | Medium | 4 |
+| `qcai-stage2-janusgate.pdf` | 85/100 | Medium | 5 |
+| `qcai-stage1-janusproxy.pdf` | 85/100 | Medium | 3 |
+
+The QoreChain rules say Stage 2 follows triage of every Stage 1 finding and that zero findings isn't required. The score isn't fed into judging. Jurors read the reports and this file.
 
 ## Findings
 
@@ -69,6 +77,73 @@ Evidence: `test_ProxyUsesEIP1967Slots` reads both slots directly, checks them be
 
 All 66 Foundry tests pass after the changes.
 
-## Stage 2 result
+## Stage 2 result (JanusGate)
 
-Pending the Stage 2 run on the updated source. Add the score, risk level and any new findings here.
+Score 85/100, Medium, 5 findings. The score stayed the same because QCAI raised two Stage 1 findings again, even though the Stage 2 source already contains the `NonceExhausted` checks and the comments explaining permissionless execution. QCAI reads pasted source without compiling or running it, and its line numbers don't match the flattened file. Line 290 is the constructor and line 295 is inside it, so each finding below is mapped to the function it describes.
+
+| # | Severity | Finding | Disposition |
+|---|---|---|---|
+| S2-1 | High | Missing access control on critical functions (`execute`) | Repeat of finding 1. Justified false positive. |
+| S2-2 | Medium | Potential reentrancy via external calls (`execute`) | New. Justified false positive, with a new regression test. |
+| S2-3 | Medium | Potential overflow in nonce management | Repeat of finding 2. Already fixed in the audited source. |
+| S2-4 | Low | Unbounded storage mapping growth (`_operations`) | New. Justified false positive. |
+| S2-5 | Info | EIP-1967 compliance | Repeat of finding 4. Covered by `test_ProxyUsesEIP1967Slots`. |
+
+### S2-1. Access control on execute
+
+Same reasoning as finding 1. Execution is permissionless on purpose, and the code comment on `execute` in the audited source says so.
+
+### S2-2. Reentrancy in execute
+
+`execute` follows checks-effects-interactions. It sets `op.executed = true` and bumps the per-proxy nonce before its only external call, `proxy.upgradeToAndCall`. The proxy's implementation slot is also written before the init delegatecall runs. A re-entrant call can't execute the same op, because it's already marked executed. It can't execute another approved op either, because that op's `fromImpl` no longer matches the proxy. The init data itself is part of the guardian-approved intent, so it's reviewed code, not attacker input.
+
+Evidence: `test_ReentrantInitCannotDoubleExecuteOrChainAnotherOp` in `contracts/test/JanusReentrancy.t.sol` upgrades to an implementation whose init function re-enters `execute` twice: once for the same op and once for a second fully approved op. The first attempt reverts `OpNotPending` and the second reverts `FromImplMismatch`. The nonce advances exactly once, and the second op stays dead afterwards.
+
+No reentrancy guard was added. It would cost gas on every call and wouldn't block any path the tests leave open.
+
+### S2-3. Nonce overflow
+
+Already fixed before Stage 2. `NonceExhausted` checks sit in `execute`, `executeRotation` and `executeRecovery`, and `test_NonceExhaustedFailsClosed` covers them. QCAI flagged the line again without noting the check.
+
+### S2-4. Unbounded storage mapping growth
+
+`_operations` is a mapping keyed by `opId`. No function iterates over it, so its size can't make any call more expensive or hit a gas limit. Only the proposer can add entries, and the proposer pays for each one. Cleaning old entries would delete the on-chain audit trail that Janus Watch and the review receipts rely on, so it's kept on purpose.
+
+### S2-5. EIP-1967
+
+Acknowledged and covered by `test_ProxyUsesEIP1967Slots`.
+
+## JanusProxy Stage 1
+
+Score 85/100, Medium, 3 findings. JanusProxy is 80 lines and fully covered by the gate tests.
+
+| # | Severity | Finding | Disposition |
+|---|---|---|---|
+| P-1 | High | Potential admin privilege escalation via fallback | Justified false positive. Already handled, covered by a test. |
+| P-2 | Medium | Reentrancy risk in delegatecall (`upgradeToAndCall`, constructor) | Justified false positive, covered by the new reentrancy test. |
+| P-3 | Low | Unbounded return handling in `_bubble` | Justified false positive. |
+
+### P-1. Admin and the fallback
+
+QCAI recommends stopping the admin from calling through the fallback. The fallback already does that: its first line reverts `NotAdmin` when `msg.sender` is the admin. This is the transparent-proxy pattern. The admin, JanusGate, can only call `upgradeToAndCall`, and everyone else can only reach the implementation. The admin is written once in the constructor and nothing can change it.
+
+Evidence: `test_AdminCannotCallThroughProxy` and `test_DirectProxyUpgradeRejected` in `contracts/test/JanusGate.t.sol`.
+
+### P-2. Delegatecall reentrancy
+
+`upgradeToAndCall` only accepts calls from JanusGate. It writes the new implementation before the init delegatecall, and the gate has already marked the op executed. The constructor's delegatecall runs once, at deployment, with init data chosen by the deployer. `test_ReentrantInitCannotDoubleExecuteOrChainAnotherOp` drives a re-entering init through this exact path.
+
+### P-3. Return data in `_bubble`
+
+`_bubble` re-throws the revert data of a failed delegatecall. It has no loop. It's two assembly words, and the cost of large revert data is paid by the caller who triggered the revert. This is the standard OpenZeppelin `Address` bubbling pattern.
+
+## Deployed bytecode and the audited source
+
+The Diana deployment from commit `87da1a3` predates the Stage 1 changes. The audited JanusGate source differs from the deployed gate only by the three `NonceExhausted` checks and two comments. Without those checks, Solidity 0.8 checked arithmetic already reverts on the same overflow with a `Panic(0x11)`, so the deployed gate rejects the same inputs. Only the revert reason differs. JanusProxy is byte-for-byte the audited source.
+
+## Changes after Stage 2
+
+- Added `contracts/test/JanusReentrancy.t.sol` covering S2-2 and P-2.
+- No contract source changes, so the Stage 2 report still describes the current JanusGate source exactly.
+
+All 67 Foundry tests pass.
