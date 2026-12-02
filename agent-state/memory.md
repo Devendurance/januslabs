@@ -46,4 +46,8 @@
 - Flatten with `forge flatten src/JanusGate.sol -o ../docs/audit/JanusGate.sol` after any contract change.
 - The user's second audit attempt on JanusProxy did not go through despite 300 QOR. The first audit each UTC day is free. Ask for the displayed Audit Cost and error if Stage 2 fails.
 - QCAI Stage 2 JanusGate also 85/100: it repeats Stage 1 findings regardless of fixes and its line numbers don't match the flattened file. Don't chase the score. Map findings in docs/AUDIT.md.
-- Deployed Diana gate (commit 87da1a3) lacks the NonceExhausted checks in the audited source. Behaviour is the same (0.8 overflow panic). Documented in docs/AUDIT.md.
+- Current Diana deployment is from ec0aec3, the audited source. Old 87da1a3 deployment is history only.
+- Deploy: export env from deployments json, `forge script script/Deploy.s.sol --rpc-url qorechain_testnet --private-key $(cat ~/.janus/keys/deployer.key) --broadcast --slow`. Open the deployer's unscoped window first.
+- Chain time lags wall clock a few seconds. Wait for block timestamp > eta before execute, or it reverts DelayNotElapsed.
+- Neon is a cache. To re-index a new gate: truncate tables, `pnpm seed` with JANUS_REVIEW_COMMIT and JANUS_REVIEW_REPORT_SHA256, then `pnpm watch:once`.
+- Lens: `pnpm janus lens <opId> --artifact ... --review-commit ... --review-audit ... --export file`, then `pnpm janus sign --intent file --out sig`.

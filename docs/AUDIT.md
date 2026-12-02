@@ -139,7 +139,12 @@ Evidence: `test_AdminCannotCallThroughProxy` and `test_DirectProxyUpgradeRejecte
 
 ## Deployed bytecode and the audited source
 
-The Diana deployment from commit `87da1a3` predates the Stage 1 changes. The audited JanusGate source differs from the deployed gate only by the three `NonceExhausted` checks and two comments. Without those checks, Solidity 0.8 checked arithmetic already reverts on the same overflow with a `Panic(0x11)`, so the deployed gate rejects the same inputs. Only the revert reason differs. JanusProxy is byte-for-byte the audited source.
+The first Diana deployment, from commit `87da1a3`, predated the Stage 1 changes. After Stage 2, the contracts were redeployed from commit `ec0aec3`, which contains exactly the audited JanusGate source.
+
+- JanusProxy runtime bytecode on Diana is identical to the `forge build` output.
+- JanusGate runtime bytecode on Diana matches the `forge build` output on every byte outside the 480 bytes of immutable slots that the constructor fills in.
+
+The attack drill and the legitimate upgrade were run on this deployment. The legitimate upgrade's `reviewHash` binds commit `ec0aec3` and the SHA-256 of `qcai-stage2-janusgate.pdf`, so the on-chain execution event points back at this audit. Addresses and tx hashes are in `docs/evidence/diana.md`.
 
 ## Changes after Stage 2
 

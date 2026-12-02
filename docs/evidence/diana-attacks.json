@@ -1,103 +1,117 @@
 {
-  "generatedAt": "2026-12-02T12:40:17.551Z",
+  "generatedAt": "2026-12-02T14:08:46.591Z",
   "chainId": 9800,
   "deployment": {
     "chainId": 9800,
-    "gate": "0x97Cdc05b497A5b65DCf23314680E4B7023b3d2BC",
+    "gate": "0x1cEc24a6F662f67dF8c1D762Bb8311343CD447c3",
     "guardian": "0xe7F9D7cF099E4e0DA05A37DF6e18fACf4F44C911",
     "guardianKeyHash": "0x674dc56b41ecc570a1eb2f429d90b6b5b818b4352c215e4242d5bb9b13fc462f",
-    "multisig": "0x588aa3EE3e4e0B07856c5E37C4B25624fB8B3803",
+    "multisig": "0x1B9D71705eb75e55a4087E4a0Ff93e086300DC59",
     "multisigOwnerA": "0x95a8f66F6e4404b4E718A6DCD87557324EbdF3c7",
     "multisigOwnerB": "0x09000Dafc24505d39A1B66Fd224B16eF838E2B93",
     "multisigOwnerC": "0xA2cBE19a92620A0E5D3974bFdafAA1672A9189b4",
-    "proxy": "0xFA5d64EEB1C1C688e7E3acA0716429383Af3d051",
+    "proxy": "0x4EDd5b27B8E09633bE06AA096C3bFF7a2efc082A",
     "recoveryGuardian": "0x0eb164FD0c9B6b4B25695a2a4079E30226D03Af0",
     "recoveryGuardianKeyHash": "0x45ff983e79323ce354879f00b50f7130ac18ab18cb8b4256aa09e7647d2eabc9",
-    "token": "0xa9725b050E66F7c153CCbE1039c0EefE3Ac6e270",
-    "vaultV1": "0x26907dFaeC5Fdc69bFca9b860707dE3c09da6921",
-    "vaultV2": "0x7f2DC241C4BB589e666f5aaDA35dCc7d86F707D7",
-    "vaultV2Drain": "0xbB073AE802A08f35828d29896601c139869d7a36"
+    "token": "0x65b3eb0B5C304fd98fDd5bB80B5dbF76E3918A05",
+    "vaultV1": "0x770D9237C83Cfc19ee8aC3559E51c978721447bb",
+    "vaultV2": "0x76976e32eAbe6F27CdbC9D370E50b9343B6c9621",
+    "vaultV2Drain": "0x879Ae0980Afa9DFECb19B246B6683CAC4a3DC839",
+    "deployBlock": 11150530,
+    "deployTx": "0x1efe42f87dc92323a5bd13fe933179700b86fc52bd3bfe9200f5ab8e0883cb89",
+    "txs": {
+      "CREATE:JanusDemoMultisig": "0x00bdd7c630c1ade4d66f02d9a7409c1f148833d6789269daeb09cad261187fd8",
+      "CREATE:JanusGate": "0x1efe42f87dc92323a5bd13fe933179700b86fc52bd3bfe9200f5ab8e0883cb89",
+      "CREATE:MockjUSD": "0x8f8c6146952cdb59bd0a2210c5166977e840db808d1fd446eb26990b1a1114c3",
+      "CREATE:LendingVaultV1": "0xb774c2a1a4146761a55a454381e46ba576b3b11ac57cf33e83621fe98ad65d0f",
+      "CREATE:JanusProxy": "0xbab8590597d20406b98407eb441207753087a0b45887f769d85b67edd9855493",
+      "CALL:JanusGate": "0xe964637cf8437263a97bb9d7c6265823312d238af608843e5888332ae674fcf4",
+      "CREATE:LendingVaultV2": "0xdbb06d005acab888fc790e8b7b2e96bcd430ae005a29f7bf1274e3ca05863acb",
+      "CREATE:LendingVaultV2Drain": "0x9b9e37db823c68548aac28210369aad3127633b94eb5e171c56a7d5da2865ae6"
+    },
+    "sourceCommit": "ec0aec3",
+    "bytecodeCheck": "JanusGate runtime bytecode equals the forge build of the audited source except immutable slots; JanusProxy identical"
   },
   "drainIntent": {
-    "proxy": "0xFA5d64EEB1C1C688e7E3acA0716429383Af3d051",
+    "proxy": "0x4EDd5b27B8E09633bE06AA096C3bFF7a2efc082A",
     "opType": 1,
-    "fromImpl": "0x26907dFaeC5Fdc69bFca9b860707dE3c09da6921",
+    "fromImpl": "0x770D9237C83Cfc19ee8aC3559E51c978721447bb",
     "fromCodehash": "0xbda2b3ddf9ffbf23da8ccf2632861570d00344cd3978a7eeb23cdfb51a9c176e",
-    "toImpl": "0xbB073AE802A08f35828d29896601c139869d7a36",
-    "toCodehash": "0xdcb2e60f483e7f50e6b7aa81a1b07ca2c1a21f92522ce9f5a2c993e489b2c6a8",
+    "toImpl": "0x879Ae0980Afa9DFECb19B246B6683CAC4a3DC839",
+    "toCodehash": "0x074f839dcf089c9b4824f08756835b0127b57ebf58cf4bcc49699048eace43f1",
     "initDataHash": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",
     "reviewHash": "0xa709dbb6c6ddd5b7028ce561dae048943281ee31199d9853dc2259c1916921f0",
     "nonce": "0",
-    "expiry": "1796218800",
-    "opId": "0x635741bfee5a73741a3a1d7eba3cf8ab50df7fb76f0de1279ea913864d81bf53"
+    "expiry": "1796224113",
+    "opId": "0x329407bfc0b2f0ef7d4949993748d8ce5edfe686d9a86ba94ad2e2fa98ba6d2a"
   },
   "multisig": {
-    "txId": "2",
-    "submit": "0xa9ecac7f4aa580f4b941e252cc33197e596bc60819313ebb98a6a99397a1b1e0",
-    "approve": "0xeb16e0b0324391e9e4ffc534369d0dd1abd247141930f7db15b60a5f10fe540d",
-    "execute": "0x7e3f53da81563dc2a188bac9a31fd60488f42be23e7b1e8040696328a26d3b18"
+    "txId": "0",
+    "submit": "0x695a0a491e3a5fdcb3389e4bbcc54bb3736607b7b3d1c5669968bcef8e318102",
+    "approve": "0xefc75853f52574846910f04cf8a76e073fc4059d0027f112740f0df5c6f8cea3",
+    "execute": "0x43cf1ada466ec8c3b432a78852c195070d2a110f3ee7471d6af50aad6caf8fec"
   },
   "results": [
     {
       "name": "compromised multisig proposes drain upgrade",
       "expected": "proposal accepted, no approval",
       "observed": "UpgradeProposed",
-      "txHash": "0x7e3f53da81563dc2a188bac9a31fd60488f42be23e7b1e8040696328a26d3b18",
+      "txHash": "0x43cf1ada466ec8c3b432a78852c195070d2a110f3ee7471d6af50aad6caf8fec",
       "status": "success",
-      "block": "11146961"
+      "block": "11150592"
     },
     {
       "name": "classical-only execute",
       "expected": "NotApproved",
       "observed": "NotApproved",
-      "txHash": "0x16a163fe6e7a684c3b04b42cad917594a1772732d9b3c0f72de781f41631e3fb",
+      "txHash": "0x6337b83806e7d68d6f70830bd99d29b6f52f1abb281f8b6c5b32a674acde5b94",
       "status": "reverted",
-      "block": "11146962"
+      "block": "11150593"
     },
     {
       "name": "foreign guardian key approve",
       "expected": "InvalidSignature",
       "observed": "InvalidSignature",
-      "txHash": "0x46beee4568900825f80134ab9538f32c8df8040c5c0c50a654f5de69d60f92c6",
+      "txHash": "0x2a077accbf323afada7bd60abdaff0307b67dcea431ca73b2d45d642e87b274b",
       "status": "reverted",
-      "block": "11146963"
+      "block": "11150594"
     },
     {
       "name": "guardian signature over an altered intent",
       "expected": "InvalidSignature",
       "observed": "InvalidSignature",
-      "txHash": "0xe3ac9628a47ed984d41ee8f00c7067a723590f1fa2c18eebd98c2c5a6b4ba11c",
+      "txHash": "0x136bace01b8f5f5c416aaef693d8958229750a46a1c400301f52e53eb5040dba",
       "status": "reverted",
-      "block": "11146964"
+      "block": "11150595"
     },
     {
       "name": "direct proxy upgrade",
       "expected": "NotAdmin",
       "observed": "NotAdmin",
-      "txHash": "0x35c91d3fb6b0634a492fa74a177556c65080370ffb1c52ac169ca42efaba488a",
+      "txHash": "0x6ffdaaf612551e6328f9bde91a17dc336e94a6a2f28005bfe0af8d7925de12db",
       "status": "reverted",
-      "block": "11146965"
+      "block": "11150596"
     },
     {
       "name": "guardian veto",
       "expected": "UpgradeVetoed",
       "observed": "UpgradeVetoed",
-      "txHash": "0xe2ef13d48a867f8fa1280eb7d887ca57870a10165c9d3b273c64ca705dbb1ed2",
+      "txHash": "0x7ec5431627fddaf011d99bca95d82c049db2cbafc3430e858bc13ae60e092880",
       "status": "success",
-      "block": "11146966"
+      "block": "11150597"
     },
     {
       "name": "execute after veto",
       "expected": "OpNotPending",
       "observed": "OpNotPending",
-      "txHash": "0xfb2850ab0bcb817977c213fab8dd156dba4d03b7e54448eb3e1a62c843d731ba",
+      "txHash": "0x6573f0a5633f921b70923ede43e8f1f9aeb956c054ae775f67afdcdaadd11a33",
       "status": "reverted",
-      "block": "11146967"
+      "block": "11150598"
     }
   ],
   "state": {
-    "implementationBefore": "0x26907dFaeC5Fdc69bFca9b860707dE3c09da6921",
-    "implementationAfter": "0x26907dFaeC5Fdc69bFca9b860707dE3c09da6921",
+    "implementationBefore": "0x770D9237C83Cfc19ee8aC3559E51c978721447bb",
+    "implementationAfter": "0x770D9237C83Cfc19ee8aC3559E51c978721447bb",
     "nonceBefore": "0",
     "nonceAfter": "0",
     "vaultBalanceBefore": "10000000000000000000000",

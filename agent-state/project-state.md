@@ -10,14 +10,16 @@ Updated 2 Dec 2026, 12:50 UTC.
 - `contracts/`: Foundry project, 67 tests passing, real ML-DSA-87 signatures through FFI. Coverage 97.28% lines on JanusGate, 100% on QorePQC.
 - Diana deployment with all demo contracts, 5 EVM windows, 10,000 jUSD in the vault, and a completed attack drill.
 
-## Deployed on Diana
-- Gate `0x97Cdc05b497A5b65DCf23314680E4B7023b3d2BC`
-- Proxy `0xFA5d64EEB1C1C688e7E3acA0716429383Af3d051`
-- Implementation V1 `0x26907dFaeC5Fdc69bFca9b860707dE3c09da6921`
-- Legit V2 `0x7f2DC241C4BB589e666f5aaDA35dCc7d86F707D7`
-- Drain `0xbB073AE802A08f35828d29896601c139869d7a36`
-- Multisig `0x588aa3EE3e4e0B07856c5E37C4B25624fB8B3803`
-- Demo token `0xa9725b050E66F7c153CCbE1039c0EefE3Ac6e270`
+## Deployed on Diana (audited source, commit ec0aec3)
+- Gate `0x1cEc24a6F662f67dF8c1D762Bb8311343CD447c3` (qor1rnkzffhkvtm8m7xp6a3thqc3xs7dg37rz83ey3)
+- Proxy `0x4EDd5b27B8E09633bE06AA096C3bFF7a2efc082A` (qor1fmw4kfacuztr80sx4gykcwll0gh0czp2pdqrm6), now on V2
+- Implementation V1 `0x770D9237C83Cfc19ee8aC3559E51c978721447bb`
+- Legit V2 `0x76976e32eAbe6F27CdbC9D370E50b9343B6c9621`
+- Drain `0x879Ae0980Afa9DFECb19B246B6683CAC4a3DC839`
+- Multisig `0x1B9D71705eb75e55a4087E4a0Ff93e086300DC59`
+- Demo token `0x65b3eb0B5C304fd98fDd5bB80B5dbF76E3918A05`
+- Legit opId `0xe713a63f...5324f` executed, reviewHash `0xa8bc87b4...7a26ba`. Drain opId `0x329407bf...6d2a` vetoed.
+- Old pre-audit deployment kept as history in contracts/deployments/diana-v0-preaudit.json.
 
 ## Decided
 - Product: JanusLabs, Post-Quantum dApp. Bytecode-bound ML-DSA-87 guardian approval for upgrades.
@@ -33,6 +35,7 @@ Updated 2 Dec 2026, 12:50 UTC.
 | Phase 0 pqcVerify spike | yes | n/a | yes, eth_call | diana.md |
 | Contracts | yes | 63 passing | yes | contracts/README |
 | Guardian tooling | yes | digest parity | yes, registrations and windows | diana.md |
-| Diana drill | yes | n/a | yes, 7 txs | diana.md |
+| Diana drill | yes | n/a | yes, 7 txs on audited deploy | diana.md |
+| Legit upgrade + review receipt | yes | yes | yes, executed | diana.md, diana-lifecycle.json |
 | QCAI stages | Gate S1+S2, Proxy S1, all 85 | n/a | n/a | docs/AUDIT.md |
-| Watch + API | no | no | read-only | architecture |
+| Watch + API | yes | typecheck | indexed new gate | diana.md |
