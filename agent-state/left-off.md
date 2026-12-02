@@ -2,7 +2,7 @@
 
 ## Doing
 - Frontend is built, verified and deployed at https://januslabs.vercel.app. The live challenge, Watch pages, replay, Lenis, reveals and README are done.
-- Film script v2 is written at docs/submission/script-v2.md. It opens with Bybit ($1.5B, Safe multisig, valid signatures) and Radiant ($53M), explains the screen/transaction gap, then turns to Janus. The full 12-frame board and contact sheet are in docs/submission/script-v2/. The screen recording and highlight plan is in the doc. A 22.8s real Playwright capture of the live page is at docs/submission/recording-test/drill-live-test.mp4. Daniel is locked. Waiting for board, caption and recording-plan approval before any video render.
+- The 2:45 film is assembled at docs/submission/final/januslabs-film-01.mp4. It uses the approved 12-beat structure, the Daniel VO, the real screen recordings, the caption rail and the 1px gold/terracotta highlights. Audio is -16.35 LUFS, true peak -1.27 dBTP. The MP4 is local and untracked pending final review.
 
 ## Done
 - Phase 0 passed on Diana. pqcVerify accepts the 41-byte `janus-v1:` format and rejects tampering.
@@ -16,8 +16,8 @@
 - Phase 5: Neon schema migrated, Watch backfilled 3 operations and 7 events, 3 unreviewed-bytecode alerts, drill imported with passed=true. Read API on port 8790 locally.
 
 ## Next
-- Get approval on the full 12-frame board, the caption rail and the screen recording/highlight plan. Read docs/submission/script-v2.md, view docs/submission/script-v2/contact-sheet.jpg, and watch docs/submission/recording-test/drill-live-test.mp4.
-- After approval: lock the real music track and hero foley, record every screen beat from the production site, build the animatic with the highlight brackets, then the final 2:45 render.
+- Get final cut approval. Watch docs/submission/final/januslabs-film-01.mp4. Then commit and push the MP4, update the project page/video upload, and finish the submission fields.
+- After approval: commit the final MP4, upload it to the project page, update the final submission fields, run the secret scan.
 - Update the project page: live URL, audited gate/proxy qor1 addresses, cover docs/submission/cover.png, kits and AI-native option. Mention the live no-wallet challenge.
 - Install the QoreChain Build GitHub App on the repo.
 - QCAI 85 is not a rubric input. Do not redeploy to chase it. A third run on the same source will likely repeat 85 and does not replace the bound Stage 2 report.

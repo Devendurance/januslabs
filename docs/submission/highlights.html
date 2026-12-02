@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>JanusLabs · highlight overlays</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:transparent}
+  .h{position:relative;width:1920px;height:1080px;background:transparent;overflow:hidden}
+  .b{position:absolute;border-left:1px solid var(--c);border-bottom:1px solid var(--c)}
+  .b::before{content:'';position:absolute;left:-2px;bottom:-2px;width:5px;height:5px;background:var(--c)}
+  .b span{position:absolute;left:10px;bottom:4px;font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--c);white-space:nowrap}
+  .gold{--c:#C9A24A}
+  .red{--c:#A8321E}
+</style>
+</head>
+<body>
+<!-- intent 960x440 at 870,230 -->
+<div class="h" id="h-intent-a"><div class="b gold" style="left:882px;top:342px;width:620px;height:82px"><span>Both code hashes</span></div></div>
+<div class="h" id="h-intent-b"><div class="b gold" style="left:882px;top:442px;width:620px;height:40px"><span>Init calldata</span></div></div>
+<div class="h" id="h-intent-c"><div class="b gold" style="left:882px;top:590px;width:850px;height:40px"><span>ML-DSA-87 · pqcVerify</span></div></div>
+<!-- live 1696x676 at 112,286 -->
+<div class="h" id="h-live-a"><div class="b red" style="left:1017px;top:494px;width:740px;height:30px"></div></div>
+<div class="h" id="h-live-b"><div class="b red" style="left:1017px;top:666px;width:740px;height:30px"></div></div>
+<div class="h" id="h-live-c"><div class="b red" style="left:1017px;top:838px;width:740px;height:30px"></div></div>
+<!-- replay 1200x528 at 650,220 -->
+<div class="h" id="h-replay-a"><div class="b red" style="left:662px;top:378px;width:360px;height:32px"></div></div>
+<div class="h" id="h-replay-b"><div class="b red" style="left:1290px;top:378px;width:520px;height:32px"></div></div>
+<!-- trace 1400x766 at 260,200 -->
+<div class="h" id="h-trace-a"><div class="b red" style="left:280px;top:790px;width:1350px;height:40px"></div></div>
+<div class="h" id="h-trace-b"><div class="b gold" style="left:280px;top:870px;width:1350px;height:40px"></div></div>
+<!-- watch 1280x711 at 320,270 -->
+<div class="h" id="h-watch-a"><div class="b gold" style="left:390px;top:482px;width:1140px;height:38px"></div></div>
+<div class="h" id="h-watch-b"><div class="b red" style="left:390px;top:790px;width:1140px;height:40px"></div></div>
+<div class="h" id="h-watch-c"><div class="b red" style="left:390px;top:875px;width:1140px;height:40px"></div></div>
+</body>
+</html>

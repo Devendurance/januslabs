@@ -223,10 +223,10 @@ Beats 06 to 10 are real screen recordings, not stills. The stills show the start
 
 | Beat | Page | Recording action | Highlight chain | Final treatment |
 |---|---|---|---|---|
-| 06 | `/#qday` | Scroll to the intent card. Hover the signature row. Hold 2 s. | Gold: current and new implementation plus both code hashes, then init calldata, then signature. | Crop to the card, 1.3× scale. No fake UI. |
+| 06 | `/#qday-title` | Scroll to the intent card. Hover the signature row. Hold 2 s. | Gold: current and new implementation plus both code hashes, then init calldata, then signature. | Crop to the card, 1.3× scale. No fake UI. |
 | 07 | `/drill` | Scroll to the live challenge. Click Try, wait for `NotApproved`. Click Forge, wait for `InvalidSignature`. Click Upgrade, wait for `NotAdmin`. | Terracotta bracket on each result, one at a time. Keep the live block number visible. | Full card at 1.3×. Three stamps. No cut between clicks. |
-| 08 | `/drill#replay` | Scroll to the replay. Click Replay. Pause on `classical-only execute`. Hover the tx hash. | Gold bracket on the result. Terracotta bracket on the log row. | Screen at 1×. Pause control visible. Hash typed below. |
-| 09 | `/drill#trace` | Scroll the nine-row trace. Hover the reverted row. Hover the executed row. End on the `reviewHash`. | Terracotta on the reverted row. Gold on the executed row and the review hash. | Full trace at 1×. No zoom. |
+| 08 | `/drill` | Scroll to the replay. Click Replay. Pause on `classical-only execute`. Hover the tx hash. | Gold bracket on the result. Terracotta bracket on the log row. | Screen at 1×. Pause control visible. Hash typed below. |
+| 09 | `/watch/0xe713…` | Scroll the nine-row trace. Hover the reverted row. Hover the executed row. End on the `reviewHash`. | Terracotta on the reverted row. Gold on the executed row and the review hash. | Full trace at 1×. No zoom. |
 | 10 | `/watch` | Scroll from Operations to Alerts. Hover the two unreviewed tags. End on the reviewed executed row. | Gold on executed and reviewed. Terracotta on the two high alerts. | Full page crop at 0.9×. Keep the table readable. |
 
 ### How the highlights are drawn
