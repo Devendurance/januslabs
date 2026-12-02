@@ -3,8 +3,15 @@
 - Deadline 2 Dec 2026 23:59 UTC. No submit button, page snapshot is judged.
 - Repo github.com/Devendurance/januslabs is public already. Never commit secrets.
 - Foundry is at ~/.foundry/bin (add to PATH). Node 24, pnpm 12 installed.
-- Vercel project `januslabs` is linked (.vercel, gitignored). Neon integration blocked until the user accepts marketplace terms. Then run `vercel integration add neon --name januslabs-db --plan free_v3` and `vercel env pull .env.local`.
-- Neon CLI (`neon`) isn't authenticated and needs a browser. Use the Vercel integration path.
+- Neon db `januslabs-db` provisioned via Vercel integration. DATABASE_URL and friends are in .env.local (gitignored). Connection verified, Postgres 18.
+- Neon CLI (`neon`) isn't authenticated. Manage the db through Vercel.
+- Disposable testnet keys (raw hex, chmod 600) in ~/.janus/keys/{deployer,proposer,guardian}.key. Addresses in ~/.janus/addresses.txt. Key file paths are in .env.local.
+  - deployer 0x09000Dafc24505d39A1B66Fd224B16eF838E2B93 / qor1pyqqmt7zg5za8xsmvm7jyjcka7pcu2unqefalg
+  - proposer 0x95a8f66F6e4404b4E718A6DCD87557324EbdF3c7 / qor1jk50vmmwgsztfecc5mwdsa2hxf8tmu78qy7x59
+  - guardian 0xe7F9D7cF099E4e0DA05A37DF6e18fACf4F44C911 / qor1ulua0ncfne8qmgz6xl0kux86ea85fjg3ehgrd7
+- qor1 forms were made by bech32-encoding the EVM (keccak) address. Verify with the QoreChain SDK that a native-lane tx signed by the same secp256k1 key resolves to the same address before relying on it.
+- The guardian account's classical key is only for paying fees and registering. Its ML-DSA key must be a separate random key from `janus guardian keygen`, stored in ~/.janus/guardian/.
+- Funding plan: user funds the deployer (faucet or QoreX send). Backend agent forwards test QOR to proposer and guardian.
 - Precompiles return 0x when inactive. Don't use eth_call state override against them on Diana.
 - Scoped EVM windows refuse contract creation. Deploy first.
 - A first PQ key registration must be the first tx on a new testnet account.
