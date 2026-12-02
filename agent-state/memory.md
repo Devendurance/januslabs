@@ -18,3 +18,10 @@
 - QCAI setting is Ethereum (EVM/Solidity), both stages.
 - Private brief and research in .private/ (gitignored).
 - Verified incidents for copy: Radiant (Rekt, Sygnia quote) and Bybit (FBI PSA, Sygnia). Don't use Radiant DPRK attribution, it's unverified.
+
+- Phase 0 passed on Diana: @qorechain/pqc mldsa87 signature over 41 bytes `janus-v1:` + digest verifies via plain eth_call to 0x..0a01. Tampered message returns false. pqcKeyStatus unregistered shape is (false,0,0x,false).
+- qor1 addresses derived by the SDK match the bech32 forms in ~/.janus/addresses.txt.
+- Foundry FFI in this version hex-decodes stdout that starts with 0x. `vm.ffi` returns the raw bytes, not hex text, so don't call vm.parseBytes on it.
+- Test precompile mocks are etched at 0x..0a01/0x..0a02. FFI signatures are real ML-DSA-87; the verify mock only allowlists exact (pubkey,sig,message) triples.
+- JanusGate covers 97.28% lines. `forge coverage` needs `--skip script --ir-minimum`; the deploy script hits stack-too-deep without via_ir.
+- OpenZeppelin 5.1.0 installed with --no-git. contracts/lib is gitignored; see contracts/README.md setup.

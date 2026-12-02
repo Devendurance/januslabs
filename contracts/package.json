@@ -1,0 +1,14 @@
+{
+  "name": "@januslabs/contracts",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "forge build",
+    "test": "forge test",
+    "fmt": "forge fmt"
+  },
+  "devDependencies": {
+    "@qorechain/pqc": "0.2.3"
+  }
+}
