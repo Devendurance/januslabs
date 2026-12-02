@@ -1,7 +1,7 @@
 # Left off
 
 ## Doing
-- Frontend is built and verified against the design previews. Next: deploy web/ to Vercel, then finish the root README and submission assets.
+- Frontend is built, verified and deployed to Vercel at https://januslabs.vercel.app. Next: finish the root README and submission assets.
 
 ## Done
 - Phase 0 passed on Diana. pqcVerify accepts the 41-byte `janus-v1:` format and rejects tampering.
@@ -15,8 +15,8 @@
 - Phase 5: Neon schema migrated, Watch backfilled 3 operations and 7 events, 3 unreviewed-bytecode alerts, drill imported with passed=true. Read API on port 8790 locally.
 
 ## Next
-- Deploy web/ to Vercel with DATABASE_URL, DATABASE_URL_UNPOOLED, DIANA_EVM_RPC and JANUS_GATE_ADDRESS set.
 - README.md is still the 11-byte stub. Write it (submission requirement).
+- Production is public. Vercel project root is web, framework nextjs, node 24.x. Env vars come from the Neon integration.
 - User: update project page addresses from docs/PROJECT_PAGE.md (gate and proxy qor1 changed).
 - Submission assets: cover image, video, project page fields, GitHub app, final secret scan.
 

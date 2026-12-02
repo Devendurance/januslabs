@@ -75,7 +75,7 @@ export default function Home() {
           <div className="hero-copy">
             <p className="eyebrow">( Post-quantum upgrade guard · QoreChain )</p>
             <h1 id="hero-title">
-              <span className="line1-break">Every upgrade faces</span> <span className="line2">both ways.</span>
+              <span className="line1-first">Every upgrade</span> <span className="line1-break">faces</span> <span className="line2">both ways.</span>
             </h1>
             <p className="lead">
               JanusLabs puts an independent ML-DSA-87 guardian in the only path that can upgrade your proxy. It binds

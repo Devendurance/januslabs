@@ -657,6 +657,7 @@ p {
   display: flex;
   align-items: center;
   gap: 18px;
+  white-space: nowrap;
 }
 
 .ticker li + li::before {
@@ -1636,8 +1637,12 @@ p {
     display: inline;
   }
 
-  .hero h1 .line1-break {
+  .hero h1 .line1-first {
     display: block;
+  }
+
+  .hero h1 .line1-break {
+    display: inline;
   }
 
   .hero .lead {
