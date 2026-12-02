@@ -87,7 +87,14 @@ Audited deployment, from commit `ec0aec3`:
 | JanusDemoMultisig (2-of-3 stand-in) | `0x1B9D71705eb75e55a4087E4a0Ff93e086300DC59` |
 | jUSD demo token | `0x65b3eb0B5C304fd98fDd5bB80B5dbF76E3918A05` |
 
-The attack drill gives two of the three multisig keys to the attacker. They propose `LendingVaultV2Drain`, then try every path around the guardian. The live site has a replay that walks the recorded transactions, one step at a time. The replay sends nothing. Every link opens the real Diana transaction.
+The attack drill gives two of the three multisig keys to the attacker. They propose `LendingVaultV2Drain`, then try every path around the guardian.
+
+The live challenge at `/drill` is a fresh proposal against the current V2 proxy, not a replay. A judge can press three buttons. Each one is a read-only `eth_call` against Diana. Execute returns `NotApproved`. A forged guardian signature returns `InvalidSignature`. A direct proxy upgrade returns `NotAdmin`. No wallet, no transaction, no keys. The recorded drill below it ran on V1 before the legitimate upgrade, and the replay walks those transactions one at a time.
+
+<p align="center">
+  <img src="docs/screenshots/live-attack.jpg" alt="Live no-wallet attack challenge on JanusLabs" width="100%" />
+</p>
+<p align="center"><sub>The live challenge. The fresh drain proposal is unapproved and unreviewed. The three read-only attempts on the current V2 proxy are refused.</sub></p>
 
 <p align="center">
   <img src="docs/screenshots/drill-replay.jpg" alt="JanusLabs attack drill replay showing a refused classical-only execute" width="100%" />
@@ -119,12 +126,12 @@ Full hashes, qor1 addresses, registration transactions and window records are in
 
 ## Janus Watch
 
-Janus Watch follows JanusGate events, recomputes each proposed intent and checks whether the target code hash matches a reviewed build. It stores the index in Neon and exposes it through the Next.js API. The live page shows both operations, the unreviewed-bytecode alert on the drain proposal, the two reviewed builds and the per-operation verification trace.
+Janus Watch follows JanusGate events, recomputes each proposed intent and checks whether the target code hash matches a reviewed build. It stores the index in Neon and exposes it through the Next.js API. The live page shows the three operations, the two unreviewed-bytecode alerts on the drain proposals, the two reviewed builds and the per-operation verification trace.
 
 <p align="center">
   <img src="docs/screenshots/watch-desktop.jpg" alt="Janus Watch operations, alerts and reviewed builds" width="820" />
 </p>
-<p align="center"><sub>The live Watch page. The drain implementation is vetoed and flagged unreviewed. The legitimate upgrade is executed and reviewed against commit ec0aec3 and the QCAI Stage 2 report.</sub></p>
+<p align="center"><sub>The live Watch page. The fresh challenge is pending and unreviewed, the earlier drain is vetoed and unreviewed, and the legitimate upgrade is executed and reviewed against commit ec0aec3 and the QCAI Stage 2 report.</sub></p>
 
 The indexer is restart-safe: it stores the last processed block and processes events idempotently. The chain is the source of truth. Neon is a cache and an evidence log for the UI.
 

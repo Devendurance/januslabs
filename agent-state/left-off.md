@@ -1,7 +1,7 @@
 # Left off
 
 ## Doing
-- Frontend is built, verified and deployed at https://januslabs.vercel.app. It now has the Watch pages, the drill replay, Lenis smooth scroll, scroll reveals and the branded scrollbar. README has badges, live screenshots and a gallery. Next: video, project page fields and GitHub app.
+- Frontend is built, verified and deployed at https://januslabs.vercel.app. It now has the Watch pages, the drill replay, a no-wallet live attack challenge, Lenis smooth scroll, scroll reveals and the branded scrollbar. README has badges, live screenshots and a gallery. Next: video, project page fields and GitHub app.
 
 ## Done
 - Phase 0 passed on Diana. pqcVerify accepts the 41-byte `janus-v1:` format and rejects tampering.
@@ -16,13 +16,15 @@
 
 ## Next
 - Record the video from docs/submission/video-script.md and upload it.
-- Update the project page: live URL, audited gate/proxy qor1 addresses, cover docs/submission/cover.png, kits and AI-native option.
+- Update the project page: live URL, audited gate/proxy qor1 addresses, cover docs/submission/cover.png, kits and AI-native option. Mention the live no-wallet challenge.
 - Install the QoreChain Build GitHub App on the repo.
-- Optional third QCAI run on the same source will likely repeat 85 and does not replace the bound Stage 2 report.
+- QCAI 85 is not a rubric input. Do not redeploy to chase it. A third run on the same source will likely repeat 85 and does not replace the bound Stage 2 report.
 - User: update project page addresses from docs/PROJECT_PAGE.md (gate and proxy qor1 changed).
 - Submission assets: cover image, video, project page fields, GitHub app, final secret scan.
 
 ## Known issues
+- A fresh drain proposal 0x703af8e5... is pending on the current V2 proxy for the live challenge. It is unapproved and unreviewed. It expires in about 23 hours. Leave it pending for judges; do not veto it.
+- The live challenge uses read-only eth_call through /api/simulate. It returns NotApproved, InvalidSignature and NotAdmin. No wallet and no transactions.
 - QCAI Stage 1: 85/100, Medium, 4 findings. Nonce finding fixed with explicit NonceExhausted checks. The other three are documented false positives or info. See docs/AUDIT.md.
 - The dashboard second-audit payment failed for the user on JanusProxy despite 300 QOR. Stage 2 may hit the same issue. Ask for the exact cost and error if it does.
 - Project page is live at https://build.qorechain.io/p/januslabs. Ship Weeks PQC check badge earned.

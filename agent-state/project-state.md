@@ -9,7 +9,7 @@ Updated 2 Dec 2026, 12:50 UTC.
   - `src/drill.ts` runs the on-chain attack matrix and writes evidence JSON.
 - `contracts/`: Foundry project, 67 tests passing, real ML-DSA-87 signatures through FFI. Coverage 97.28% lines on JanusGate, 100% on QorePQC.
 - Diana deployment with all demo contracts, 5 EVM windows, 10,000 jUSD in the vault, and a completed attack drill.
-- `web/`: Next.js 16 app built to DESIGN.md and deployed at https://januslabs.vercel.app. Landing page, attack drill with a visual replay, Janus Lens and Janus Watch pages, read API route handlers, real audited-deployment data, mobile menu, compact sticky nav with read progress, sticky CTA, conditions carousel, intent bottom sheet with no sign action. Lenis smooth scroll, IntersectionObserver reveals and a branded scrollbar. The /watch page lists indexed operations, the unreviewed-bytecode alert, reviewed builds and per-operation verification traces. Lint, typecheck and build pass. Production API reads Diana live and the Neon index.
+- `web/`: Next.js 16 app built to DESIGN.md and deployed at https://januslabs.vercel.app. Landing page, attack drill with a visual replay, Janus Lens and Janus Watch pages, read API route handlers, real audited-deployment data, mobile menu, compact sticky nav with read progress, sticky CTA, conditions carousel, intent bottom sheet with no sign action. Lenis smooth scroll, IntersectionObserver reveals and a branded scrollbar. The /watch page lists indexed operations, the unreviewed-bytecode alerts, reviewed builds and per-operation verification traces. The /drill page has a no-wallet live challenge: a fresh drain proposal against V2, with read-only execute, forged-key and direct-proxy simulations. Lint, typecheck and build pass. Production API reads Diana live and the Neon index.
 
 ## Deployed on Diana (audited source, commit ec0aec3)
 - Gate `0x1cEc24a6F662f67dF8c1D762Bb8311343CD447c3` (qor1rnkzffhkvtm8m7xp6a3thqc3xs7dg37rz83ey3)
@@ -44,3 +44,4 @@ Updated 2 Dec 2026, 12:50 UTC.
 | Watch + API | yes, /watch UI | typecheck | indexed new gate | diana.md, README |
 | Design system | yes | n/a | n/a | DESIGN.md, design/, Figma |
 | Frontend | yes | lint, typecheck, build | yes, Vercel | web/README.md, README |
+| Live challenge | yes | API tested | yes, fresh proposal | README, diana.md |

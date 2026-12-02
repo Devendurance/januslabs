@@ -67,3 +67,6 @@
 - Drill replay is a client component on /drill. It steps through the recorded attacks, links every tx, and shows the live proxy via /api/chain. It is labelled as a replay, not a new on-chain run.
 - Lenis 1.3.30 is initialised in SmoothScroll with autoRaf. Menu and intent sheet dispatch janus:lock-scroll / janus:unlock-scroll. The sheet has data-lenis-prevent. Reduced motion disables Lenis and reveal.
 - RevealOnScroll observes [data-reveal] and adds reveal-enabled only in the browser. The README uses docs/screenshots/*.jpg from the live site.
+
+- Live challenge: fresh drain proposal 0x703af8e54b672d94d66c197518903da4527c2ed3313abc7014600ea27b13bce2 at block 11156870 on the V2 proxy. It is pending and unreviewed. /api/simulate does read-only eth_calls and returns NotApproved, InvalidSignature and NotAdmin. No wallet. Do not veto it before judging.
+- QCAI score is not part of the five-criterion rubric. The brief says jurors read reports. Highest verified public score is 85 (Ebb, Canary, ours). Do not redeploy just for the score; it would invalidate the bound Stage 2 review receipt.

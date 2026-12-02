@@ -126,6 +126,16 @@ State before and after the drill: implementation `0x770D9237C83Cfc19ee8aC3559E51
 
 The multisig is a 2-of-3 stand-in, not Safe. It shows a full classical threshold compromise. The gate refused every path without a valid, exact guardian approval.
 
+## Live challenge on the current proxy
+
+A fresh drain proposal from the compromised multisig is live against the current V2 proxy. It is unapproved and pending.
+
+- opId `0x703af8e54b672d94d66c197518903da4527c2ed3313abc7014600ea27b13bce2`
+- Proposal tx `0xbf195c52fa51533774c0ecae824bbef9bd200d0782a2814116e281fc7f7a813c`, block 11156870
+- The three read-only `eth_call` checks on the live page return `NotApproved`, `InvalidSignature` and `NotAdmin`.
+
+This is a real proposal and a real current-state read, not a mock. The calls send no transaction. The raw payload is in `web/src/data/live-attack.json`.
+
 ## Legitimate lifecycle with a review receipt
 
 The real upgrade from `LendingVaultV1` to `LendingVaultV2`, with `initializeV2(50, treasury)` as init data. opId `0xe713a63f1b72b7b05e26c689206a8c11936e6f741d795dbd48c534f45845324f`. Raw output: `docs/evidence/diana-lifecycle.json`.
