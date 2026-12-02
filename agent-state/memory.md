@@ -63,3 +63,7 @@
 - Mobile touch targets: footer links are 44px tall. Source links and the tx link use 44px pseudo-element hit areas to keep the layout compact. Copy buttons are 44px.
 - Intent sheet and menu dismiss use refs for drag/touch delta; state alone is stale on pointerup/touchend.
 - Screenshot states: menu on /lens (Janus Lens italic current), conditions carousel at card 03, intent sheet over Q-Day. Preview PNGs are in design/05-figma-previews.
+
+- Drill replay is a client component on /drill. It steps through the recorded attacks, links every tx, and shows the live proxy via /api/chain. It is labelled as a replay, not a new on-chain run.
+- Lenis 1.3.30 is initialised in SmoothScroll with autoRaf. Menu and intent sheet dispatch janus:lock-scroll / janus:unlock-scroll. The sheet has data-lenis-prevent. Reduced motion disables Lenis and reveal.
+- RevealOnScroll observes [data-reveal] and adds reveal-enabled only in the browser. The README uses docs/screenshots/*.jpg from the live site.

@@ -1,12 +1,48 @@
-# JanusLabs
+<div align="center">
 
-Quantum-safe approval for every smart-contract upgrade.
+<img src="docs/screenshots/cover.jpg" alt="JanusLabs. Every upgrade faces both ways." width="860" />
 
-Live demo: https://januslabs.vercel.app
+<h1>JanusLabs</h1>
 
-Project page: https://build.qorechain.io/p/januslabs
+<p><em>Quantum-safe approval for every smart-contract upgrade.</em></p>
+
+<p>
+  <a href="https://build.qorechain.io/p/januslabs"><img src="https://build.qorechain.io/badge/januslabs.svg" alt="Built on QoreChain" height="20" /></a>
+  <a href="https://januslabs.vercel.app"><img src="https://img.shields.io/badge/Live_Demo-januslabs.vercel.app-1E36A8?style=flat-square&amp;labelColor=0E101A" alt="Live demo" height="20" /></a>
+  <a href="docs/AUDIT.md"><img src="https://img.shields.io/badge/QCAI_Stage_1_%2B_2-85%2F100-C9A24A?style=flat-square&amp;labelColor=0E101A" alt="QCAI Stage 1 and 2" height="20" /></a>
+  <a href="contracts/test"><img src="https://img.shields.io/badge/Tests-67_passing-1E36A8?style=flat-square&amp;labelColor=0E101A" alt="67 Foundry tests passing" height="20" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-4A4D5C?style=flat-square&amp;labelColor=0E101A" alt="MIT License" height="20" /></a>
+</p>
+
+<p>
+  <a href="#the-problem">The problem</a> ·
+  <a href="#how-the-gate-works">How it works</a> ·
+  <a href="#the-demo-on-diana">The demo</a> ·
+  <a href="#janus-watch">Watch</a> ·
+  <a href="#janus-lens">Lens</a> ·
+  <a href="#qorechain-features">QoreChain</a> ·
+  <a href="#evidence">Evidence</a> ·
+  <a href="#tests-and-audit">Tests and audit</a> ·
+  <a href="#security-model-and-limits">Limits</a> ·
+  <a href="#run-it">Run it</a> ·
+  <a href="#gallery">Gallery</a>
+</p>
+
+</div>
+
+---
 
 JanusLabs puts an independent ML-DSA-87 guardian in the only path that can upgrade a protected proxy. The protocol's existing multisig still proposes the change. A public delay still runs. Nothing executes until a separately held post-quantum key signs the exact intent, and the chain still matches what that key approved.
+
+| | |
+|---|---|
+| Live demo | https://januslabs.vercel.app |
+| Janus Watch | https://januslabs.vercel.app/watch |
+| Attack drill | https://januslabs.vercel.app/drill |
+| Janus Lens | https://januslabs.vercel.app/lens |
+| Project page | https://build.qorechain.io/p/januslabs |
+| Evidence | [docs/evidence/diana.md](docs/evidence/diana.md) |
+| Audit | [docs/AUDIT.md](docs/AUDIT.md) |
 
 ## The problem
 
@@ -28,7 +64,14 @@ Timelocks only delay. Governance vetoes only help if someone notices in time. Ja
 
 The digest binds the chain ID, the gate address, the guardian epoch and an action constant. Approval, veto, rotation, recovery and recovery cancellation all use different constants, so a signature for one action cannot be replayed as another. A rotation bumps the epoch, so every old approval stops counting.
 
-## The demo on QoreChain Diana
+Execution is permissionless after approval and the delay. That is deliberate: the authorization is the guardian signature bound to the exact intent, not the caller. Restricting `execute` to the proposer would add a liveness dependency without adding security. QCAI flagged this as a high finding and the reasoning is documented in [docs/AUDIT.md](docs/AUDIT.md).
+
+<p align="center">
+  <img src="docs/screenshots/operation-trace.jpg" alt="Janus Watch verification trace for the executed V1 to V2 upgrade" width="100%" />
+</p>
+<p align="center"><sub>The executed operation in Janus Watch. The registry check, the pqcVerify approval, the delay revert and the execution are real Diana records. The trace is read from the index, the chain and the evidence files.</sub></p>
+
+## The demo on Diana
 
 Chain ID 9800. Testnet only. The PQ precompiles are not on mainnet.
 
@@ -44,7 +87,12 @@ Audited deployment, from commit `ec0aec3`:
 | JanusDemoMultisig (2-of-3 stand-in) | `0x1B9D71705eb75e55a4087E4a0Ff93e086300DC59` |
 | jUSD demo token | `0x65b3eb0B5C304fd98fDd5bB80B5dbF76E3918A05` |
 
-The attack drill gives two of the three multisig keys to the attacker. They propose `LendingVaultV2Drain`, then try every path around the guardian. Each row below is a real Diana transaction.
+The attack drill gives two of the three multisig keys to the attacker. They propose `LendingVaultV2Drain`, then try every path around the guardian. The live site has a replay that walks the recorded transactions, one step at a time. The replay sends nothing. Every link opens the real Diana transaction.
+
+<p align="center">
+  <img src="docs/screenshots/drill-replay.jpg" alt="JanusLabs attack drill replay showing a refused classical-only execute" width="100%" />
+</p>
+<p align="center"><sub>The replay in progress. The classical-only execute is refused with NotApproved. The live read at the bottom shows the proxy is on V2 after the legitimate upgrade.</sub></p>
 
 | Attempt | Result | Transaction |
 |---|---|---|
@@ -67,9 +115,46 @@ The legitimate lifecycle runs on the same gate. opId `0xe713a63f1b72b7b05e26c689
 
 The execution event carries `toCodehash 0xc80ed90429f69c48e407f94566166b0ba301a2b7165af4f185ddaa12ba12601b` and `reviewHash 0xa8bc87b4f7ab5136b40ec84a15e75572fd0b9ac4aa8ab65bc39c02f3bc7a26ba`. That review hash binds commit `ec0aec3eb64fb9a8a17c1f85418eb931f1b28b8c` and the QCAI Stage 2 report `docs/audit/qcai-stage2-janusgate.pdf` (SHA-256 `c104fcffec47238837e870e661630d9eb536b41d6af23bc4dc677aed895db273`).
 
-Full hashes, qor1 addresses, registration transactions and window records are in [docs/evidence/diana.md](docs/evidence/diana.md). The live watch page at https://januslabs.vercel.app/watch shows the index, the unreviewed-bytecode alert and the operation trace straight from Neon.
+Full hashes, qor1 addresses, registration transactions and window records are in [docs/evidence/diana.md](docs/evidence/diana.md).
 
-## QoreChain features used
+## Janus Watch
+
+Janus Watch follows JanusGate events, recomputes each proposed intent and checks whether the target code hash matches a reviewed build. It stores the index in Neon and exposes it through the Next.js API. The live page shows both operations, the unreviewed-bytecode alert on the drain proposal, the two reviewed builds and the per-operation verification trace.
+
+<p align="center">
+  <img src="docs/screenshots/watch-desktop.jpg" alt="Janus Watch operations, alerts and reviewed builds" width="820" />
+</p>
+<p align="center"><sub>The live Watch page. The drain implementation is vetoed and flagged unreviewed. The legitimate upgrade is executed and reviewed against commit ec0aec3 and the QCAI Stage 2 report.</sub></p>
+
+The indexer is restart-safe: it stores the last processed block and processes events idempotently. The chain is the source of truth. Neon is a cache and an evidence log for the UI.
+
+## Janus Lens
+
+Lens is a command-line tool, not a web wallet. It reads the proposal from chain, checks the current implementation, both code hashes, the compiled artifact and the review receipt, and exports the intent for a machine that never goes online. The browser never signs.
+
+<p align="center">
+  <img src="docs/screenshots/lens-desktop.jpg" alt="Janus Lens page with the executed intent card and CLI instructions" width="100%" />
+</p>
+<p align="center"><sub>The Lens page shows the executed intent and the exact offline signing flow used for the Diana upgrade.</sub></p>
+
+## Mobile
+
+The site is designed at 390px, not squeezed into it. The menu is a full-screen parchment sheet with roman-numeral links. The conditions become a scroll-snap carousel with a pager. The Q-Day intent card opens a draggable bottom sheet with all seven fields and no sign action.
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/mobile-menu.jpg" alt="Mobile menu sheet" width="240" /></td>
+    <td align="center"><img src="docs/screenshots/mobile-conditions.jpg" alt="Mobile conditions carousel" width="240" /></td>
+    <td align="center"><img src="docs/screenshots/mobile-intent.jpg" alt="Mobile intent bottom sheet" width="240" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>State A. Menu, current page in italic ink.</sub></td>
+    <td align="center"><sub>State B. Compact nav, progress line, sticky CTA.</sub></td>
+    <td align="center"><sub>State C. Intent sheet, seven fields, copy only.</sub></td>
+  </tr>
+</table>
+
+## QoreChain features
 
 - `pqcVerify` at `0x0000000000000000000000000000000000000a01` and `pqcKeyStatus` at `0x0000000000000000000000000000000000000a02`, called with low-level staticcalls. Both fail closed on a failed call or short return data.
 - Registered guardian and recovery guardian ML-DSA-87 keys with proof of possession. The guardian key is random, not derived from a classical mnemonic, and encrypted at rest outside the repository.
@@ -78,15 +163,38 @@ Full hashes, qor1 addresses, registration transactions and window records are in
 - QCAI Contract Auditor, two stages on JanusGate and Stage 1 on JanusProxy.
 - The `create-qorechain-dapp` Foundry template was inspected and its project layout and EVM window helper informed the build. The contracts are original.
 
-## Repository
+## Evidence
 
-```
-contracts/          Foundry project: gate, proxy, demo vaults, multisig, tests, deploy script
-backend/            TypeScript CLI (janus + Lens), Watch indexer, Drizzle schema, read API
-web/                Next.js frontend, deployed on Vercel
-docs/               evidence, audit, threat model, project page copy
-agent-state/        session state, decisions and gotchas
-```
+| Item | Link |
+|---|---|
+| Diana evidence, every tx and qor1 address | [docs/evidence/diana.md](docs/evidence/diana.md) |
+| Raw attack drill output | [docs/evidence/diana-attacks.json](docs/evidence/diana-attacks.json) |
+| Raw legitimate lifecycle | [docs/evidence/diana-lifecycle.json](docs/evidence/diana-lifecycle.json) |
+| Lens output for the legitimate upgrade | [docs/evidence/lens-legit-upgrade.txt](docs/evidence/lens-legit-upgrade.txt) |
+| QCAI Stage 1 report | [docs/audit/qcai-stage1-janusgate.pdf](docs/audit/qcai-stage1-janusgate.pdf) |
+| QCAI Stage 2 report | [docs/audit/qcai-stage2-janusgate.pdf](docs/audit/qcai-stage2-janusgate.pdf) |
+| QCAI JanusProxy Stage 1 | [docs/audit/qcai-stage1-janusproxy.pdf](docs/audit/qcai-stage1-janusproxy.pdf) |
+| Finding mapping | [docs/AUDIT.md](docs/AUDIT.md) |
+| Threat model | [docs/threat-model.md](docs/threat-model.md) |
+
+## Tests and audit
+
+- 67 Foundry tests, including the full TRD attack matrix, rotation, recovery, veto, proxy bypass and a reentrancy test. Local tests use real ML-DSA-87 signatures generated through FFI. The local precompile mocks only allow exact signature triples produced that way.
+- 97.28% line coverage on JanusGate and 100% on QorePQC at the Stage 1 commit. The current suite adds the reentrancy and nonce tests.
+- Digest parity between the TypeScript module and Solidity is proved by a Foundry FFI test.
+- Backend digest and key-file tests with vitest.
+- QCAI Stage 1 and Stage 2 on JanusGate, and Stage 1 on JanusProxy, all 85/100 Medium. The score did not improve between stages. Every finding is fixed, covered by a regression test, or documented as a justified false positive in [docs/AUDIT.md](docs/AUDIT.md).
+- The deployed JanusGate runtime bytecode matches the audited source outside the constructor immutables. JanusProxy is byte for byte identical.
+
+## Security model and limits
+
+- If the guardian's ML-DSA-87 key is stolen or the guardian is coerced, JanusLabs stops adding protection for that guardian.
+- If the guardian reviews malicious code and signs it, the gate executes it. JanusLabs makes the guardian's decision exact and binding. It cannot make the decision correct.
+- A compromised classical authority can still propose upgrades. That is noisy but harmless. It can also cancel, which is a denial of service. The recovery guardian exists for that case.
+- Only proxies whose EIP-1967 admin is JanusGate are covered. `addProxy` is permissionless for such proxies and grants no upgrade power.
+- The demo multisig is a 2-of-3 stand-in for a Safe, not Safe itself. It has none of Safe's modules, guards or UI protections.
+- The PQ precompiles are active on Diana testnet only. Do not claim mainnet support.
+- The browser never signs. Guardian signing happens offline in Janus Lens.
 
 ## Run it
 
@@ -123,26 +231,26 @@ pnpm dev
 
 Set `DATABASE_URL` for the read API. `DIANA_EVM_RPC` defaults to the public testnet endpoint. The live demo is at https://januslabs.vercel.app.
 
-## Tests and audit
+## Gallery
 
-- 67 Foundry tests, including the full TRD attack matrix, rotation, recovery, veto, proxy bypass and a reentrancy test. Local tests use real ML-DSA-87 signatures generated through FFI. The local precompile mocks only allow exact signature triples produced that way.
-- 97.28% line coverage on JanusGate and 100% on QorePQC at the Stage 1 commit. The current suite adds the reentrancy and nonce tests.
-- Digest parity between the TypeScript module and Solidity is proved by a Foundry FFI test.
-- Backend digest and key-file tests with vitest.
-- QCAI Stage 1 and Stage 2 on JanusGate, and Stage 1 on JanusProxy, all 85/100 Medium. Every finding is fixed, covered by a regression test, or documented as a justified false positive in [docs/AUDIT.md](docs/AUDIT.md). The score did not improve between stages; the findings did get resolved.
-- The deployed JanusGate runtime bytecode matches the audited source outside the constructor immutables. JanusProxy is byte for byte identical.
-
-## Security model and honest limits
-
-See [docs/threat-model.md](docs/threat-model.md) for the full threat model.
-
-- If the guardian's ML-DSA-87 key is stolen or the guardian is coerced, JanusLabs stops adding protection for that guardian.
-- If the guardian reviews malicious code and signs it, the gate executes it. JanusLabs makes the guardian's decision exact and binding. It cannot make the decision correct.
-- A compromised classical authority can still propose upgrades. That is noisy but harmless. It can also cancel, which is a denial of service. The recovery guardian exists for that case.
-- Only proxies whose EIP-1967 admin is JanusGate are covered. `addProxy` is permissionless for such proxies and grants no upgrade power.
-- The demo multisig is a 2-of-3 stand-in for a Safe, not Safe itself. It has none of Safe's modules, guards or UI protections.
-- The PQ precompiles are active on Diana testnet only. Do not claim mainnet support.
-- The browser never signs. Guardian signing happens offline in Janus Lens.
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/landing-desktop.jpg" alt="JanusLabs landing page at 1440" width="560" /></td>
+    <td align="center"><img src="docs/screenshots/qday-intent.jpg" alt="Q-Day section with the real executed intent card and ASCII Janus" width="560" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>The landing page. Hero art, orbit, axis lines, nodes and the lifecycle ticker.</sub></td>
+    <td align="center"><sub>The Q-Day intent card uses the real executed operation, not a placeholder.</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/operation-full.jpg" alt="Full Janus Watch operation page with intent, events and traces" width="560" /></td>
+    <td align="center"><img src="docs/screenshots/mobile-hero.jpg" alt="JanusLabs mobile hero at 390" width="240" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>The full operation page: intent, events and verification traces.</sub></td>
+    <td align="center"><sub>The mobile hero at 390px. The two-line headline and the three-step ticker.</sub></td>
+  </tr>
+</table>
 
 ## AI usage
 

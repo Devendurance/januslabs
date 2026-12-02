@@ -1,7 +1,7 @@
 # Left off
 
 ## Doing
-- Frontend is built, verified and deployed at https://januslabs.vercel.app, including the new /watch operations and verification-trace pages. Next: video, project page fields and GitHub app.
+- Frontend is built, verified and deployed at https://januslabs.vercel.app. It now has the Watch pages, the drill replay, Lenis smooth scroll, scroll reveals and the branded scrollbar. README has badges, live screenshots and a gallery. Next: video, project page fields and GitHub app.
 
 ## Done
 - Phase 0 passed on Diana. pqcVerify accepts the 41-byte `janus-v1:` format and rejects tampering.
