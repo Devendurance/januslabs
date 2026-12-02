@@ -25,3 +25,12 @@
 - Test precompile mocks are etched at 0x..0a01/0x..0a02. FFI signatures are real ML-DSA-87; the verify mock only allowlists exact (pubkey,sig,message) triples.
 - JanusGate covers 97.28% lines. `forge coverage` needs `--skip script --ir-minimum`; the deploy script hits stack-too-deep without via_ir.
 - OpenZeppelin 5.1.0 installed with --no-git. contracts/lib is gitignored; see contracts/README.md setup.
+
+- Diana deployment (2 Dec 2026): gate 0x97Cdc05b497A5b65DCf23314680E4B7023b3d2BC, proxy 0xFA5d64EEB1C1C688e7E3acA0716429383Af3d051, V1 0x26907dFaeC5Fdc69bFca9b860707dE3c09da6921, V2 0x7f2DC241C4BB589e666f5aaDA35dCc7d86F707D7, drain 0xbB073AE802A08f35828d29896601c139869d7a36, multisig 0x588aa3EE3e4e0B07856c5E37C4B25624fB8B3803, token 0xa9725b050E66F7c153CCbE1039c0EefE3Ac6e270.
+- Gate constructor takes pinned key hashes, not precompile reads. Forge script simulation has no precompiles.
+- Guardian key hash 0x674dc56b41ecc570a1eb2f429d90b6b5b818b4352c215e4242d5bb9b13fc462f. Recovery 0x45ff983e79323ce354879f00b50f7130ac18ab18cb8b4256aa09e7647d2eabc9.
+- All testnet accounts have PQ keys registered with possession_proven true. Each registration was the account's first outgoing tx.
+- EVM windows: maxTxs 20-30, blocks 2500. Scoped windows refuse contract creation, so deploy first.
+- The drill's first run left a vetoed op 0x56e8..., the canonical run is 0x6357.... Both harmless.
+- QCAI is browser-only. The user must run it with the Ethereum (EVM/Solidity) setting.
+- The legit upgrade is postponed until after QCAI so reviewHash can bind the audit report SHA-256.

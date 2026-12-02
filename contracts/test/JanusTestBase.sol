@@ -56,8 +56,17 @@ abstract contract JanusTestBase is Test {
         _setStatus(guardian, true, 1, guardianPubkey, true);
         _setStatus(recoveryGuardian, true, 1, recoveryPubkey, true);
 
-        gate =
-            new JanusGate(proposer, guardian, recoveryGuardian, UPGRADE_DELAY, ROTATION_DELAY, RECOVERY_DELAY, MAX_TTL);
+        gate = new JanusGate(
+            proposer,
+            guardian,
+            keccak256(guardianPubkey),
+            recoveryGuardian,
+            keccak256(recoveryPubkey),
+            UPGRADE_DELAY,
+            ROTATION_DELAY,
+            RECOVERY_DELAY,
+            MAX_TTL
+        );
 
         token = new MockjUSD(1_000_000 ether);
         v1 = new LendingVaultV1();

@@ -1,0 +1,106 @@
+{
+  "generatedAt": "2026-12-02T12:40:17.551Z",
+  "chainId": 9800,
+  "deployment": {
+    "chainId": 9800,
+    "gate": "0x97Cdc05b497A5b65DCf23314680E4B7023b3d2BC",
+    "guardian": "0xe7F9D7cF099E4e0DA05A37DF6e18fACf4F44C911",
+    "guardianKeyHash": "0x674dc56b41ecc570a1eb2f429d90b6b5b818b4352c215e4242d5bb9b13fc462f",
+    "multisig": "0x588aa3EE3e4e0B07856c5E37C4B25624fB8B3803",
+    "multisigOwnerA": "0x95a8f66F6e4404b4E718A6DCD87557324EbdF3c7",
+    "multisigOwnerB": "0x09000Dafc24505d39A1B66Fd224B16eF838E2B93",
+    "multisigOwnerC": "0xA2cBE19a92620A0E5D3974bFdafAA1672A9189b4",
+    "proxy": "0xFA5d64EEB1C1C688e7E3acA0716429383Af3d051",
+    "recoveryGuardian": "0x0eb164FD0c9B6b4B25695a2a4079E30226D03Af0",
+    "recoveryGuardianKeyHash": "0x45ff983e79323ce354879f00b50f7130ac18ab18cb8b4256aa09e7647d2eabc9",
+    "token": "0xa9725b050E66F7c153CCbE1039c0EefE3Ac6e270",
+    "vaultV1": "0x26907dFaeC5Fdc69bFca9b860707dE3c09da6921",
+    "vaultV2": "0x7f2DC241C4BB589e666f5aaDA35dCc7d86F707D7",
+    "vaultV2Drain": "0xbB073AE802A08f35828d29896601c139869d7a36"
+  },
+  "drainIntent": {
+    "proxy": "0xFA5d64EEB1C1C688e7E3acA0716429383Af3d051",
+    "opType": 1,
+    "fromImpl": "0x26907dFaeC5Fdc69bFca9b860707dE3c09da6921",
+    "fromCodehash": "0xbda2b3ddf9ffbf23da8ccf2632861570d00344cd3978a7eeb23cdfb51a9c176e",
+    "toImpl": "0xbB073AE802A08f35828d29896601c139869d7a36",
+    "toCodehash": "0xdcb2e60f483e7f50e6b7aa81a1b07ca2c1a21f92522ce9f5a2c993e489b2c6a8",
+    "initDataHash": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",
+    "reviewHash": "0xa709dbb6c6ddd5b7028ce561dae048943281ee31199d9853dc2259c1916921f0",
+    "nonce": "0",
+    "expiry": "1796218800",
+    "opId": "0x635741bfee5a73741a3a1d7eba3cf8ab50df7fb76f0de1279ea913864d81bf53"
+  },
+  "multisig": {
+    "txId": "2",
+    "submit": "0xa9ecac7f4aa580f4b941e252cc33197e596bc60819313ebb98a6a99397a1b1e0",
+    "approve": "0xeb16e0b0324391e9e4ffc534369d0dd1abd247141930f7db15b60a5f10fe540d",
+    "execute": "0x7e3f53da81563dc2a188bac9a31fd60488f42be23e7b1e8040696328a26d3b18"
+  },
+  "results": [
+    {
+      "name": "compromised multisig proposes drain upgrade",
+      "expected": "proposal accepted, no approval",
+      "observed": "UpgradeProposed",
+      "txHash": "0x7e3f53da81563dc2a188bac9a31fd60488f42be23e7b1e8040696328a26d3b18",
+      "status": "success",
+      "block": "11146961"
+    },
+    {
+      "name": "classical-only execute",
+      "expected": "NotApproved",
+      "observed": "NotApproved",
+      "txHash": "0x16a163fe6e7a684c3b04b42cad917594a1772732d9b3c0f72de781f41631e3fb",
+      "status": "reverted",
+      "block": "11146962"
+    },
+    {
+      "name": "foreign guardian key approve",
+      "expected": "InvalidSignature",
+      "observed": "InvalidSignature",
+      "txHash": "0x46beee4568900825f80134ab9538f32c8df8040c5c0c50a654f5de69d60f92c6",
+      "status": "reverted",
+      "block": "11146963"
+    },
+    {
+      "name": "guardian signature over an altered intent",
+      "expected": "InvalidSignature",
+      "observed": "InvalidSignature",
+      "txHash": "0xe3ac9628a47ed984d41ee8f00c7067a723590f1fa2c18eebd98c2c5a6b4ba11c",
+      "status": "reverted",
+      "block": "11146964"
+    },
+    {
+      "name": "direct proxy upgrade",
+      "expected": "NotAdmin",
+      "observed": "NotAdmin",
+      "txHash": "0x35c91d3fb6b0634a492fa74a177556c65080370ffb1c52ac169ca42efaba488a",
+      "status": "reverted",
+      "block": "11146965"
+    },
+    {
+      "name": "guardian veto",
+      "expected": "UpgradeVetoed",
+      "observed": "UpgradeVetoed",
+      "txHash": "0xe2ef13d48a867f8fa1280eb7d887ca57870a10165c9d3b273c64ca705dbb1ed2",
+      "status": "success",
+      "block": "11146966"
+    },
+    {
+      "name": "execute after veto",
+      "expected": "OpNotPending",
+      "observed": "OpNotPending",
+      "txHash": "0xfb2850ab0bcb817977c213fab8dd156dba4d03b7e54448eb3e1a62c843d731ba",
+      "status": "reverted",
+      "block": "11146967"
+    }
+  ],
+  "state": {
+    "implementationBefore": "0x26907dFaeC5Fdc69bFca9b860707dE3c09da6921",
+    "implementationAfter": "0x26907dFaeC5Fdc69bFca9b860707dE3c09da6921",
+    "nonceBefore": "0",
+    "nonceAfter": "0",
+    "vaultBalanceBefore": "10000000000000000000000",
+    "vaultBalanceAfter": "10000000000000000000000"
+  }
+}

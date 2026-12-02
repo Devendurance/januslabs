@@ -199,20 +199,25 @@ contract JanusGate {
 
     // -------------------------------------------------------------- constructor
 
-    /// @dev Both guardian accounts must already have a registered ML-DSA-87 key
-    ///      with proof of possession. Their key hashes are pinned here.
+    /// @dev The pinned hashes must be keccak256 of the ML-DSA-87 public keys
+    ///      registered to the two guardian accounts. They are passed in so the
+    ///      gate can deploy without calling the precompile in the constructor.
+    ///      Every use validates the registry entry against the pin.
     constructor(
         address proposer_,
         address guardian_,
+        bytes32 guardianKeyHash_,
         address recoveryGuardian_,
+        bytes32 recoveryKeyHash_,
         uint64 upgradeDelay_,
         uint64 rotationDelay_,
         uint64 recoveryDelay_,
         uint64 maxTtl_
     ) {
-        if (proposer_ == address(0) || guardian_ == address(0) || recoveryGuardian_ == address(0)) {
-            revert BadGuardian();
-        }
+        if (
+            proposer_ == address(0) || guardian_ == address(0) || recoveryGuardian_ == address(0)
+                || guardianKeyHash_ == bytes32(0) || recoveryKeyHash_ == bytes32(0)
+        ) revert BadGuardian();
         if (
             upgradeDelay_ == 0 || rotationDelay_ == 0 || recoveryDelay_ == 0 || maxTtl_ < upgradeDelay_
                 || maxTtl_ < rotationDelay_ || maxTtl_ < recoveryDelay_
@@ -220,9 +225,9 @@ contract JanusGate {
 
         proposer = proposer_;
         guardian = guardian_;
+        guardianKeyHash = guardianKeyHash_;
         recoveryGuardian = recoveryGuardian_;
-        guardianKeyHash = keccak256(_registeredKey(guardian_));
-        recoveryKeyHash = keccak256(_registeredKey(recoveryGuardian_));
+        recoveryKeyHash = recoveryKeyHash_;
         upgradeDelay = upgradeDelay_;
         rotationDelay = rotationDelay_;
         recoveryDelay = recoveryDelay_;

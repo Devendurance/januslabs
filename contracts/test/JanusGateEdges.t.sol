@@ -128,12 +128,32 @@ contract JanusGateEdgesTest is JanusTestBase {
 
     function test_ConstructorRejectsZeroGuardian() public {
         vm.expectRevert(JanusGate.BadGuardian.selector);
-        new JanusGate(proposer, address(0), recoveryGuardian, UPGRADE_DELAY, ROTATION_DELAY, RECOVERY_DELAY, MAX_TTL);
+        new JanusGate(
+            proposer,
+            address(0),
+            keccak256("guardian"),
+            recoveryGuardian,
+            keccak256("recovery"),
+            UPGRADE_DELAY,
+            ROTATION_DELAY,
+            RECOVERY_DELAY,
+            MAX_TTL
+        );
     }
 
     function test_ConstructorRejectsZeroDelay() public {
         vm.expectRevert(JanusGate.BadDelay.selector);
-        new JanusGate(proposer, guardian, recoveryGuardian, 0, ROTATION_DELAY, RECOVERY_DELAY, MAX_TTL);
+        new JanusGate(
+            proposer,
+            guardian,
+            keccak256(guardianPubkey),
+            recoveryGuardian,
+            keccak256(recoveryPubkey),
+            0,
+            ROTATION_DELAY,
+            RECOVERY_DELAY,
+            MAX_TTL
+        );
     }
 
     function test_GateOwnsNoFundsAndProxyHoldsTheAsset() public view {

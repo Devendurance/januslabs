@@ -18,7 +18,9 @@ import {JanusDemoMultisig} from "../src/demo/JanusDemoMultisig.sol";
 contract Deploy is Script {
     function run() external {
         address guardian = vm.envAddress("GUARDIAN_ADDRESS");
+        bytes32 guardianKeyHash = vm.envBytes32("GUARDIAN_KEY_HASH");
         address recoveryGuardian = vm.envAddress("RECOVERY_GUARDIAN_ADDRESS");
+        bytes32 recoveryKeyHash = vm.envBytes32("RECOVERY_GUARDIAN_KEY_HASH");
         address[3] memory owners =
             [vm.envAddress("MULTISIG_OWNER_A"), vm.envAddress("MULTISIG_OWNER_B"), vm.envAddress("MULTISIG_OWNER_C")];
         address drainAttacker = vm.envOr("DRAIN_ATTACKER_ADDRESS", address(0xBAD));
@@ -32,7 +34,15 @@ contract Deploy is Script {
 
         JanusDemoMultisig multisig = new JanusDemoMultisig(owners);
         JanusGate gate = new JanusGate(
-            address(multisig), guardian, recoveryGuardian, upgradeDelay, rotationDelay, recoveryDelay, maxTtl
+            address(multisig),
+            guardian,
+            guardianKeyHash,
+            recoveryGuardian,
+            recoveryKeyHash,
+            upgradeDelay,
+            rotationDelay,
+            recoveryDelay,
+            maxTtl
         );
 
         MockjUSD token = new MockjUSD(1_000_000 ether);
@@ -67,7 +77,9 @@ contract Deploy is Script {
         vm.serializeAddress(json, "vaultV2", address(v2));
         vm.serializeAddress(json, "vaultV2Drain", address(drain));
         vm.serializeAddress(json, "guardian", guardian);
+        vm.serializeBytes32(json, "guardianKeyHash", guardianKeyHash);
         vm.serializeAddress(json, "recoveryGuardian", recoveryGuardian);
+        vm.serializeBytes32(json, "recoveryGuardianKeyHash", recoveryKeyHash);
         vm.serializeAddress(json, "multisigOwnerA", owners[0]);
         vm.serializeAddress(json, "multisigOwnerB", owners[1]);
         string memory out = vm.serializeAddress(json, "multisigOwnerC", owners[2]);
