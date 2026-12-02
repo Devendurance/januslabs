@@ -70,3 +70,7 @@
 
 - Live challenge: fresh drain proposal 0x703af8e54b672d94d66c197518903da4527c2ed3313abc7014600ea27b13bce2 at block 11156870 on the V2 proxy. It is pending and unreviewed. /api/simulate does read-only eth_calls and returns NotApproved, InvalidSignature and NotAdmin. No wallet. Do not veto it before judging.
 - QCAI score is not part of the five-criterion rubric. The brief says jurors read reports. Highest verified public score is 85 (Ebb, Canary, ours). Do not redeploy just for the score; it would invalidate the bound Stage 2 review receipt.
+
+- Video storyboard reference study: 118.6s, 1280x720, 30fps, 8 hard cuts, 117.5 BPM, -14.4 LUFS, 64% percussive, 8/8 cuts on onsets. Take the narrative mechanics, not the white/pink/terminal look.
+- Storyboard: 11 beats, 2:45, 1920x1080. Stills in docs/submission/storyboard/, contact sheet and script in docs/submission/storyboard.md. No video rendered until the user approves the stills.
+- Video must use real screen recordings from https://januslabs.vercel.app and real foley/music, no AI-synth. Fonts and colors from DESIGN.md.

@@ -1,7 +1,7 @@
 # Left off
 
 ## Doing
-- Frontend is built, verified and deployed at https://januslabs.vercel.app. It now has the Watch pages, the drill replay, a no-wallet live attack challenge, Lenis smooth scroll, scroll reveals and the branded scrollbar. README has badges, live screenshots and a gallery. Next: video, project page fields and GitHub app.
+- Frontend is built, verified and deployed at https://januslabs.vercel.app. The live challenge, Watch pages, replay, Lenis, reveals and README are done. The video storyboard is rendered and waiting for the user's approval before any video render.
 
 ## Done
 - Phase 0 passed on Diana. pqcVerify accepts the 41-byte `janus-v1:` format and rejects tampering.
@@ -15,7 +15,8 @@
 - Phase 5: Neon schema migrated, Watch backfilled 3 operations and 7 events, 3 unreviewed-bytecode alerts, drill imported with passed=true. Read API on port 8790 locally.
 
 ## Next
-- Record the video from docs/submission/video-script.md and upload it.
+- Get storyboard approval: docs/submission/storyboard.md and docs/submission/storyboard/contact-sheet.jpg.
+- After approval: lock real audio, record the live site, build the animatic, then the final 2:45 render.
 - Update the project page: live URL, audited gate/proxy qor1 addresses, cover docs/submission/cover.png, kits and AI-native option. Mention the live no-wallet challenge.
 - Install the QoreChain Build GitHub App on the repo.
 - QCAI 85 is not a rubric input. Do not redeploy to chase it. A third run on the same source will likely repeat 85 and does not replace the bound Stage 2 report.

@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>JanusLabs · storyboard</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400&family=Geist+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&display=swap');
+  :root {
+    --ink:#1E36A8; --ink-deep:#131F5C; --parchment:#F6F1E4; --vellum:#EFE7D4;
+    --obsidian:#0E101A; --gold:#C9A24A; --terracotta:#A8321E; --text:#14161F;
+    --text-2:#4A4D5C; --muted:#8A8C96; --hairline:#D9D0BC; --ob-text:#E9E4D4;
+    --ob-raised:#171A28; --ob-line:#2A2E44;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#222; font-family:'Geist',sans-serif; color:var(--text); }
+  .frame { position:relative; width:1920px; height:1080px; overflow:hidden; background:var(--parchment); color:var(--text); }
+  .frame + .frame { margin-top:24px; }
+  .frame.dark { background:var(--obsidian); color:var(--ob-text); }
+  .frame::after { content:''; position:absolute; inset:24px; border:1px solid rgba(30,54,168,0.16); pointer-events:none; z-index:40; }
+  .frame.dark::after { border-color:rgba(233,228,212,0.14); }
+  .mono { font-family:'Geist Mono',monospace; font-weight:400; letter-spacing:0.08em; text-transform:uppercase; }
+  .serif { font-family:'Newsreader',serif; font-weight:300; }
+  .italic { font-family:'Newsreader',serif; font-style:italic; font-weight:300; color:var(--ink); }
+  .eyebrow { font-family:'Geist Mono',monospace; font-size:13px; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink); }
+  .dark .eyebrow { color:var(--gold); }
+  .source { font-family:'Geist Mono',monospace; font-size:11px; letter-spacing:0.07em; text-transform:uppercase; color:var(--muted); }
+  .loss { color:var(--terracotta); }
+  .gold { color:var(--gold); }
+  .lockup { display:flex; align-items:center; gap:13px; }
+  .lockup img { width:23px; height:31px; }
+  .wordmark { font-family:'Newsreader',serif; font-size:26px; letter-spacing:-0.02em; color:var(--ink); }
+  .dark .wordmark { color:var(--parchment); }
+  .wordmark em { font-style:italic; }
+  .corner { position:absolute; top:54px; right:72px; font-family:'Geist Mono',monospace; font-size:11px; letter-spacing:0.12em; color:var(--ink); }
+  .dark .corner { color:var(--gold); }
+  .seam { position:absolute; width:1px; background:var(--gold); opacity:0.85; }
+  .screen { position:absolute; overflow:hidden; border:1px solid rgba(30,54,168,0.58); background:var(--parchment); }
+  .screen img { width:100%; height:100%; object-fit:cover; display:block; }
+  .caption { font-family:'Geist Mono',monospace; font-size:11px; letter-spacing:0.07em; text-transform:uppercase; color:var(--muted); }
+  .dark .caption { color:rgba(233,228,212,0.45); }
+
+  /* 01 hook */
+  .f01 .bg { position:absolute; right:0; top:0; width:880px; height:1080px; object-fit:cover; opacity:0.42; filter:saturate(0.8); }
+  .f01 .copy { position:absolute; left:112px; top:146px; width:1060px; }
+  .f01 h1 { margin-top:76px; font-family:'Newsreader',serif; font-size:104px; font-weight:300; line-height:0.98; letter-spacing:-0.035em; }
+  .f01 h1 .loss { color:var(--terracotta); }
+  .f01 .kicker { margin-top:34px; width:660px; font-size:19px; line-height:1.5; color:rgba(233,228,212,0.72); }
+  .f01 .source { margin-top:38px; color:rgba(233,228,212,0.45); }
+  .f01 .lockup { position:absolute; left:112px; top:52px; }
+
+  /* 02 paradox */
+  .f02 .bust { position:absolute; right:112px; top:82px; width:650px; height:916px; object-fit:cover; border:1px solid rgba(30,54,168,0.55); }
+  .f02 .copy { position:absolute; left:112px; top:156px; width:1000px; }
+  .f02 h1 { margin-top:72px; font-family:'Newsreader',serif; font-size:92px; font-weight:300; line-height:0.98; letter-spacing:-0.035em; }
+  .f02 h1 .italic { display:block; margin-top:6px; font-size:92px; }
+  .f02 .kicker { margin-top:38px; width:690px; font-size:19px; line-height:1.5; color:var(--text-2); }
+  .f02 .source { margin-top:38px; }
+  .f02 .figcap { position:absolute; left:112px; bottom:44px; }
+  .f02 .lockup { position:absolute; left:112px; top:52px; }
+
+  /* 03 evidence */
+  .f03 .eyebrow { position:absolute; left:100px; top:34px; font-size:12px; }
+  .f03 .screen { left:100px; top:76px; width:1720px; height:896px; }
+  .f03 .quote { position:absolute; left:100px; bottom:38px; font-family:'Newsreader',serif; font-size:38px; font-weight:300; letter-spacing:-0.02em; }
+  .f03 .quote span { color:var(--terracotta); }
+  .f03 .seam { left:76px; top:76px; height:896px; }
+
+  /* 04 turn */
+  .f04 { background:var(--vellum); }
+  .f04 .copy { position:absolute; left:112px; top:118px; width:1300px; }
+  .f04 h1 { margin-top:30px; font-family:'Newsreader',serif; font-size:100px; font-weight:300; line-height:0.98; letter-spacing:-0.035em; }
+  .f04 .sub { margin-top:26px; width:760px; font-size:22px; line-height:1.45; color:var(--text-2); }
+  .f04 .label { position:absolute; left:112px; top:472px; font-size:12px; color:var(--ink); }
+  .f04 .cards { position:absolute; left:112px; top:508px; width:1696px; height:495px; object-fit:cover; }
+  .f04 .seam { left:88px; top:118px; height:220px; }
+
+  /* 05 intent */
+  .f05 .copy { position:absolute; left:106px; top:150px; width:730px; }
+  .f05 h1 { margin-top:34px; font-family:'Newsreader',serif; font-size:70px; font-weight:300; line-height:1.02; letter-spacing:-0.03em; }
+  .f05 .lead { margin-top:34px; width:650px; font-size:18px; line-height:1.55; color:rgba(233,228,212,0.72); }
+  .f05 .lead b { font-weight:400; color:var(--ob-text); }
+  .f05 .seam { left:890px; top:120px; height:840px; }
+  .f05 .art { position:absolute; right:0; top:0; width:760px; height:1080px; object-fit:cover; opacity:0.3; }
+  .f05 .intent { position:absolute; left:930px; top:190px; width:820px; background:var(--ob-raised); border:1px solid var(--ob-line); font-family:'Geist Mono',monospace; }
+  .f05 .intent-head { display:flex; justify-content:space-between; gap:16px; padding:15px 20px; border-bottom:1px solid var(--ob-line); font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ob-text); }
+  .f05 .status { color:var(--gold); white-space:nowrap; }
+  .f05 .status::before { content:'●'; margin-right:8px; font-size:9px; }
+  .f05 .row { display:grid; grid-template-columns:160px 1fr; gap:12px; padding:10px 20px; font-size:12.5px; line-height:1.5; }
+  .f05 .row dt { color:rgba(233,228,212,0.45); }
+  .f05 .row dd { color:var(--ob-text); }
+  .f05 .row.verified dd { color:var(--gold); }
+  .f05 .lockup { position:absolute; left:106px; top:54px; }
+
+  /* 06 live attack */
+  .f06 .copy { position:absolute; left:112px; top:76px; width:1500px; }
+  .f06 h1 { margin-top:16px; font-family:'Newsreader',serif; font-size:86px; font-weight:300; line-height:0.98; letter-spacing:-0.035em; color:var(--ob-text); }
+  .f06 .sub { margin-top:16px; font-size:19px; line-height:1.5; color:rgba(233,228,212,0.65); }
+  .f06 .screen { left:112px; top:300px; width:1696px; height:678px; border-color:rgba(201,162,74,0.65); }
+  .f06 .screen img { object-fit:cover; }
+  .f06 .stamp { position:absolute; right:142px; top:250px; padding:8px 14px; border:1px solid var(--terracotta); color:var(--terracotta); font-family:'Geist Mono',monospace; font-size:13px; letter-spacing:0.12em; transform:rotate(-2deg); background:rgba(14,16,26,0.75); z-index:20; }
+  .f06 .bottom { position:absolute; left:112px; bottom:34px; font-family:'Geist Mono',monospace; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:rgba(233,228,212,0.5); }
+  .f06 .bottom .loss { color:var(--terracotta); }
+
+  /* 07 replay */
+  .f07 .copy { position:absolute; left:112px; top:164px; width:600px; }
+  .f07 h1 { margin-top:30px; font-family:'Newsreader',serif; font-size:78px; font-weight:300; line-height:1.0; letter-spacing:-0.03em; }
+  .f07 .sub { margin-top:28px; width:520px; font-size:17px; line-height:1.55; color:rgba(233,228,212,0.68); }
+  .f07 .seam { left:750px; top:130px; height:820px; }
+  .f07 .screen { left:810px; top:250px; width:1000px; height:440px; border-color:rgba(201,162,74,0.55); }
+  .f07 .hash { position:absolute; left:810px; top:720px; font-family:'Geist Mono',monospace; font-size:12px; letter-spacing:0.06em; color:rgba(233,228,212,0.5); }
+  .f07 .hash .loss { color:var(--terracotta); }
+
+  /* 08 upgrade */
+  .f08 .eyebrow { position:absolute; left:112px; top:38px; font-size:12px; }
+  .f08 .screen { left:160px; top:78px; width:1600px; height:920px; border-color:rgba(30,54,168,0.55); }
+  .f08 .screen img { object-fit:cover; }
+  .f08 .stamp { position:absolute; left:1250px; top:48px; padding:7px 12px; border:1px solid rgba(201,162,74,0.7); color:#7d5f18; font-family:'Geist Mono',monospace; font-size:11px; letter-spacing:0.1em; background:rgba(246,241,228,0.9); z-index:20; }
+  .f08 .bottom { position:absolute; left:160px; bottom:24px; display:flex; justify-content:space-between; width:1600px; align-items:baseline; }
+  .f08 .bottom .line { font-family:'Newsreader',serif; font-size:27px; font-weight:300; letter-spacing:-0.01em; }
+  .f08 .bottom .mono { font-size:10px; color:var(--muted); }
+
+  /* 09 watcher */
+  .f09 .copy { position:absolute; left:112px; top:86px; width:1500px; }
+  .f09 h1 { margin-top:16px; font-family:'Newsreader',serif; font-size:58px; font-weight:300; line-height:1.03; letter-spacing:-0.025em; max-width:1300px; }
+  .f09 .sub { margin-top:18px; font-size:18px; line-height:1.5; color:var(--text-2); }
+  .f09 .screen { left:240px; top:282px; width:1440px; height:820px; border-color:rgba(30,54,168,0.5); }
+  .f09 .screen img { object-fit:cover; }
+  .f09 .alert { position:absolute; right:186px; top:244px; padding:7px 12px; border:1px solid rgba(168,50,30,0.55); color:var(--terracotta); font-family:'Geist Mono',monospace; font-size:11px; letter-spacing:0.1em; background:var(--parchment); z-index:20; }
+  .f09 .seam { left:84px; top:86px; height:200px; }
+
+  /* 10 limits */
+  .f10 .lockup { position:absolute; left:112px; top:52px; }
+  .f10 .copy { position:absolute; left:112px; top:150px; width:1030px; }
+  .f10 h1 { margin-top:30px; font-family:'Newsreader',serif; font-size:82px; font-weight:300; line-height:0.98; letter-spacing:-0.035em; color:var(--ob-text); }
+  .f10 .limits { margin-top:48px; }
+  .f10 .limit { display:flex; gap:18px; padding:18px 0; border-top:1px solid var(--ob-line); font-size:18px; line-height:1.45; color:rgba(233,228,212,0.68); }
+  .f10 .limit span:first-child { color:var(--gold); font-family:'Geist Mono',monospace; font-size:11px; letter-spacing:0.08em; padding-top:5px; white-space:nowrap; }
+  .f10 .final { margin-top:34px; font-family:'Newsreader',serif; font-style:italic; font-size:36px; color:var(--parchment); }
+  .f10 .seam { left:1200px; top:110px; height:860px; }
+  .f10 .art { position:absolute; right:0; top:0; width:660px; height:1080px; object-fit:cover; opacity:0.55; }
+
+  /* 11 close */
+  .f11 { text-align:center; }
+  .f11 .art { position:absolute; left:870px; top:58px; width:180px; height:320px; object-fit:cover; border:1px solid rgba(30,54,168,0.55); }
+  .f11 .copy { position:absolute; left:50%; top:420px; width:1400px; transform:translateX(-50%); }
+  .f11 h1 { font-family:'Newsreader',serif; font-size:78px; font-weight:300; line-height:1.0; letter-spacing:-0.035em; }
+  .f11 h1 .italic { display:block; }
+  .f11 .sub { margin-top:24px; font-size:19px; color:var(--text-2); }
+  .f11 .url { display:inline-block; margin-top:32px; padding:15px 26px; background:var(--ink); color:var(--parchment); font-size:16px; letter-spacing:0.02em; }
+  .f11 .url span { margin-left:28px; }
+  .f11 .badge { margin-top:34px; height:32px; }
+  .f11 .mono { margin-top:20px; font-size:10px; color:var(--muted); }
+  .f11 .seam { left:50%; bottom:0; height:74px; }
+  .f11 .lockup { position:absolute; left:112px; top:52px; }
+  .f11 .corner { position:absolute; top:54px; right:112px; }
+</style>
+</head>
+<body>
+
+<!-- 01 HOOK -->
+<section class="frame dark f01" id="f01">
+  <img class="bg" src="file:///home/endy/projects/janus/web/public/art/janus-seam-ascii-dark.jpg" alt="" />
+  <div class="lockup"><img src="file:///home/endy/projects/janus/web/public/brand/janus-mark-on-obsidian.svg" alt="" /><span class="wordmark">Janus<em>Labs</em></span></div>
+  <div class="copy">
+    <p class="eyebrow">( Bybit · 21 February 2025 )</p>
+    <h1>A valid signature<br />drained <span class="loss">$1.5B.</span></h1>
+    <p class="kicker">One transaction. No exploit. Every signer saw a normal payload.</p>
+    <p class="source">FBI PSA · Sygnia investigation</p>
+  </div>
+  <span class="seam" style="right:0; top:0; height:1080px; opacity:0.5;"></span>
+</section>
+
+<!-- 02 PARADOX -->
+<section class="frame f02" id="f02">
+  <div class="lockup"><img src="file:///home/endy/projects/janus/web/public/brand/janus-mark-ink.svg" alt="" /><span class="wordmark">Janus<em>Labs</em></span></div>
+  <img class="bust" src="file:///home/endy/projects/janus/web/public/art/janus-bust-engraved.jpg" alt="" />
+  <div class="copy">
+    <p class="eyebrow">( The approval )</p>
+    <h1>The cryptography worked.<span class="italic">The approval didn't.</span></h1>
+    <p class="kicker">Radiant Capital. Bybit. Two valid thresholds. Two malicious implementations.</p>
+    <p class="source">Source: Rekt · Sygnia · FBI</p>
+  </div>
+  <p class="figcap caption">FIG. I - IANVS BIFRONS. TWO FACES, ONE GATE.</p>
+</section>
+
+<!-- 03 AGITATE -->
+<section class="frame f03" id="f03">
+  <p class="eyebrow">( What the signers saw )</p>
+  <div class="screen"><img src="file:///home/endy/projects/janus/docs/screenshots/problem.jpg" alt="" /></div>
+  <span class="seam"></span>
+  <p class="quote">They didn't break the key. <span>They changed what the signers saw.</span></p>
+</section>
+
+<!-- 04 TURN -->
+<section class="frame f04" id="f04">
+  <div class="copy">
+    <p class="eyebrow">( The turn )</p>
+    <h1>One more signature.</h1>
+    <p class="sub">From someone who never sees the proposer&rsquo;s screen.</p>
+  </div>
+  <span class="seam"></span>
+  <p class="label mono">( What Janus guards )</p>
+  <img class="cards" src="file:///home/endy/projects/janus/docs/screenshots/conditions-cards.jpg" alt="" />
+</section>
+
+<!-- 05 INTENT -->
+<section class="frame dark f05" id="f05">
+  <div class="lockup"><img src="file:///home/endy/projects/janus/web/public/brand/janus-mark-on-obsidian.svg" alt="" /><span class="wordmark">Janus<em>Labs</em></span></div>
+  <img class="art" src="file:///home/endy/projects/janus/web/public/art/janus-seam-ascii-dark.jpg" alt="" />
+  <span class="seam"></span>
+  <div class="copy">
+    <p class="eyebrow">( The guardian )</p>
+    <h1>The guardian signs bytecode, not a transaction.</h1>
+    <p class="lead">Both implementations. Both code hashes. The calldata. The nonce. The chain. The gate. <b>Change one byte, and the approval dies.</b></p>
+  </div>
+  <div class="intent">
+    <div class="intent-head"><span>Janus Lens · upgrade 0xe713…324f</span><span class="status">Executed on Diana</span></div>
+    <dl>
+      <div class="row"><dt>proxy</dt><dd>0x4EDd…082A · LendingVault</dd></div>
+      <div class="row"><dt>current impl → codehash</dt><dd>0x770D…47bb → 0xbda2…176e</dd></div>
+      <div class="row"><dt>new impl → codehash</dt><dd>0x7697…9621 → 0xc80e…601b</dd></div>
+      <div class="row"><dt>init calldata</dt><dd>keccak 0x0210…a202</dd></div>
+      <div class="row"><dt>review receipt</dt><dd>git ec0aec3 · QCAI stage 2</dd></div>
+      <div class="row"><dt>nonce · expiry</dt><dd>0 · 2026-12-02 15:09 UTC</dd></div>
+      <div class="row verified"><dt>signature</dt><dd>ML-DSA-87 · pqcVerify ✓ · key pinned</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- 06 LIVE ATTACK -->
+<section class="frame dark f06" id="f06">
+  <div class="copy">
+    <p class="eyebrow">( Live challenge · no wallet )</p>
+    <h1>Try to break it.</h1>
+    <p class="sub">A fresh drain proposal against the current V2 proxy. Three read-only calls. No wallet. No transaction.</p>
+  </div>
+  <span class="stamp">Refused</span>
+  <div class="screen"><img src="file:///home/endy/projects/janus/docs/screenshots/live-attack.jpg" alt="" /></div>
+  <p class="bottom"><span class="loss">NotApproved · InvalidSignature · NotAdmin</span> &nbsp;·&nbsp; the current V2 proxy did not move</p>
+</section>
+
+<!-- 07 REPLAY -->
+<section class="frame dark f07" id="f07">
+  <div class="copy">
+    <p class="eyebrow">( The evidence )</p>
+    <h1>Every attempt has a hash.</h1>
+    <p class="sub">Seven recorded transactions. A replay you can stop, read and verify. The live challenge runs against the current proxy.</p>
+  </div>
+  <span class="seam"></span>
+  <div class="screen"><img src="file:///home/endy/projects/janus/docs/screenshots/drill-replay.jpg" alt="" /></div>
+  <p class="hash">0x6337b83806e7d68d6f70830bd99d29b6f52f1abb281f8b6c5b32a674acde5b94 &nbsp;·&nbsp; <span class="loss">NotApproved</span></p>
+</section>
+
+<!-- 08 UPGRADE -->
+<section class="frame f08" id="f08">
+  <p class="eyebrow">( The legitimate upgrade · real Diana records )</p>
+  <span class="stamp">Executed on Diana</span>
+  <div class="screen"><img src="file:///home/endy/projects/janus/docs/screenshots/operation-trace-crop.jpg" alt="" /></div>
+  <div class="bottom">
+    <span class="line">The code that runs is the code that was reviewed.</span>
+    <span class="mono">reviewHash 0xa8bc87b4…7a26ba</span>
+  </div>
+</section>
+
+<!-- 09 WATCHER -->
+<section class="frame f09" id="f09">
+  <div class="copy">
+    <p class="eyebrow">( Janus Watch )</p>
+    <h1>The watcher sees the bytecode before the signer does.</h1>
+    <p class="sub">Three operations. Two unreviewed alerts. One reviewed build. The chain is the source of truth.</p>
+  </div>
+  <span class="alert">2 unreviewed</span>
+  <span class="seam"></span>
+  <div class="screen" style="left:310px; top:260px; width:1300px; height:722px;"><img src="file:///home/endy/projects/janus/docs/screenshots/watch-ops-alerts3.jpg" alt="" /></div>
+</section>
+
+<!-- 10 LIMITS -->
+<section class="frame dark f10" id="f10">
+  <div class="lockup"><img src="file:///home/endy/projects/janus/web/public/brand/janus-mark-on-obsidian.svg" alt="" /><span class="wordmark">Janus<em>Labs</em></span></div>
+  <img class="art" src="file:///home/endy/projects/janus/web/public/art/janus-seam-ascii-dark.jpg" alt="" />
+  <span class="seam"></span>
+  <div class="copy">
+    <p class="eyebrow">( Honest limits )</p>
+    <h1>No hero can save a stolen key.</h1>
+    <div class="limits">
+      <div class="limit"><span>01</span><span>Stolen or coerced guardian key. This guardian stops adding protection.</span></div>
+      <div class="limit"><span>02</span><span>Guardian signs malicious code. The gate executes it. JanusLabs makes the decision exact, not correct.</span></div>
+      <div class="limit"><span>03</span><span>Only proxies whose admin is JanusGate are covered.</span></div>
+    </div>
+    <p class="final">The limits are on the page.</p>
+  </div>
+</section>
+
+<!-- 11 CLOSE -->
+<section class="frame f11" id="f11">
+  <div class="lockup"><img src="file:///home/endy/projects/janus/web/public/brand/janus-mark-ink.svg" alt="" /><span class="wordmark">Janus<em>Labs</em></span></div>
+  <p class="corner">MMXXVI</p>
+  <img class="art" src="file:///home/endy/projects/janus/web/public/art/janus-seam-engraved.jpg" alt="" />
+  <div class="copy">
+    <h1>Every upgrade faces <span class="italic">both ways.</span></h1>
+    <p class="sub">Live on QoreChain Diana. The gate is open.</p>
+    <p class="url">januslabs.vercel.app <span>→</span></p>
+    <div><img class="badge" src="https://build.qorechain.io/badge/januslabs.svg" alt="Built on QoreChain" /></div>
+    <p class="mono">ML-DSA-87 · pqcVerify · bytecode-bound</p>
+  </div>
+  <span class="seam"></span>
+</section>
+
+</body>
+</html>

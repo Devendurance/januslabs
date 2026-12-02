@@ -43,5 +43,6 @@ Updated 2 Dec 2026, 12:50 UTC.
 | QCAI stages | Gate S1+S2, Proxy S1, all 85 | n/a | n/a | docs/AUDIT.md |
 | Watch + API | yes, /watch UI | typecheck | indexed new gate | diana.md, README |
 | Design system | yes | n/a | n/a | DESIGN.md, design/, Figma |
+| Video storyboard | yes | n/a | n/a | docs/submission/storyboard.md |
 | Frontend | yes | lint, typecheck, build | yes, Vercel | web/README.md, README |
 | Live challenge | yes | API tested | yes, fresh proposal | README, diana.md |
