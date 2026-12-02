@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>JanusLabs · script v2 · opening frames</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap');
+  :root{
+    --ink:#1E36A8; --parchment:#F6F1E4; --vellum:#EFE7D4; --obsidian:#0E101A;
+    --gold:#C9A24A; --terracotta:#A8321E; --text:#14161F; --text-2:#4A4D5C;
+    --muted:#8A8C96; --ob-text:#E9E4D4; --ob-line:#2A2E44;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#222;font-family:'Geist',sans-serif;color:var(--text)}
+  .frame{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--parchment);color:var(--text)}
+  .frame+.frame{margin-top:24px}
+  .frame.dark{background:var(--obsidian);color:var(--ob-text)}
+  .frame::after{content:'';position:absolute;inset:24px;border:1px solid rgba(30,54,168,.16);pointer-events:none;z-index:40}
+  .frame.dark::after{border-color:rgba(233,228,212,.12)}
+  .mono{font-family:'Geist Mono',monospace;font-weight:400;letter-spacing:.08em;text-transform:uppercase}
+  .eyebrow{font-family:'Geist Mono',monospace;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+  .dark .eyebrow{color:var(--gold)}
+  .source{font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .dark .source{color:rgba(233,228,212,.42)}
+  .loss{color:var(--terracotta)}
+  .gold{color:var(--gold)}
+  .lockup{display:flex;align-items:center;gap:13px}
+  .lockup img{width:23px;height:31px}
+  .wordmark{font-family:'Newsreader',serif;font-size:26px;letter-spacing:-.02em;color:var(--ink)}
+  .dark .wordmark{color:var(--parchment)}
+  .wordmark em{font-style:italic}
+  .corner{position:absolute;top:54px;right:72px;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.12em;color:var(--ink)}
+  .dark .corner{color:var(--gold)}
+  .seam{position:absolute;width:1px;background:var(--gold);opacity:.8}
+  .rail{position:absolute;left:0;right:0;bottom:0;height:86px;background:var(--parchment);border-top:1px solid rgba(30,54,168,.18);display:flex;align-items:center;padding:0 112px;z-index:60}
+  .dark .rail{background:var(--obsidian);border-top-color:rgba(201,162,74,.38)}
+  .rail .mark{width:4px;height:4px;background:var(--ink);flex:none;margin-right:18px}
+  .dark .rail .mark{background:var(--gold)}
+  .rail p{font-size:22px;line-height:1.32;letter-spacing:.005em;color:var(--text);max-width:1590px}
+  .dark .rail p{color:var(--ob-text)}
+  .rail .num{font-family:'Geist Mono',monospace;font-size:21px;color:var(--ink);letter-spacing:.01em}
+  .dark .rail .num{color:var(--gold)}
+
+  /* 01 */
+  .f01 .copy{position:absolute;left:112px;top:118px;width:1150px}
+  .f01 h1{margin-top:30px;font-family:'Newsreader',serif;font-size:150px;font-weight:300;line-height:.86;letter-spacing:-.045em}
+  .f01 .amount{margin-top:22px;font-family:'Newsreader',serif;font-size:208px;font-weight:300;line-height:.86;letter-spacing:-.05em}
+  .f01 .tail{margin-top:26px;font-size:38px;font-weight:300;color:rgba(233,228,212,.82);letter-spacing:-.01em}
+  .f01 .meta{margin-top:30px;display:flex;gap:26px;align-items:center}
+  .f01 .meta span{font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:rgba(233,228,212,.45)}
+  .f01 .art{position:absolute;right:-40px;top:-30px;width:860px;height:1140px;object-fit:cover;opacity:.34;filter:saturate(.8)}
+  .f01 .lockup{position:absolute;left:112px;top:50px}
+
+  /* 02 */
+  .f02 .copy{position:absolute;left:112px;top:110px;width:1696px}
+  .f02 h1{margin-top:22px;font-family:'Newsreader',serif;font-size:82px;font-weight:300;line-height:.98;letter-spacing:-.035em;max-width:1400px}
+  .f02 .cols{position:absolute;left:112px;top:370px;width:1696px;display:grid;grid-template-columns:1fr 1px 1fr;gap:58px}
+  .f02 .col-l,.f02 .col-r{padding-top:8px}
+  .f02 .col-label{font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .f02 .col-r .col-label{color:var(--terracotta)}
+  .f02 .line{margin-top:28px;border-top:1px solid rgba(30,54,168,.2);padding-top:18px}
+  .f02 .line:first-of-type{margin-top:34px}
+  .f02 .line b{display:block;font-family:'Newsreader',serif;font-size:44px;font-weight:300;letter-spacing:-.02em;line-height:1.1}
+  .f02 .col-r .line b{color:var(--terracotta)}
+  .f02 .line span{display:block;margin-top:8px;font-size:16px;line-height:1.4;color:var(--text-2)}
+  .f02 .divider{background:var(--gold);opacity:.7;margin-top:8px}
+  .f02 .src{position:absolute;left:112px;bottom:112px}
+  .f02 .lockup{position:absolute;left:112px;top:50px}
+
+  /* 03 */
+  .f03 .copy{position:absolute;left:112px;top:120px;width:1300px}
+  .f03 h1{margin-top:26px;font-family:'Newsreader',serif;font-size:118px;font-weight:300;line-height:.9;letter-spacing:-.045em}
+  .f03 .amount{margin-top:18px;font-family:'Newsreader',serif;font-size:196px;font-weight:300;line-height:.86;letter-spacing:-.05em}
+  .f03 .tail{margin-top:28px;width:900px;font-size:31px;line-height:1.35;color:rgba(233,228,212,.8);font-weight:300}
+  .f03 .src{position:absolute;left:112px;bottom:112px}
+  .f03 .art{position:absolute;right:-60px;top:40px;width:780px;height:980px;object-fit:cover;opacity:.28}
+  .f03 .lockup{position:absolute;left:112px;top:50px}
+
+  /* 04 */
+  .f04 .copy{position:absolute;left:112px;top:158px;width:1180px}
+  .f04 h1{margin-top:26px;font-family:'Newsreader',serif;font-size:94px;font-weight:300;line-height:.98;letter-spacing:-.04em}
+  .f04 h1 .italic{display:block;font-style:italic;color:var(--ink);margin-top:8px}
+  .f04 .thesis{margin-top:44px;width:1000px;font-family:'Newsreader',serif;font-size:42px;font-weight:300;line-height:1.22;letter-spacing:-.015em;color:var(--text-2)}
+  .f04 .thesis b{font-weight:400;color:var(--text)}
+  .f04 .bust{position:absolute;right:96px;top:130px;width:520px;height:800px;object-fit:cover;border:1px solid rgba(30,54,168,.5)}
+  .f04 .fig{position:absolute;right:96px;top:952px;font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .f04 .lockup{position:absolute;left:112px;top:50px}
+
+  /* 05 */
+  .f05{background:var(--vellum)}
+  .f05 .copy{position:absolute;left:112px;top:190px;width:1500px}
+  .f05 h1{margin-top:24px;font-family:'Newsreader',serif;font-size:126px;font-weight:300;line-height:.92;letter-spacing:-.045em}
+  .f05 .sub{margin-top:34px;width:1040px;font-size:34px;line-height:1.32;letter-spacing:-.01em;color:var(--text-2)}
+  .f05 .seam{left:112px;top:512px;height:180px;opacity:.65}
+  .f05 .src{position:absolute;left:160px;top:536px;width:900px;font-size:16px;line-height:1.5;color:var(--text-2)}
+  .f05 .src b{font-weight:400;color:var(--text)}
+  .f05 .cards{position:absolute;left:112px;top:500px;width:1696px;height:462px;object-fit:cover;border:1px solid rgba(30,54,168,.4);background:var(--parchment)}
+  .f05 .lockup{position:absolute;left:112px;top:50px}
+
+  .frame .hint{position:absolute;left:112px;bottom:100px;font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<!-- 01 BYBIT -->
+<section class="frame dark f01" id="s01">
+  <img class="art" src="file:///home/endy/projects/janus/web/public/art/janus-seam-ascii-dark.jpg" alt="" />
+  <div class="lockup"><img src="file:///home/endy/projects/janus/web/public/brand/janus-mark-on-obsidian.svg" alt="" /><span class="wordmark">Janus<em>Labs</em></span></div>
+  <p class="corner">FILM 01 / 01</p>
+  <div class="copy">
+    <p class="eyebrow">( 21 February 2025 · 14:13 UTC )</p>
+    <h1>Bybit.</h1>
+    <p class="amount loss">$1.5B</p>
+    <p class="tail">leaves a Safe multisig.</p>
+    <div class="meta"><span>~400,000 ETH</span><span>One transaction</span><span>Valid signatures</span></div>
+  </div>
+  <div class="rail"><span class="mark"></span><p>February 21st, 2025. Bybit. <span class="num">$1.5B</span> leaves a Safe multisig.</p></div>
+</section>
+
+<!-- 02 THE GAP -->
+<section class="frame f02" id="s02">
+  <div class="lockup"><img src="file:///home/endy/projects/janus/web/public/brand/janus-mark-ink.svg" alt="" /><span class="wordmark">Janus<em>Labs</em></span></div>
+  <p class="corner">FILM 01 / 02</p>
+  <div class="copy">
+    <p class="eyebrow">( What the signers saw )</p>
+    <h1>The screen showed a transfer.<br />The transaction replaced the code.</h1>
+  </div>
+  <div class="cols">
+    <div class="col-l">
+      <p class="col-label">The screen</p>
+      <div class="line"><b>A routine transfer.</b><span>Known address. Normal nonce. A payload the signer expected.</span></div>
+      <div class="line"><b>Green checks.</b><span>The wallet confirmed the address. The interface looked correct.</span></div>
+    </div>
+    <div class="divider"></div>
+    <div class="col-r">
+      <p class="col-label">The transaction</p>
+      <div class="line"><b>Replace the implementation.</b><span>A delegatecall to attacker-controlled bytecode.</span></div>
+      <div class="line"><b>Same signature.</b><span>The threshold signed the hash. The hash approved the swap.</span></div>
+    </div>
+  </div>
+  <p class="src source">Bybit · Safe{Wallet} developer machine compromise · Sygnia / FBI PSA</p>
+  <div class="rail"><span class="mark"></span><p>The signatures were valid. The signers saw a routine transfer. They approved a malicious implementation.</p></div>
+</section>
+
+<!-- 03 RADIANT -->
+<section class="frame dark f03" id="s03">
+  <img class="art" src="file:///home/endy/projects/janus/web/public/art/janus-seam-ascii-dark.jpg" alt="" />
+  <div class="lockup"><img src="file:///home/endy/projects/janus/web/public/brand/janus-mark-on-obsidian.svg" alt="" /><span class="wordmark">Janus<em>Labs</em></span></div>
+  <p class="corner">FILM 01 / 03</p>
+  <div class="copy">
+    <p class="eyebrow">( 16 October 2024 )</p>
+    <h1>Radiant Capital.</h1>
+    <p class="amount loss">$53M</p>
+    <p class="tail">Same trick. Malware on a signer's device. A benign transaction on screen. Malicious calldata underneath.</p>
+  </div>
+  <p class="src source">Radiant Capital post-mortem · Rekt</p>
+  <div class="rail"><span class="mark"></span><p>Four months earlier, Radiant Capital. <span class="num">$53M</span>. Same pattern.</p></div>
+</section>
+
+<!-- 04 FAILURE -->
+<section class="frame f04" id="s04">
+  <div class="lockup"><img src="file:///home/endy/projects/janus/web/public/brand/janus-mark-ink.svg" alt="" /><span class="wordmark">Janus<em>Labs</em></span></div>
+  <p class="corner">FILM 01 / 04</p>
+  <img class="bust" src="file:///home/endy/projects/janus/web/public/art/janus-bust-engraved.jpg" alt="" />
+  <div class="copy">
+    <p class="eyebrow">( The failure )</p>
+    <h1>The cryptography worked.<span class="italic">The approval didn't.</span></h1>
+    <p class="thesis"><b>A signature proves who approved.</b> It does not prove what they saw.</p>
+  </div>
+  <p class="fig">FIG. I - IANVS BIFRONS. TWO FACES, ONE GATE.</p>
+  <div class="rail"><span class="mark"></span><p>Different teams. Different chains. The same gap. A signature proves who approved. It does not prove what they saw.</p></div>
+</section>
+
+<!-- 05 TURN -->
+<section class="frame f05" id="s05">
+  <div class="lockup"><img src="file:///home/endy/projects/janus/web/public/brand/janus-mark-ink.svg" alt="" /><span class="wordmark">Janus<em>Labs</em></span></div>
+  <p class="corner">FILM 01 / 05</p>
+  <div class="copy">
+    <p class="eyebrow">( The turn )</p>
+    <h1>One more signature.</h1>
+    <p class="sub">From a guardian that never sees the proposer's screen.</p>
+  </div>
+  <span class="seam"></span>
+  <p class="src"><b>Janus adds one signature.</b> It reads the code, the calldata, the nonce, the chain and the gate. It does not trust the screen.</p>
+  <img class="cards" src="file:///home/endy/projects/janus/docs/screenshots/conditions-cards-strip.jpg" alt="" />
+  <div class="rail"><span class="mark"></span><p>Janus adds one more signature. From a guardian that never sees the proposer's screen.</p></div>
+</section>
+
+</body>
+</html>

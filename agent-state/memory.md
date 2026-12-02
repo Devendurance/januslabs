@@ -72,5 +72,8 @@
 - QCAI score is not part of the five-criterion rubric. The brief says jurors read reports. Highest verified public score is 85 (Ebb, Canary, ours). Do not redeploy just for the score; it would invalidate the bound Stage 2 review receipt.
 
 - Video storyboard reference study: 118.6s, 1280x720, 30fps, 8 hard cuts, 117.5 BPM, -14.4 LUFS, 64% percussive, 8/8 cuts on onsets. Take the narrative mechanics, not the white/pink/terminal look.
-- Storyboard: 11 beats, 2:45, 1920x1080. Stills in docs/submission/storyboard/, contact sheet and script in docs/submission/storyboard.md. No video rendered until the user approves the stills.
+- Film script v2: 12 beats, 2:45, 1920x1080. Opens with Bybit ($1.5B, 21 Feb 2025, Safe multisig, valid signatures) and Radiant ($53M, 16 Oct 2024), explains the screen/transaction gap, then turns to Janus. Doc: docs/submission/script-v2.md. Opening frames: docs/submission/script-v2/. Old 11-beat board is superseded.
+- Caption system: fixed 86px bottom rail, solid scene base, 1px top rule, Geist 22px, Geist Mono for numbers, 4x4 seam marker. No floating subtitles. No video rendered until the user approves the stills.
+- ElevenLabs Starter: 25,332 chars left of 40,000, reset 19 Dec 2026 20:47 UTC. Full VO is 1,454 chars, about 1,500 credits per take. Voice tests in docs/submission/vo-tests/. Daniel (British broadcaster) recommended, Brian alternate.
+- Sound design: no stock whooshes or organic swish transitions. Every transition is a designed, cause-based layer (paper, relay, stamp, sub, chime) tied to a visible action. Real licensed/CC0 music around 117 BPM. No AI-synth SFX.
 - Video must use real screen recordings from https://januslabs.vercel.app and real foley/music, no AI-synth. Fonts and colors from DESIGN.md.

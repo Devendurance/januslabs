@@ -1,4 +1,6 @@
-# JanusLabs film 01 · storyboard
+# JanusLabs film 01 · storyboard v1
+
+Superseded by `docs/submission/script-v2.md` for the script and the new opening. The 11 stills here are the previous pass. The new 12-beat board will be re-rendered after the script is approved. No video has been rendered.
 
 Status: stills for approval. No video has been rendered.
 
