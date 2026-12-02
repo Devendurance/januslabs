@@ -34,3 +34,9 @@
 - The drill's first run left a vetoed op 0x56e8..., the canonical run is 0x6357.... Both harmless.
 - QCAI is browser-only. The user must run it with the Ethereum (EVM/Solidity) setting.
 - The legit upgrade is postponed until after QCAI so reviewHash can bind the audit report SHA-256.
+
+- Neon schema is migrated with drizzle-kit. Tables: operations, events, verification_traces, reviewed_builds, drill_runs, drill_attacks, alerts, indexer_state. Never use drizzle push.
+- Watch backfill starts at deployment.deployBlock 11146753. Indexer state id is 'janus-gate'. The reviewed V1/V2 builds are seeded at commit 87da1a3.
+- The read API runs on port 8790 locally because 8787 is occupied by another process. Endpoints: /health, /api/operations, /api/operations/:opId, /api/alerts, /api/reviewed-builds, /api/drill, /api/stats.
+- QCAI has no discoverable public URL in the docs or build site. The user must locate it from the project page or My space.
+- The next hard gate is DESIGN.md. Do not start web/ before the user updates it.

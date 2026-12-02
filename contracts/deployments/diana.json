@@ -13,5 +13,17 @@
   "token": "0xa9725b050E66F7c153CCbE1039c0EefE3Ac6e270",
   "vaultV1": "0x26907dFaeC5Fdc69bFca9b860707dE3c09da6921",
   "vaultV2": "0x7f2DC241C4BB589e666f5aaDA35dCc7d86F707D7",
-  "vaultV2Drain": "0xbB073AE802A08f35828d29896601c139869d7a36"
+  "vaultV2Drain": "0xbB073AE802A08f35828d29896601c139869d7a36",
+  "deployBlock": 11146753,
+  "deployTx": "0x6b0ecf2079fc9e91ea90bf75e38ee95f34449e0ea3114376cb884df720bc84dc",
+  "txs": {
+    "CREATE:JanusDemoMultisig": "0x1031b7b0bdb1bb2549c11186e8bc3e2afdaf05e67d5c5f4090ff0cdfb87bcfa8",
+    "CREATE:JanusGate": "0x6b0ecf2079fc9e91ea90bf75e38ee95f34449e0ea3114376cb884df720bc84dc",
+    "CREATE:MockjUSD": "0x59687e2b8f5df60fcc0ea4abd1260d8cdd3e33f14eba4cdcd04d78846bd2a460",
+    "CREATE:LendingVaultV1": "0xefc365eb1c04a0a1befa870e6311dde394edb3c6dd87dc8eca835b82dffcd4b3",
+    "CREATE:JanusProxy": "0xfa7c9db9243e5815711e9d6f7206ed42c6bb67d06cad5ab88cab18b8c47c4612",
+    "CALL:JanusGate": "0x127f87480bf3ad7226c7ad7891f8112014e900867ba8a6cd5ebd8b902edd45b6",
+    "CREATE:LendingVaultV2": "0x0362b886209a34cff151cf0bd4062071864505d6744918b2f8e734ccf99040d0",
+    "CREATE:LendingVaultV2Drain": "0x2cab52ac5c15531a4ff9c809dade072e22fd516029f281568aa23fa1fb5e581c"
+  }
 }

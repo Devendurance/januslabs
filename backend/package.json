@@ -8,19 +8,30 @@
     "typecheck": "tsc --noEmit",
     "janus": "tsx src/cli.ts",
     "build": "tsc",
-    "drill": "tsx src/drill.ts"
+    "drill": "tsx src/drill.ts",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "watch": "tsx src/watch/indexer.ts",
+    "watch:once": "tsx src/watch/indexer.ts --once",
+    "seed": "tsx src/watch/seed.ts",
+    "api": "tsx src/api/server.ts"
   },
   "dependencies": {
     "@cosmjs/stargate": "^0.39.0",
+    "@hono/node-server": "^2.1.11",
+    "@neondatabase/serverless": "^1.2.2",
     "@qorechain/evm": "^0.14.0",
     "@qorechain/pqc": "^0.2.3",
     "@qorechain/sdk": "^0.14.0",
     "commander": "^15.1.0",
     "dotenv": "^18.0.10",
+    "drizzle-orm": "^0.45.4",
+    "hono": "^4.13.23",
     "viem": "^2.58.8"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
+    "drizzle-kit": "^0.31.11",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"

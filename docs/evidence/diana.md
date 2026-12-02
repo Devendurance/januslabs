@@ -109,7 +109,7 @@ Demo liquidity: 10,000 jUSD deposited into the proxy.
 
 ## Attack drill
 
-The drain intent, opId `0x635741bfee5a73741a3a1d7eba3cf8ab50df7fb76f0de1279ea913864d81bf53`, was proposed by the compromised 2-of-3 multisig (owner A submitted, owner B approved, owner A executed). The attacker and relayer then attempted every path that should fail.
+Three drain intents were proposed while building and testing the drill. The canonical one is opId `0x635741bfee5a73741a3a1d7eba3cf8ab50df7fb76f0de1279ea913864d81bf53`, proposed by the compromised 2-of-3 multisig (owner A submitted, owner B approved, owner A executed). All three were vetoed and none executed. The attacker and relayer then attempted every path that should fail.
 
 | Attempt | Expected | Observed | Tx |
 |---|---|---|---|
