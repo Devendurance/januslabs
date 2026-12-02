@@ -32,7 +32,7 @@ The full opening text, without the table:
 >
 > Janus adds one more signature. From a guardian that never sees the proposer's screen.
 
-That is 69 words, about 26 seconds at the measured pace of the Daniel voice test. The first 20 seconds cover Bybit, the mechanism and Radiant. The thesis lands at 0:25.
+That is 69 words, about 30 seconds in the exact Daniel opening test. The first 20 seconds cover Bybit, the mechanism and Radiant. The thesis lands at 0:25.
 
 ## The mechanism to the close, 0:46 to 2:45
 
@@ -147,7 +147,8 @@ The full script above is 1,471 characters, including spaces, and 235 words. A fu
 
 Four voice tests are in `docs/submission/vo-tests/`:
 
-- `daniel.mp3` - British, steady broadcaster. 23.6 s for the opening. The most controlled and the best fit for evidence.
+- `daniel-opening.mp3` - British, steady broadcaster. The exact 0:00 to 0:30 opening. 30.0 s. The most controlled and the best fit for evidence.
+- `daniel.mp3` - the same voice on the earlier 62-word test. 23.6 s.
 - `brian.mp3` - American, deep and resonant. 20.4 s. Warmer, more comforting, slightly more trailer.
 - `george.mp3` - British, warm storyteller. 19.2 s. Faster and more human, less forensic.
 - `adam.mp3` - American, dominant and firm. 20.7 s. The most forceful, closest to a trailer read.
